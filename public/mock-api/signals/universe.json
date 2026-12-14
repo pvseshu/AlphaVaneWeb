@@ -1,0 +1,123 @@
+{
+  "header": {
+    "title": "Signals Intelligence Engine",
+    "pipeline": "L2 Pipeline Active",
+    "model": "ML Conv-9",
+    "subtitle": "500 S&P Universe · Ranked by 28 Multi-Factor Quantitative Indicators · Virtualized Execution Grid",
+    "clock": "14:00 MST · MST/PHX",
+    "freshness": "0.8s Freshness",
+    "universes": ["S&P 500 Universe (500)", "All in DB (2,450)", "Watchlist Alpha (18)", "Nasdaq 100 (101)"],
+    "columns": "16/16"
+  },
+  "ratingCounts": { "ALL": 500, "STRONG BUY": 42, "BUY": 114, "HOLD": 208, "SELL": 98, "STRONG SELL": 38 },
+  "audit": {
+    "STRONG BUY": {
+      "title": "Track Record Audit: Strong Buy Horizon", "scope": "2-Year Rolling · SPX Calibrated",
+      "avg": "+3.8%", "hitRate": "61.4% Hit Rate", "executions": 482, "sharpe": "1.84",
+      "stats": [
+        { "label": "Avg Win", "value": "+7.2%", "tone": "up" },
+        { "label": "Avg Loss", "value": "-3.1%", "tone": "down" },
+        { "label": "Profit Factor", "value": "2.21x", "tone": "primary" },
+        { "label": "Alpha vs SPY", "value": "+14.6%", "tone": "up" }
+      ]
+    },
+    "BUY": {
+      "title": "Track Record Audit: Buy Horizon", "scope": "2-Year Rolling · SPX Calibrated",
+      "avg": "+2.1%", "hitRate": "57.2% Hit Rate", "executions": 1306, "sharpe": "1.32",
+      "stats": [
+        { "label": "Avg Win", "value": "+5.4%", "tone": "up" },
+        { "label": "Avg Loss", "value": "-2.8%", "tone": "down" },
+        { "label": "Profit Factor", "value": "1.71x", "tone": "primary" },
+        { "label": "Alpha vs SPY", "value": "+6.9%", "tone": "up" }
+      ]
+    },
+    "HOLD": {
+      "title": "Track Record Audit: Hold Horizon", "scope": "2-Year Rolling · SPX Calibrated",
+      "avg": "+0.4%", "hitRate": "50.3% Hit Rate", "executions": 2210, "sharpe": "0.41",
+      "stats": [
+        { "label": "Avg Win", "value": "+3.1%", "tone": "up" },
+        { "label": "Avg Loss", "value": "-2.6%", "tone": "down" },
+        { "label": "Profit Factor", "value": "1.08x", "tone": "primary" },
+        { "label": "Alpha vs SPY", "value": "-0.8%", "tone": "down" }
+      ]
+    },
+    "SELL": {
+      "title": "Track Record Audit: Sell Horizon", "scope": "2-Year Rolling · SPX Calibrated",
+      "avg": "-1.8%", "hitRate": "58.1% Short Hit Rate", "executions": 964, "sharpe": "1.12",
+      "stats": [
+        { "label": "Avg Win", "value": "+4.6%", "tone": "up" },
+        { "label": "Avg Loss", "value": "-2.9%", "tone": "down" },
+        { "label": "Profit Factor", "value": "1.58x", "tone": "primary" },
+        { "label": "Alpha vs SPY", "value": "+5.2%", "tone": "up" }
+      ]
+    },
+    "STRONG SELL": {
+      "title": "Track Record Audit: Strong Sell Horizon", "scope": "2-Year Rolling · SPX Calibrated",
+      "avg": "-4.2%", "hitRate": "66.0% Short Hit Rate", "executions": 311, "sharpe": "1.61",
+      "stats": [
+        { "label": "Avg Win", "value": "+8.3%", "tone": "up" },
+        { "label": "Avg Loss", "value": "-3.6%", "tone": "down" },
+        { "label": "Profit Factor", "value": "2.05x", "tone": "primary" },
+        { "label": "Alpha vs SPY", "value": "+11.8%", "tone": "up" }
+      ]
+    }
+  },
+  "constraints": ["Sector: Technology, Healthcare", "Min Stars: ★★★★☆", "Signal Age: ≤ 3d", "No Earnings in 5d"],
+  "filters": [
+    { "label": "Sector:", "value": "Tech & Healthcare", "accent": "primary" },
+    { "label": "Cap:", "value": "Mega ($200B+)" },
+    { "label": "Price:", "value": "All Range" },
+    { "label": "Min Score:", "value": "★★★★☆", "accent": "up" }
+  ],
+  "criteriaCatalog": {
+    "bull": ["RSI Bull", "ADX Strong", "CMF Bull", "Supertrend Bull", "EMA 9/21 Golden", "MACD Cross > 0", "OBV Accumulation", "VWAP > Band 1", "SMA Stack 20/50/200", "ROC Positive", "S/R Breakout", "Volume Surge", "HH/HL Pivot", "DI+ > 45"],
+    "bear": ["RSI Overbought >70", "BB Upper Band Pierce", "Death Cross", "CMF Outflow", "MACD Div", "OBV Dist", "Stoch Div", "SAR Flip", "EMA 200 Reject", "Dark Pool Dump", "MFI Exhaust", "Chaikin Vol Divergence", "Keltner Squeeze Loss", "Elder Ray Bear Cross"]
+  },
+  "rows": [
+    {
+      "ticker": "NVDA", "name": "NVIDIA Corporation", "avatar": "primary", "price": 142.85, "d1": 3.82, "d5": 8.45, "m1": 18.2,
+      "rating": "STRONG BUY", "stars": 5, "bull": 12, "bear": 2, "regime": "Breakout Momentum", "adx": 42.1, "rsi": 74.2, "vol": 2.4, "age": "2d",
+      "strategy": "Breakout Vol", "strategyRet": "+31.2%", "ml": [78, 14, 8], "er": "Nov 20 AMC", "spark": "M0,13 L10,12 L20,10 L30,12 L40,6 L50,4 L60,1",
+      "evidence": {
+        "regime": "Regime: Expansive Risk-On · Volatility Normalized",
+        "bull": ["RSI 74.2 Bull", "ADX 42.1 Strong", "CMF +0.28 Bull", "Supertrend Bull", "EMA 9/21 Golden", "MACD Cross > 0", "OBV Accumulation", "VWAP > Band 1", "SMA Stack 20/50/200", "ROC +8.4%", "S/R Breakout", "Volume Surge 2.4x"],
+        "bullPending": ["HH/HL Pivot Pending", "DI+ > 45 Neutral"],
+        "bear": ["RSI Overbought >70", "BB Upper Band Pierce"],
+        "bearClean": ["Death Cross (Clean)", "CMF Outflow (Clean)", "MACD Div (Clean)", "OBV Dist (Clean)", "Stoch Div (Clean)", "SAR Flip (Clean)", "EMA 200 Reject (Clean)", "Dark Pool Dump (Clean)", "MFI Exhaust (Clean)", "Chaikin Vol Divergence", "Keltner Squeeze Loss", "Elder Ray Bear Cross"]
+      }
+    },
+    { "ticker": "AAPL", "name": "Apple Inc.", "avatar": "neutral", "price": 228.14, "d1": 1.15, "d5": 3.1, "m1": 6.4, "rating": "STRONG BUY", "stars": 4, "bull": 11, "bear": 3, "regime": "Uptrend Compression", "adx": 28.4, "rsi": 62.8, "vol": 1.3, "age": "1d", "strategy": "Trend Pullback", "strategyRet": "+19.4%", "ml": [72, 18, 10], "er": "Jan 30 AMC", "spark": "M0,10 L15,11 L30,8 L45,9 L60,3" },
+    { "ticker": "TSLA", "name": "Tesla Motors Inc.", "avatar": "up", "price": 256.4, "d1": 5.2, "d5": 14.12, "m1": 24.8, "rating": "STRONG BUY", "stars": 5, "bull": 13, "bear": 1, "regime": "Supertrend Bull", "adx": 48.9, "rsi": 78.1, "vol": 3.1, "age": "3d", "strategy": "High Beta Alpha", "strategyRet": "+42.8%", "ml": [81, 12, 7], "er": "Jan 22 AMC", "spark": "M0,14 L12,13 L24,9 L36,10 L48,5 L60,1" },
+    { "ticker": "PLTR", "name": "Palantir Technologies", "avatar": "primaryContainer", "price": 58.12, "d1": 4.1, "d5": 9.8, "m1": 21.4, "rating": "STRONG BUY", "stars": 5, "bull": 12, "bear": 2, "regime": "Breakout Momentum", "adx": 44.2, "rsi": 69.5, "vol": 2.8, "age": "1d", "strategy": "AI Defense", "strategyRet": "+38.5%", "ml": [75, 15, 10], "er": "Feb 12 BMO", "spark": "M0,13 L12,12 L24,8 L36,9 L48,4 L60,1" },
+    { "ticker": "AMD", "name": "Adv. Micro Devices", "avatar": "neutral", "price": 156.9, "d1": 2.18, "d5": 4.9, "m1": 11.2, "rating": "STRONG BUY", "stars": 4, "bull": 10, "bear": 4, "regime": "Base Accumulation", "adx": 31.0, "rsi": 58.4, "vol": 1.6, "age": "2d", "strategy": "Semi Swing", "strategyRet": "+22.4%", "ml": [69, 19, 12], "er": "Jan 28 AMC", "spark": "M0,11 L15,10 L30,6 L45,8 L60,4" },
+    { "ticker": "LLY", "name": "Eli Lilly and Company", "avatar": "primary", "price": 842.1, "d1": 1.85, "d5": 4.2, "m1": 8.9, "rating": "STRONG BUY", "stars": 4, "bull": 11, "bear": 3, "regime": "Secular Health Trend", "adx": 36.5, "rsi": 64.1, "vol": 1.2, "age": "4d", "strategy": "Pharma Bluechip", "strategyRet": "+26.1%", "ml": [74, 16, 10], "er": "Feb 06 BMO", "spark": "M0,12 L15,10 L30,9 L45,5 L60,2" },
+    { "ticker": "META", "name": "Meta Platforms Inc.", "avatar": "primary", "price": 594.3, "d1": 1.64, "d5": 3.85, "m1": 9.1, "rating": "STRONG BUY", "stars": 4, "bull": 10, "bear": 4, "regime": "ATH Continuation", "adx": 32.8, "rsi": 65.2, "vol": 1.4, "age": "1d", "strategy": "Ad Growth Momentum", "strategyRet": "+24.0%", "ml": [71, 18, 11], "er": "Feb 05 AMC", "spark": "M0,10 L15,8 L30,9 L45,4 L60,2" },
+    { "ticker": "AMZN", "name": "Amazon.com Inc.", "avatar": "neutral", "price": 204.5, "d1": 2.05, "d5": 5.12, "m1": 7.8, "rating": "STRONG BUY", "stars": 4, "bull": 11, "bear": 3, "regime": "Cloud CapEx Surge", "adx": 35.4, "rsi": 66.3, "vol": 1.5, "age": "3d", "strategy": "AWS Margin Scaler", "strategyRet": "+27.4%", "ml": [70, 18, 12], "er": "Feb 01 AMC", "spark": "M0,13 L15,11 L30,10 L45,6 L60,3" },
+    { "ticker": "AVGO", "name": "Broadcom Inc.", "avatar": "primary", "price": 171.25, "d1": 1.92, "d5": 4.4, "m1": 10.6, "rating": "STRONG BUY", "stars": 4, "bull": 10, "bear": 3, "regime": "Breakout Retest", "adx": 33.1, "rsi": 63.9, "vol": 1.7, "age": "2d", "strategy": "Semi Swing", "strategyRet": "+21.7%", "ml": [70, 19, 11], "er": "Dec 12 AMC", "spark": "M0,12 L15,11 L30,8 L45,6 L60,2" },
+
+    { "ticker": "MSFT", "name": "Microsoft Corporation", "avatar": "primary", "price": 418.6, "d1": 0.62, "d5": 1.8, "m1": 3.9, "rating": "BUY", "stars": 4, "bull": 9, "bear": 4, "regime": "Range Breakout Setup", "adx": 24.6, "rsi": 57.3, "vol": 1.1, "age": "2d", "strategy": "Trend Pullback", "strategyRet": "+14.2%", "ml": [64, 22, 14], "er": "Jan 28 AMC", "spark": "M0,11 L15,10 L30,9 L45,8 L60,5" },
+    { "ticker": "GOOGL", "name": "Alphabet Inc. Class A", "avatar": "neutral", "price": 176.4, "d1": 0.88, "d5": 2.3, "m1": 5.1, "rating": "BUY", "stars": 4, "bull": 9, "bear": 5, "regime": "Higher Low Structure", "adx": 26.2, "rsi": 59.8, "vol": 1.2, "age": "1d", "strategy": "Value Momentum", "strategyRet": "+12.8%", "ml": [63, 23, 14], "er": "Feb 04 AMC", "spark": "M0,12 L15,11 L30,9 L45,9 L60,5" },
+    { "ticker": "JPM", "name": "JPMorgan Chase & Co.", "avatar": "neutral", "price": 238.9, "d1": 0.41, "d5": 1.6, "m1": 4.4, "rating": "BUY", "stars": 3, "bull": 8, "bear": 4, "regime": "Steepener Beneficiary", "adx": 22.9, "rsi": 61.2, "vol": 0.9, "age": "3d", "strategy": "Financials Carry", "strategyRet": "+11.5%", "ml": [61, 25, 14], "er": "Jan 15 BMO", "spark": "M0,11 L15,11 L30,8 L45,7 L60,5" },
+    { "ticker": "COST", "name": "Costco Wholesale Corp.", "avatar": "up", "price": 912.3, "d1": 0.34, "d5": 1.2, "m1": 3.2, "rating": "BUY", "stars": 3, "bull": 8, "bear": 5, "regime": "Quality Compounder", "adx": 21.4, "rsi": 58.6, "vol": 0.8, "age": "4d", "strategy": "Low Vol Quality", "strategyRet": "+9.6%", "ml": [60, 26, 14], "er": "Dec 11 AMC", "spark": "M0,10 L15,10 L30,9 L45,7 L60,6" },
+
+    { "ticker": "JNJ", "name": "Johnson & Johnson", "avatar": "neutral", "price": 156.2, "d1": -0.12, "d5": 0.4, "m1": -0.8, "rating": "HOLD", "stars": 3, "bull": 6, "bear": 6, "regime": "Sideways Consolidation", "adx": 14.2, "rsi": 49.6, "vol": 0.9, "age": "6d", "strategy": "Mean Reversion", "strategyRet": "+4.1%", "ml": [44, 38, 18], "er": "Jan 21 BMO", "spark": "M0,8 L15,9 L30,8 L45,9 L60,8" },
+    { "ticker": "KO", "name": "The Coca-Cola Company", "avatar": "neutral", "price": 63.45, "d1": 0.08, "d5": -0.3, "m1": -1.1, "rating": "HOLD", "stars": 3, "bull": 5, "bear": 6, "regime": "Low Vol Drift", "adx": 12.8, "rsi": 47.1, "vol": 0.7, "age": "5d", "strategy": "Dividend Carry", "strategyRet": "+3.4%", "ml": [41, 41, 18], "er": "Feb 11 BMO", "spark": "M0,7 L15,8 L30,9 L45,8 L60,9" },
+    { "ticker": "PG", "name": "Procter & Gamble Co.", "avatar": "neutral", "price": 168.7, "d1": -0.21, "d5": -0.6, "m1": 0.4, "rating": "HOLD", "stars": 3, "bull": 6, "bear": 5, "regime": "Range Bound", "adx": 15.5, "rsi": 51.3, "vol": 0.8, "age": "7d", "strategy": "Mean Reversion", "strategyRet": "+3.9%", "ml": [45, 37, 18], "er": "Jan 22 BMO", "spark": "M0,8 L15,7 L30,9 L45,8 L60,8" },
+
+    { "ticker": "INTC", "name": "Intel Corporation", "avatar": "neutral", "price": 22.45, "d1": -2.48, "d5": -5.1, "m1": -9.4, "rating": "SELL", "stars": 2, "bull": 3, "bear": 9, "regime": "Lower High Breakdown", "adx": 29.4, "rsi": 36.2, "vol": 1.8, "age": "1d", "strategy": "Short Momentum", "strategyRet": "+15.3%", "ml": [18, 27, 55], "er": "Jan 30 AMC", "spark": "M0,3 L15,5 L30,6 L45,10 L60,13" },
+    { "ticker": "NKE", "name": "Nike, Inc.", "avatar": "neutral", "price": 74.1, "d1": -1.32, "d5": -3.6, "m1": -7.2, "rating": "SELL", "stars": 2, "bull": 4, "bear": 9, "regime": "Distribution Phase", "adx": 26.7, "rsi": 38.9, "vol": 1.4, "age": "2d", "strategy": "Short Momentum", "strategyRet": "+12.6%", "ml": [21, 28, 51], "er": "Dec 19 AMC", "spark": "M0,4 L15,4 L30,7 L45,9 L60,12" },
+    { "ticker": "BA", "name": "The Boeing Company", "avatar": "neutral", "price": 151.8, "d1": -0.95, "d5": -2.9, "m1": -6.1, "rating": "SELL", "stars": 2, "bull": 4, "bear": 8, "regime": "Failed Breakout", "adx": 23.8, "rsi": 41.5, "vol": 1.3, "age": "3d", "strategy": "Event Fade", "strategyRet": "+9.8%", "ml": [24, 29, 47], "er": "Jan 29 BMO", "spark": "M0,5 L15,6 L30,5 L45,9 L60,11" },
+
+    { "ticker": "SMCI", "name": "Super Micro Computer", "avatar": "down", "price": 28.12, "d1": -8.92, "d5": -18.4, "m1": -32.6, "rating": "STRONG SELL", "stars": 1, "bull": 1, "bear": 12, "regime": "Capitulation Breakdown", "adx": 51.3, "rsi": 22.4, "vol": 4.2, "age": "1d", "strategy": "Crash Short", "strategyRet": "+36.1%", "ml": [8, 16, 76], "er": "Feb 04 AMC", "spark": "M0,1 L12,3 L24,5 L36,9 L48,12 L60,15" },
+    { "ticker": "WBA", "name": "Walgreens Boots Alliance", "avatar": "down", "price": 9.84, "d1": -3.41, "d5": -7.9, "m1": -15.2, "rating": "STRONG SELL", "stars": 1, "bull": 2, "bear": 11, "regime": "Secular Downtrend", "adx": 38.6, "rsi": 27.9, "vol": 2.2, "age": "2d", "strategy": "Short Momentum", "strategyRet": "+22.7%", "ml": [11, 19, 70], "er": "Jan 09 BMO", "spark": "M0,2 L15,4 L30,7 L45,10 L60,14" },
+    { "ticker": "LULU", "name": "Lululemon Athletica", "avatar": "down", "price": 281.5, "d1": -2.76, "d5": -6.2, "m1": -12.9, "rating": "STRONG SELL", "stars": 1, "bull": 2, "bear": 11, "regime": "Gap Down Continuation", "adx": 34.2, "rsi": 29.6, "vol": 2.6, "age": "1d", "strategy": "Event Fade", "strategyRet": "+18.4%", "ml": [13, 20, 67], "er": "Dec 05 AMC", "spark": "M0,2 L15,3 L30,8 L45,9 L60,13" }
+  ],
+  "summary": {
+    "STRONG BUY": { "label": "Universe Average (Strong Buy 42 Stocks):", "d1": "1D +2.64%", "d5": "5D +6.82%", "rsi": "64.8", "hitRate": "63.4%", "cap": "$14.8T" },
+    "BUY": { "label": "Universe Average (Buy 114 Stocks):", "d1": "1D +0.71%", "d5": "5D +2.14%", "rsi": "58.9", "hitRate": "57.6%", "cap": "$11.2T" },
+    "HOLD": { "label": "Universe Average (Hold 208 Stocks):", "d1": "1D -0.05%", "d5": "5D +0.22%", "rsi": "49.4", "hitRate": "50.1%", "cap": "$9.6T" },
+    "SELL": { "label": "Universe Average (Sell 98 Stocks):", "d1": "1D -1.18%", "d5": "5D -3.40%", "rsi": "39.2", "hitRate": "57.9%", "cap": "$3.1T" },
+    "STRONG SELL": { "label": "Universe Average (Strong Sell 38 Stocks):", "d1": "1D -3.62%", "d5": "5D -9.84%", "rsi": "27.8", "hitRate": "65.2%", "cap": "$0.6T" },
+    "ALL": { "label": "Universe Average (All 500 Stocks):", "d1": "1D +0.42%", "d5": "5D +1.36%", "rsi": "54.1", "hitRate": "55.0%", "cap": "$49.7T" }
+  }
+}

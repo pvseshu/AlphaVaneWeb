@@ -1,0 +1,50 @@
+{
+  "kpis": {
+    "rules": { "active": 42, "paused": 6, "pct": 87.5 },
+    "dispatched": { "value": 184, "delta": "+12.4%", "sla": "99.89% SLA", "acks": "184 / 184 ACKs" },
+    "latency": { "value": "1.4ms", "ipc": "HYDRA IPC", "slack": "11.8ms SLACK", "jitter": "Jitter: ±0.12ms variance" },
+    "dlq": { "dropped": 0, "retry": "1 AUTO-RETRY", "backlog": "0 backlog items" },
+    "engine": { "state": "STATE: NOMINAL", "sync": "SYNC_OK", "router": "SIG-ROUTER: v4.28" }
+  },
+  "categories": [
+    { "key": "all", "label": "ALL", "count": 48 },
+    { "key": "price", "label": "PRICE & VOL", "count": 18 },
+    { "key": "tech", "label": "TECHNICALS", "count": 12 },
+    { "key": "quant", "label": "QUANT STRATS", "count": 9 },
+    { "key": "risk", "label": "RISK & GUARDRAILS", "count": 9 }
+  ],
+  "rules": [
+    { "id": "ALT-081", "target": "NVDA", "universe": "EQUITY", "category": "tech", "condition": "RSI(14) > 75.00 on 15m", "detail": "Current: 78.42 · Delta: +3.42σ", "routes": [["HYDRA-OMS", "oms"], ["#quant-desk", "plain"]], "live": true },
+    { "id": "ALT-079", "target": "AAPL / QQQ", "universe": "PAIR SPREAD", "category": "quant", "condition": "Spread Z-Score |Z| ≥ 2.20σ", "detail": "Mean Reversion 20D Window · Current: 2.31σ", "routes": [["HYDRA-OMS", "oms"], ["DISCORD-STAT", "plain"]], "live": true },
+    { "id": "ALT-076", "target": "SPY", "universe": "DERIVATIVES", "category": "price", "condition": "IV Rank > 85.0% (30-DTE)", "detail": "Current IV: 24.8% · HV: 14.2%", "routes": [["SLACK #vol-risk", "plain"], ["PAGER", "danger"]], "live": true },
+    { "id": "ALT-072", "target": "PORTFOLIO", "universe": "RISK RAIL", "category": "risk", "condition": "Daily Session Drawdown > -2.50%", "detail": "Current DD: -0.42% · Kill Switch Arm Trigger", "routes": [["ALL CHANNELS", "danger"], ["SMS EMERG", "warn"]], "risk": true, "live": true },
+    { "id": "ALT-068", "target": "IWM (R2K)", "universe": "INDEX", "category": "price", "condition": "VWAP Breakout + Volume > 3.0x 20DMA", "detail": "Relative Vol: 1.12x · Below Trigger", "routes": [["SLACK #momentum", "plain"]], "live": false },
+    { "id": "ALT-065", "target": "TSLA", "universe": "OPTION VOL", "category": "quant", "condition": "Net Dealer Gamma (GEX) flips < -$250M", "detail": "Current: +$42M · Volatility Acceleration Bias", "routes": [["HYDRA-OMS", "oms"], ["TELEGRAM BOT", "plain"]], "live": true }
+  ],
+  "log": [
+    { "time": "14:52:11.802", "level": "INFO", "text": "[#ALT-081] NVDA crossed threshold 142.50 at $142.85. RSI(14)=78.42 > 75.00", "result": "→ POST https://oms.alphavane.internal/v1/signals (200 OK 1.4ms)", "resultTone": "up", "json": true },
+    { "time": "14:51:58.214", "level": "DISPATCH", "text": "[#ALT-079] Pair Z-Score Arbitrage fired. AAPL/QQQ sigma deviation 2.31σ", "result": "→ SLACK Webhook #quant-signals delivered (11.2ms)", "resultTone": "up", "json": true },
+    { "time": "14:49:10.004", "level": "HEARTBEAT", "text": "Dispatcher socket ACK: 42 rules evaluated against 3,842 Level-1 ticks/sec.", "result": "0 drops", "resultTone": "neutral" },
+    { "time": "14:45:03.490", "level": "RETRY", "text": "[#ALT-065] Telegram Gateway connection reset by peer. Auto-retry 1/3 queued.", "result": "→ Delivered on retry #1 (210ms)", "resultTone": "up", "json": true },
+    { "time": "14:40:12.119", "level": "INFO", "text": "[#ALT-076] SPY 30-DTE IV Rank 86.2% exceeds barrier 85.0%. Target: PagerDuty Risk P1", "result": "→ PD Trigger Incident #98241 CREATED (42ms)", "resultTone": "up", "json": true }
+  ],
+  "composer": {
+    "metrics": ["Implied Vol Rank (%)", "RSI (14)", "Price", "Spread Z-Score", "RVOL (20D)", "Daily Drawdown (%)"],
+    "operators": ["≥ Greater than or Equal", "≤ Less than or Equal", "Crosses Above", "Crosses Below"],
+    "destinations": [
+      { "key": "oms", "label": "Hydra Execution OMS", "checked": true },
+      { "key": "slack", "label": "Slack #quant-desk", "checked": true },
+      { "key": "pager", "label": "PagerDuty Tier-1", "checked": false },
+      { "key": "webhook", "label": "Custom Webhook POST", "checked": true }
+    ],
+    "webhook": "https://api.internal-quant.corp/v2/ingest/alerts",
+    "secret": "••••••••••••9f4a"
+  },
+  "endpoints": [
+    { "name": "Hydra OMS Engine (v4.8)", "detail": "UNIX Socket: /run/hydra.sock", "latency": "0.8ms", "status": "200 OK", "state": "up" },
+    { "name": "Slack Bot #quant-signals", "detail": "OAuth 2.0 Bearer Valid", "latency": "11.8ms", "status": "HTTP 200", "state": "up" },
+    { "name": "PagerDuty On-Call (Risk P1)", "detail": "Events API v2 Integration", "latency": "42.1ms", "status": "STANDBY", "state": "up" },
+    { "name": "Backup AWS SQS DLQ", "detail": "us-east-1 fifo-alerts-dead", "latency": "0 Queued", "status": "DRAINED", "state": "idle" }
+  ],
+  "jitter": { "avg": "AVG: 1.42ms", "path": "M 0,22 L 20,20 L 40,24 L 60,18 L 80,21 L 100,19 L 120,23 L 140,17 L 160,20 L 180,19 L 200,22 L 220,15 L 240,20 L 260,18 L 280,21 L 300,19 L 320,22 L 340,18 L 360,20 L 380,17" }
+}

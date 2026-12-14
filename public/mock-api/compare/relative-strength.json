@@ -1,0 +1,57 @@
+{
+  "benchmark": "SPY (S&P 500 ETF)",
+  "modes": ["% Change (0.0% Base)", "Absolute Price", "Ratio to SPY"],
+  "timeframes": ["1M", "3M", "6M", "1Y", "3Y", "5Y", "YTD"],
+  "maxTickers": 8,
+  "tickers": [
+    { "symbol": "NVDA", "color": "#00E676", "weight": 25, "rs": 99, "ret": "+184.2%", "beta": "1.84", "sharpe": "2.48", "maxDD": "-18.4%", "alpha": "99.4%",
+      "path": "M 20,250 C 120,230 220,185 360,150 C 500,120 620,95 740,65 C 820,45 880,42 940,38", "end": 38, "rsPath": "M 20,64 C 140,55 260,35 420,24 C 600,16 780,12 940,8", "glow": true,
+      "val": { "cap": "$2.38T", "pe": "36.4x", "rvol": "1.48x", "rvolHot": true, "rsi": "71.2", "rsiHot": true, "dist": "+41.2%", "er": "May 22 (±8.4%)" } },
+    { "symbol": "AAPL", "color": "#00E5FF", "weight": 20, "rs": 84, "ret": "+31.4%", "beta": "1.05", "sharpe": "1.62", "maxDD": "-11.2%", "alpha": "82.5%",
+      "path": "M 20,250 C 140,235 280,248 420,225 C 580,205 760,210 940,202", "end": 202, "rsPath": "M 20,64 C 180,68 340,60 520,59 C 700,56 840,58 940,57",
+      "val": { "cap": "$2.94T", "pe": "28.2x", "rvol": "0.94x", "rsi": "58.4", "dist": "+9.8%", "er": "Aug 01 (±4.1%)" } },
+    { "symbol": "MSFT", "color": "#4C8DFF", "weight": 20, "rs": 82, "ret": "+24.8%", "beta": "1.12", "sharpe": "1.54", "maxDD": "-12.6%", "alpha": "84.1%",
+      "path": "M 20,250 C 160,240 320,225 480,220 C 640,212 800,205 940,213", "end": 213, "rsPath": "M 20,64 C 200,61 380,58 560,60 C 720,62 860,61 940,61",
+      "val": { "cap": "$3.12T", "pe": "31.6x", "rvol": "1.02x", "rsi": "54.1", "dist": "+12.4%", "er": "Jul 23 (±3.9%)" } },
+    { "symbol": "GOOGL", "color": "#FFB300", "weight": 15, "rs": 89, "ret": "+38.6%", "beta": "1.18", "sharpe": "1.81", "maxDD": "-14.1%", "alpha": "88.7%",
+      "path": "M 20,250 C 150,242 300,220 460,215 C 620,195 780,185 940,191", "end": 191, "rsPath": "M 20,64 C 160,66 320,55 500,52 C 680,48 820,50 940,49",
+      "val": { "cap": "$2.18T", "pe": "22.4x", "rvol": "1.19x", "rvolHot": true, "rsi": "66.8", "rsiHot": true, "dist": "+18.1%", "er": "Jul 25 (±4.8%)" } },
+    { "symbol": "AMZN", "color": "#D500F9", "weight": 20, "rs": 93, "ret": "+44.2%", "beta": "1.29", "sharpe": "1.94", "maxDD": "-15.8%", "alpha": "91.2%",
+      "path": "M 20,250 C 140,245 290,228 470,202 C 650,188 810,172 940,182", "end": 182, "rsPath": "M 20,64 C 170,62 330,50 510,46 C 690,44 830,42 940,41",
+      "val": { "cap": "$1.94T", "pe": "41.1x", "rvol": "1.08x", "rsi": "62.3", "dist": "+15.7%", "er": "Jul 30 (±5.2%)" } }
+  ],
+  "base": { "symbol": "SPY", "rs": 50, "ret": "+22.4%", "beta": "1.00", "sharpe": "1.41", "maxDD": "-10.1%", "excess": "0.0%", "path": "M 20,250 C 150,245 300,242 450,235 C 600,228 750,220 940,216", "end": 216 },
+  "chart": {
+    "xLabels": ["May 23", "Jul 23", "Sep 23", "Nov 23", "Jan 24", "Mar 24", "May 24 (Today)"],
+    "yLabels": ["+200.0%", "+150.0%", "+100.0%", "+50.0%"],
+    "event": { "label": "FED CUT PAUSE", "left": 38 },
+    "earnings": { "label": "NVDA Q4", "left": 72 },
+    "tooltipDate": "Date: 2024-05-18"
+  },
+  "correlation": {
+    "avg": "Avg Pairwise ρ: 0.61",
+    "matrix": {
+      "NVDA": { "NVDA": 1.0, "AAPL": 0.52, "MSFT": 0.64, "GOOGL": 0.58, "AMZN": 0.67, "SPY": 0.82 },
+      "AAPL": { "NVDA": 0.52, "AAPL": 1.0, "MSFT": 0.76, "GOOGL": 0.63, "AMZN": 0.65, "SPY": 0.79 },
+      "MSFT": { "NVDA": 0.64, "AAPL": 0.76, "MSFT": 1.0, "GOOGL": 0.74, "AMZN": 0.78, "SPY": 0.88 },
+      "GOOGL": { "NVDA": 0.58, "AAPL": 0.63, "MSFT": 0.74, "GOOGL": 1.0, "AMZN": 0.71, "SPY": 0.81 },
+      "AMZN": { "NVDA": 0.67, "AAPL": 0.65, "MSFT": 0.78, "GOOGL": 0.71, "AMZN": 1.0, "SPY": 0.84 },
+      "SPY": { "NVDA": 0.82, "AAPL": 0.79, "MSFT": 0.88, "GOOGL": 0.81, "AMZN": 0.84, "SPY": 1.0 }
+    },
+    "warning": "High Tech Mega-Cap Beta Loading (>0.75 Co-Movement)",
+    "effectiveN": "2.14"
+  },
+  "pairs": [
+    { "pair": "NVDA / AMD", "tag": "SHORT NVDA / LONG AMD", "z": "+2.42 σ", "zTone": "down", "halfLife": "8.4 Days", "pval": "0.012", "roi": "+4.8%", "deployTone": "short" },
+    { "pair": "MSFT / GOOGL", "tag": "LONG MSFT / SHORT GOOGL", "z": "-1.85 σ", "zTone": "up", "halfLife": "14.1 Days", "pval": "0.028", "roi": "+3.2%", "deployTone": "long" }
+  ],
+  "radar": {
+    "axes": [["MOMENTUM", 150, 12], ["GROWTH", 262, 58], ["QUALITY", 282, 178], ["DIVIDEND", 180, 256], ["VALUE", 60, 232], ["VOLATILITY", 0, 106]],
+    "series": [
+      { "symbol": "NVDA", "points": "150,26 242,65 240,165 158,150 90,155 36,112", "opacity": 0.25 },
+      { "symbol": "AAPL", "points": "150,58 200,90 262,170 174,215 110,185 85,124", "opacity": 0.2 }
+    ],
+    "foot": [["NVDA Momentum Z:", "+2.91"], ["AAPL Quality Score:", "98th %tile"]]
+  },
+  "model": "Active Strategy Model: Factor Momentum Weighted Alpha v9.4"
+}

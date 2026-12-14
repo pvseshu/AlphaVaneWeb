@@ -1,0 +1,130 @@
+{
+  "header": {
+    "title": "Auto-Trade Automation Engine",
+    "route": "/autotrade",
+    "status": "Active & Dispatching",
+    "omsLatency": "0.8ms",
+    "tickFeed": "L2 Direct SIP",
+    "paperBalance": "($142,500.00)",
+    "liveBroker": "(Alpaca)"
+  },
+  "guardrails": {
+    "dailyLoss": { "used": "$2,450.00", "limit": "$5,000.00", "pct": 49.0 },
+    "capital": { "used": "$84,200.00", "limit": "$150,000.00", "pct": 56.1 },
+    "resting": "3 IN-FLIGHT",
+    "autoHedge": "READY"
+  },
+  "kpis": {
+    "rules": { "value": "6 Rules", "paper": "4 Paper Active", "live": "2 Live-Ready" },
+    "executions": { "value": "148", "winRate": "66.2%", "pf": "2.18x" },
+    "pnl": { "value": "+$12,480.50", "pct": "+8.76%", "spark": "M0,18 L15,14 L30,15 L45,10 L60,11 L75,6 L90,8 L105,3 L120,1" },
+    "trailing": { "value": "8 Positions", "gap": "4.2% ATR" },
+    "oms": { "failed": "0 Failed", "total": "/ 148", "slippage": "0.012% (1.2 bps)" }
+  },
+  "rules": [
+    {
+      "id": "AT-042", "name": "NVDA Momentum Rider", "state": "active",
+      "chip": ["Target: ", ["NVDA", "defaultMono"], " (Semis)"],
+      "status": "Active · 14 Trades", "pnl": "+$4,120.00 (Win 71.4%)",
+      "actions": ["pause", "edit", "exit", "history"],
+      "grid": [
+        { "label": "Trigger Logic", "text": [["STRONG BUY", "upSemibold"], " & RSI>60 & B/B>=10/2"], "title": "Signal == STRONG BUY & RSI > 60 & Bull/Bear >= 10/2" },
+        { "label": "Allocation & Position", "text": ["$15,000 / Max 10% · ", ["150 shs held", "primaryMedium"]] },
+        { "label": "Exit Protection", "text": "Trail 8.0% | Target +15% | Reg Switch", "title": "Trailing Stop 8.0% + Profit Target +15.0% + Reg Switch to SELL" }
+      ],
+      "footer": [["Last Fired: ", ["Today 09:34 MST", "default"]], ["Current Order Status: ", ["PROTECTED BY TRAIL ($134.10)", "up"]]],
+      "footerRight": [["Rule Health: 99.8%", "primary"]]
+    },
+    {
+      "id": "AT-045", "name": "S&P 500 Alpha Breakout Basket", "state": "active",
+      "chip": ["Universe: ", ["SP500 Tech/Health >$50B", "defaultMono"]],
+      "status": "Active · 32 Trades", "pnl": "+$5,840.00 (Win 62.5%)",
+      "actions": ["pause", "edit", "history"],
+      "grid": [
+        { "label": "Trigger Logic", "text": "Quant Alpha >= 95% & New 20D Donchian High" },
+        { "label": "Allocation & Position", "text": ["$10,000 / ticket · ", ["3 of 5 active slots", "primaryMedium"]] },
+        { "label": "Exit Protection", "text": "ATR(14) 2.5x Dynamic Trailing Stop" }
+      ],
+      "footer": [["Last Fired: ", ["Yesterday 14:12 MST (LLY +2.4%)", "default"]]],
+      "footerRight": ["Basket Utilization: ", ["$30,000 / $50,000 Deployed", "primary"]]
+    },
+    {
+      "id": "AT-038", "name": "Mean Reversion Dip Buyer", "state": "active", "triggeredToday": true,
+      "chip": ["Watchlist: ", ["Liquid Tech (4)", "defaultMono"]],
+      "status": "Active · 18 Trades", "pnl": "+$2,190.00 (Win 61.1%)",
+      "actions": ["pause", "edit", "history"],
+      "grid": [
+        { "label": "Trigger Logic", "text": "RSI(14) < 32 & Price > 200 SMA & F&G < 30" },
+        { "label": "Allocation & Position", "text": ["$8,000 Limit @ VWAP - 1.2% · ", ["Resting: AAPL", "upMedium"]] },
+        { "label": "Exit Protection", "text": "Take Profit @ 21 EMA / Max 5 Days" }
+      ],
+      "footer": [["Last Fired: ", ["Today 11:22 MST (AAPL 75 shs @ $227.80)", "default"]]],
+      "footerRight": ["Pending Scans: ", ["MSFT, GOOGL, AMZN", "muted"]]
+    },
+    {
+      "id": "AT-029", "name": "Earnings Volatility Straddle Killer", "state": "paused", "pauseKind": "risk",
+      "chip": "Reporting < 24h (IV > 85%)",
+      "status": "Paused · Risk Cap Exceeded",
+      "actions": ["resume", "edit"],
+      "grid": [
+        { "label": "Trigger", "text": "Earnings IV Spike > 85% Delta Neutral" },
+        { "label": "Allocation", "text": "$5,000 Max Exposure" },
+        { "label": "Reason Paused", "text": "Daily Loss guardrail reached 49% limit", "tone": "error" }
+      ]
+    },
+    {
+      "id": "AT-017", "name": "Short Overextended Parabolic", "state": "paused", "pauseKind": "margin",
+      "chip": "RSI > 82 + Bear Divergence",
+      "status": "Paused · Requires Live Margin",
+      "actions": ["margin", "edit"],
+      "grid": [
+        { "label": "Trigger", "text": "Daily RSI > 82 with MACD Bear Roll" },
+        { "label": "Allocation", "text": "$12,000 Borrow Limit" },
+        { "label": "Account State", "text": "Paper account is Non-Margin" }
+      ]
+    }
+  ],
+  "stream": [
+    {
+      "time": "13:58:12 MST", "badge": ["ACKNOWLEDGED", "ack"],
+      "ticker": "NVDA", "action": ["TRAILING_STOP UPDATED", "upMedium"], "value": ["+0.98% Lock", "up"],
+      "note": ["Pegged floor: $132.80 → ", ["$134.10", "defaultBold"], " (Rule #AT-042)"]
+    },
+    {
+      "time": "11:22:04 MST", "badge": ["FILLED", "filled"],
+      "ticker": "AAPL", "action": ["BUY LIMIT", "upMedium"], "qty": "75 shs", "value": ["$227.80", "defaultSemibold"],
+      "meta": [["Latency: ", ["4.2ms", "upBold"]], ["Rule: ", ["#AT-038", "primaryBold"]]]
+    },
+    {
+      "time": "09:34:10 MST", "badge": ["FILLED", "filled"],
+      "ticker": "NVDA", "action": ["BUY MARKET", "upMedium"], "qty": "150 shs", "value": ["$132.40", "defaultSemibold"],
+      "meta": [["Ticket: $19,860.00"], ["Slip: ", ["0.00%", "upBold"]]]
+    },
+    {
+      "time": "09:15:02 MST", "badge": ["REJECTED_SAFETY", "rejected"],
+      "ticker": "TSLA", "action": ["CONDITIONAL CANCELLED", "tertiaryMedium"], "value": ["BLOCKED", "errorSemibold"],
+      "note": "Max daily risk threshold guardrail activated (Rule #AT-029)", "noteTone": "error"
+    },
+    {
+      "time": "09:00:01 MST", "badge": ["RESTING", "ack"],
+      "ticker": "MSFT", "action": ["LIMIT ORDER", "mutedMedium"], "qty": "30 shs", "value": ["$418.50", "defaultSemibold"],
+      "note": "Waiting VWAP delta trigger (-1.2%)", "noWrap": false
+    }
+  ],
+  "builder": {
+    "steps": [
+      { "step": "STEP 01", "title": "Universe / Ticker", "text": "Index, Sector or Fixed Symbol" },
+      { "step": "STEP 02", "title": "Signal Triggers", "text": "Quant Alpha, RSI, Donchian, F&G" },
+      { "step": "STEP 03", "title": "Position Sizing", "text": "Fixed $, % Nav, Volatility Parity" },
+      { "step": "STEP 04", "title": "Stop & Target", "text": "Trailing ATR, Profit Ladder, Time" },
+      { "step": "STEP 05", "title": "Execution Mode", "text": "Limit, Pegged VWAP, Paper/Live" },
+      { "step": "STEP 06", "title": "Safety Guardrails", "text": "Active Circuit Breakers", "guard": true }
+    ],
+    "guardrails": [
+      ["Max Slippage: ", "0.05%"],
+      ["Circuit Breaker: ", "Auto-Halt @ -$5,000"],
+      ["Wash Sale Shield: ", "ENFORCED"],
+      ["Macro Event Blackout: ", "FOMC / CPI Locked"]
+    ]
+  }
+}

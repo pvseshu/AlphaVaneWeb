@@ -1,0 +1,857 @@
+{
+  "macroStrip": {
+    "items": [
+      {
+        "label": "VIX Volatility",
+        "value": "13.82",
+        "change": "-0.48 (-3.36%)",
+        "tone": "up",
+        "spark": "M1 4 L9 7 L17 5 L25 11 L33 9 L41 14 L47 12"
+      },
+      {
+        "label": "US 10Y Yield",
+        "value": "4.412%",
+        "change": "+0.021 (+0.48%)",
+        "tone": "down",
+        "spark": "M1 12 L10 11 L18 8 L27 9 L35 4 L43 5 L47 2"
+      },
+      {
+        "label": "US Dollar DXY",
+        "value": "104.25",
+        "change": "-0.18 (-0.17%)",
+        "tone": "up",
+        "spark": "M1 3 L11 6 L19 5 L28 10 L36 8 L44 12 L47 13"
+      },
+      {
+        "label": "WTI Crude",
+        "value": "$71.40",
+        "change": "+1.15%",
+        "tone": "up",
+        "spark": "M1 13 L12 11 L20 7 L29 8 L37 4 L44 6 L47 2"
+      },
+      {
+        "label": "BTC / USD",
+        "value": "$91,420",
+        "change": "+2.84%",
+        "tone": "up",
+        "pulse": true,
+        "spark": "M1 14 L8 12 L16 13 L25 8 L33 5 L41 6 L47 1"
+      },
+      {
+        "label": "Gold (Spot)",
+        "value": "$2,642.50",
+        "change": "+0.38%",
+        "tone": "up",
+        "spark": "M1 9 L11 8 L20 10 L28 6 L36 5 L43 4 L47 2"
+      }
+    ],
+    "clock": "11:46:12 MST",
+    "tick": "NY TICK: +412"
+  },
+  "sentiment": {
+    "cnn": {
+      "title": "CNN Fear & Greed",
+      "value": 68,
+      "label": "Greed",
+      "footer": "Prev: 65"
+    },
+    "house": {
+      "title": "Breadth Index",
+      "value": 74,
+      "label": "Greed",
+      "footer": "Avg of 6 breadth checks",
+      "change": 3,
+      "info": {
+        "method": "Our own score: the average of 6 breadth checks on the demo universe, each scaled 0-100. Calculated from daily closes, not CNN's index.",
+        "components": [
+          {
+            "label": "Above 50-day SMA",
+            "hint": "",
+            "value": 78
+          },
+          {
+            "label": "Above 200-day SMA",
+            "hint": "",
+            "value": 64
+          },
+          {
+            "label": "Advancers",
+            "hint": "",
+            "value": 65
+          },
+          {
+            "label": "Near 20-day highs",
+            "hint": "",
+            "value": 87
+          },
+          {
+            "label": "Mean RSI(14)",
+            "hint": "",
+            "value": 71
+          },
+          {
+            "label": "Strong Buy share",
+            "hint": "",
+            "value": 84
+          }
+        ],
+        "bands": [
+          {
+            "from": 0,
+            "to": 25,
+            "label": "Extreme Fear"
+          },
+          {
+            "from": 25,
+            "to": 45,
+            "label": "Fear"
+          },
+          {
+            "from": 45,
+            "to": 55,
+            "label": "Neutral"
+          },
+          {
+            "from": 55,
+            "to": 75,
+            "label": "Greed"
+          },
+          {
+            "from": 75,
+            "to": 100,
+            "label": "Extreme Greed"
+          }
+        ]
+      }
+    },
+    "history": [
+      {
+        "label": "1W AGO",
+        "value": 58
+      },
+      {
+        "label": "1M AGO",
+        "value": 42
+      },
+      {
+        "label": "1Y AGO",
+        "value": 52
+      }
+    ],
+    "gauges": [
+      {
+        "label": "Universe > 50 SMA",
+        "bars": [
+          {
+            "pct": 78,
+            "tone": "up"
+          }
+        ],
+        "value": "78% Bullish",
+        "tone": "up"
+      },
+      {
+        "label": "Universe > 200 SMA",
+        "bars": [
+          {
+            "pct": 64,
+            "tone": "up"
+          }
+        ],
+        "value": "64% Bullish",
+        "tone": "up"
+      },
+      {
+        "label": "New Highs vs Lows",
+        "bars": [
+          {
+            "pct": 87.5,
+            "tone": "up"
+          },
+          {
+            "pct": 12.5,
+            "tone": "down"
+          }
+        ],
+        "value": "84 / 12 (+72)",
+        "tone": "default"
+      },
+      {
+        "label": "Advance / Decline Ratio",
+        "bars": [
+          {
+            "pct": 65,
+            "tone": "up"
+          }
+        ],
+        "value": "1.85x Bull",
+        "tone": "up"
+      },
+      {
+        "label": "Universe Mean RSI(14)",
+        "bars": [
+          {
+            "pct": 58.4,
+            "tone": "primary"
+          }
+        ],
+        "value": "58.4 Norm",
+        "tone": "primary"
+      },
+      {
+        "label": "Strong Buy vs Strong Sell",
+        "bars": [
+          {
+            "pct": 84,
+            "tone": "strongUp"
+          },
+          {
+            "pct": 16,
+            "tone": "strongDown"
+          }
+        ],
+        "value": "42 vs 8 (5.2x)",
+        "tone": "strongUp"
+      }
+    ],
+    "aggregate": "EXPANSIVE RISK-ON"
+  },
+  "regime": {
+    "defaultIndex": "SPY",
+    "timeframes": [
+      "1M",
+      "3M",
+      "6M",
+      "1Y",
+      "2Y"
+    ],
+    "defaultTimeframe": "6M",
+    "indices": {
+      "SPY": {
+        "price": "$592.40",
+        "change": "+0.42% (+$2.48)",
+        "up": true,
+        "ema50": "$581.20",
+        "ema200": "$548.60",
+        "price_path": "M 0 135 L 50 145 L 100 160 L 160 148 L 220 120 L 290 128 L 350 95 L 420 110 L 490 85 L 560 70 L 640 48 L 710 38 L 800 24",
+        "ema50_path": "M 0 140 Q 180 135 320 100 T 560 70 T 800 45",
+        "ema200_path": "M 0 150 Q 200 145 400 130 T 800 110",
+        "last": [
+          800,
+          24
+        ]
+      },
+      "QQQ": {
+        "price": "$518.25",
+        "change": "+0.78% (+$4.01)",
+        "up": true,
+        "ema50": "$503.40",
+        "ema200": "$471.15",
+        "price_path": "M 0 140 L 50 152 L 100 165 L 160 150 L 220 118 L 290 122 L 350 90 L 420 98 L 490 72 L 560 60 L 640 40 L 710 30 L 800 16",
+        "ema50_path": "M 0 145 Q 180 138 320 98 T 560 62 T 800 36",
+        "ema200_path": "M 0 155 Q 200 148 400 128 T 800 100",
+        "last": [
+          800,
+          16
+        ]
+      },
+      "IWM": {
+        "price": "$228.60",
+        "change": "-0.31% (-$0.71)",
+        "up": false,
+        "ema50": "$226.10",
+        "ema200": "$214.80",
+        "price_path": "M 0 120 L 50 132 L 100 150 L 160 146 L 220 130 L 290 136 L 350 112 L 420 120 L 490 104 L 560 96 L 640 84 L 710 78 L 800 82",
+        "ema50_path": "M 0 128 Q 180 130 320 115 T 560 98 T 800 86",
+        "ema200_path": "M 0 145 Q 200 140 400 128 T 800 112",
+        "last": [
+          800,
+          82
+        ]
+      },
+      "DIA": {
+        "price": "$441.80",
+        "change": "+0.18% (+$0.79)",
+        "up": true,
+        "ema50": "$436.90",
+        "ema200": "$418.20",
+        "price_path": "M 0 130 L 50 138 L 100 150 L 160 142 L 220 124 L 290 126 L 350 104 L 420 112 L 490 92 L 560 82 L 640 66 L 710 58 L 800 48",
+        "ema50_path": "M 0 136 Q 180 132 320 106 T 560 80 T 800 58",
+        "ema200_path": "M 0 148 Q 200 144 400 130 T 800 114",
+        "last": [
+          800,
+          48
+        ]
+      }
+    },
+    "status": {
+      "label": "ACTIVE: RISK-ON REGIME",
+      "score": "88.4/100",
+      "allocation": "100% Equity / 0% Hedge"
+    },
+    "phases": [
+      {
+        "label": "Correction Phase (Aug)",
+        "position": "left"
+      },
+      {
+        "label": "Accumulation Range",
+        "position": "center"
+      },
+      {
+        "label": "Risk-On Momentum Expansion",
+        "position": "right"
+      }
+    ],
+    "volume": [
+      [
+        "up",
+        40,
+        3
+      ],
+      [
+        "down",
+        40,
+        5
+      ],
+      [
+        "down",
+        40,
+        6
+      ],
+      [
+        "up",
+        40,
+        4
+      ],
+      [
+        "up",
+        40,
+        7
+      ],
+      [
+        "up",
+        40,
+        3
+      ],
+      [
+        "up",
+        50,
+        5
+      ],
+      [
+        "up",
+        60,
+        8
+      ],
+      [
+        "down",
+        40,
+        4
+      ],
+      [
+        "up",
+        50,
+        6
+      ],
+      [
+        "up",
+        70,
+        7
+      ],
+      [
+        "up",
+        80,
+        9
+      ],
+      [
+        "up",
+        90,
+        10
+      ],
+      [
+        "up",
+        100,
+        8
+      ]
+    ],
+    "stance": "Breakout Momentum & Trend Follow",
+    "cagr": "+31.2% Backtested 3Y CAGR"
+  },
+  "ratingBuckets": [
+    {
+      "rating": "STRONG BUY",
+      "delta": "+5 today",
+      "deltaTone": "up",
+      "count": 42,
+      "tone": "strongUp",
+      "spark": "M2 18 L16 14 L28 15 L42 6 L54 8 L62 2",
+      "avgReturn": "+3.8% (61% Hit)",
+      "returnTone": "up"
+    },
+    {
+      "rating": "BUY",
+      "delta": "+12 today",
+      "deltaTone": "up",
+      "count": 114,
+      "tone": "up",
+      "spark": "M2 16 L14 17 L28 11 L40 12 L52 7 L62 4",
+      "avgReturn": "+2.1% (57% Hit)",
+      "returnTone": "up"
+    },
+    {
+      "rating": "HOLD",
+      "delta": "-8 today",
+      "deltaTone": "neutral",
+      "count": 208,
+      "tone": "neutral",
+      "spark": "M2 10 L14 8 L28 12 L40 10 L52 11 L62 10",
+      "avgReturn": "+0.4% (50% Hit)",
+      "returnTone": "default"
+    },
+    {
+      "rating": "SELL",
+      "delta": "-6 today",
+      "deltaTone": "neutral",
+      "count": 98,
+      "tone": "down",
+      "spark": "M2 4 L14 7 L28 6 L40 13 L52 11 L62 16",
+      "avgReturn": "-1.8% (42% Hit)",
+      "returnTone": "down"
+    },
+    {
+      "rating": "STRONG SELL",
+      "delta": "-3 today",
+      "deltaTone": "neutral",
+      "count": 38,
+      "tone": "strongDown",
+      "spark": "M2 3 L14 8 L28 7 L40 14 L50 12 L62 19",
+      "avgReturn": "-4.2% (34% Hit)",
+      "returnTone": "strongDown"
+    }
+  ],
+  "breadth": {
+    "tracking": "S&P 500 Tracking",
+    "advancing": 342,
+    "declining": 158,
+    "advancingPct": 68.4,
+    "above200": {
+      "value": "64.2%",
+      "spark": "M1 12 L16 14 L32 8 L48 6 L63 2"
+    },
+    "highsLows": {
+      "highs": 48,
+      "lows": 6
+    },
+    "cmf": {
+      "flow": "+$1.84B",
+      "value": "+0.18"
+    },
+    "liquidity": "AMPLE INSTITUTIONAL INFLOW"
+  },
+  "sectors": {
+    "1D": [
+      {
+        "symbol": "XLK",
+        "name": "Tech",
+        "change": 1.82,
+        "leader": true
+      },
+      {
+        "symbol": "XLC",
+        "name": "Comm Serv",
+        "change": 1.15
+      },
+      {
+        "symbol": "XLY",
+        "name": "Consumer D",
+        "change": 0.94
+      },
+      {
+        "symbol": "XLF",
+        "name": "Financials",
+        "change": 0.48
+      },
+      {
+        "symbol": "XLI",
+        "name": "Industrials",
+        "change": 0.22
+      },
+      {
+        "symbol": "XLE",
+        "name": "Energy",
+        "change": -0.42
+      },
+      {
+        "symbol": "XLV",
+        "name": "Health Care",
+        "change": -0.65
+      },
+      {
+        "symbol": "XLB",
+        "name": "Materials",
+        "change": -0.88
+      },
+      {
+        "symbol": "XLP",
+        "name": "Staples",
+        "change": -0.35
+      },
+      {
+        "symbol": "XLU",
+        "name": "Utilities",
+        "change": -1.12
+      },
+      {
+        "symbol": "XLRE",
+        "name": "Real Estate",
+        "change": -1.45,
+        "alert": "Rate Pressure Outflow"
+      }
+    ],
+    "1W": [
+      {
+        "symbol": "XLK",
+        "name": "Tech",
+        "change": 3.41,
+        "leader": true
+      },
+      {
+        "symbol": "XLY",
+        "name": "Consumer D",
+        "change": 2.26
+      },
+      {
+        "symbol": "XLC",
+        "name": "Comm Serv",
+        "change": 1.88
+      },
+      {
+        "symbol": "XLF",
+        "name": "Financials",
+        "change": 1.02
+      },
+      {
+        "symbol": "XLI",
+        "name": "Industrials",
+        "change": 0.61
+      },
+      {
+        "symbol": "XLB",
+        "name": "Materials",
+        "change": -0.24
+      },
+      {
+        "symbol": "XLE",
+        "name": "Energy",
+        "change": -0.71
+      },
+      {
+        "symbol": "XLV",
+        "name": "Health Care",
+        "change": -0.93
+      },
+      {
+        "symbol": "XLP",
+        "name": "Staples",
+        "change": -1.08
+      },
+      {
+        "symbol": "XLU",
+        "name": "Utilities",
+        "change": -1.64
+      },
+      {
+        "symbol": "XLRE",
+        "name": "Real Estate",
+        "change": -2.37,
+        "alert": "Rate Pressure Outflow"
+      }
+    ],
+    "1M": [
+      {
+        "symbol": "XLK",
+        "name": "Tech",
+        "change": 6.95,
+        "leader": true
+      },
+      {
+        "symbol": "XLY",
+        "name": "Consumer D",
+        "change": 5.12
+      },
+      {
+        "symbol": "XLF",
+        "name": "Financials",
+        "change": 4.4
+      },
+      {
+        "symbol": "XLC",
+        "name": "Comm Serv",
+        "change": 3.73
+      },
+      {
+        "symbol": "XLI",
+        "name": "Industrials",
+        "change": 2.18
+      },
+      {
+        "symbol": "XLB",
+        "name": "Materials",
+        "change": 0.36
+      },
+      {
+        "symbol": "XLE",
+        "name": "Energy",
+        "change": -0.84
+      },
+      {
+        "symbol": "XLV",
+        "name": "Health Care",
+        "change": -1.95
+      },
+      {
+        "symbol": "XLP",
+        "name": "Staples",
+        "change": -2.21
+      },
+      {
+        "symbol": "XLU",
+        "name": "Utilities",
+        "change": -3.06
+      },
+      {
+        "symbol": "XLRE",
+        "name": "Real Estate",
+        "change": -4.12,
+        "alert": "Rate Pressure Outflow"
+      }
+    ],
+    "rotation": "Rotation: Cyclicals / Tech Inflow"
+  },
+  "flips": [
+    {
+      "ticker": "NVDA",
+      "from": "HOLD",
+      "to": "STRONG BUY",
+      "arrowTone": "up",
+      "score": "+1.4 Score",
+      "scoreTone": "up",
+      "price": "$142.85",
+      "change": "(+3.82%)",
+      "changeTone": "up"
+    },
+    {
+      "ticker": "TSLA",
+      "from": "BUY",
+      "to": "STRONG BUY",
+      "arrowTone": "up",
+      "score": "+0.9 Score",
+      "scoreTone": "up",
+      "price": "$256.40",
+      "change": "(+5.20%)",
+      "changeTone": "up"
+    },
+    {
+      "ticker": "PLTR",
+      "from": "BUY",
+      "to": "HOLD",
+      "arrowTone": "neutral",
+      "score": "-0.6 Score",
+      "scoreTone": "neutral",
+      "price": "$58.12",
+      "change": "(-1.24%)",
+      "changeTone": "down"
+    },
+    {
+      "ticker": "INTC",
+      "from": "HOLD",
+      "to": "SELL",
+      "arrowTone": "down",
+      "score": "-1.1 Score",
+      "scoreTone": "down",
+      "price": "$22.45",
+      "change": "(-2.48%)",
+      "changeTone": "down"
+    },
+    {
+      "ticker": "SMCI",
+      "from": "SELL",
+      "to": "STRONG SELL",
+      "arrowTone": "strongDown",
+      "score": "-1.8 Score",
+      "scoreTone": "strongDown",
+      "price": "$28.12",
+      "change": "(-8.92%)",
+      "changeTone": "strongDown"
+    }
+  ],
+  "brief": {
+    "intro": "Autonomous synthesis of order book imbalances, regime shifts, and multi-factor models:",
+    "items": [
+      {
+        "tone": "up",
+        "title": "Tech Mega-Cap Leadership:",
+        "text": "NVDA and TSLA triggered fresh Strong Buy indicators following bullish Supertrend and ADX cross above 35."
+      },
+      {
+        "tone": "up",
+        "title": "Healthy Market Breadth:",
+        "text": "64.2% of universe is trading comfortably above 200 SMA, confirming widespread risk-on equity participation."
+      },
+      {
+        "tone": "down",
+        "title": "Defensive Rotation Outflow:",
+        "text": "Utilities (XLU) and Real Estate (XLRE) remain pressured as US 10-Year yield stabilizes near 4.412%."
+      },
+      {
+        "tone": "up",
+        "title": "House Sentiment Gauge:",
+        "text": "Registers 74 (Extreme Greed) driven by New Highs/Lows ratio expansion and 1.85x Adv/Dec dominance."
+      },
+      {
+        "tone": "primary",
+        "title": "Actionable Recommendation:",
+        "text": "Scale aggressively into top-quintile momentum setups with tight trailing stops; avoid rate-sensitive duration plays."
+      }
+    ],
+    "generated": "GENERATED: 06:30 MST",
+    "engine": "CLAUDE 3.5 SONNET QUANT ENGINE"
+  },
+  "news": {
+    "headlines": [
+      {
+        "source": "Bloomberg · 18m ago",
+        "sentiment": "Neutral Sentiment",
+        "sentimentTone": "high",
+        "title": "Fed Officials Signal Caution on Future Rate Cuts Amid Resilient Economic Growth",
+        "tickers": [
+          {
+            "symbol": "SPY"
+          },
+          {
+            "symbol": "QQQ"
+          }
+        ],
+        "meta": "Macro Impact: High",
+        "metaTone": "neutral"
+      },
+      {
+        "source": "Reuters · 42m ago",
+        "sentiment": "Bullish (+0.84)",
+        "sentimentTone": "strongUp",
+        "title": "NVIDIA Unveils Next-Gen Enterprise AI Architecture Ahead of Highly Anticipated Earnings",
+        "tickers": [
+          {
+            "symbol": "NVDA",
+            "highlight": true
+          },
+          {
+            "symbol": "XLK"
+          }
+        ],
+        "meta": "Catalyst Score: 94/100",
+        "metaTone": "up"
+      },
+      {
+        "source": "Wall Street Journal · 1h ago",
+        "sentiment": "Bearish (-0.42)",
+        "sentimentTone": "down",
+        "title": "Energy Sector Pressured by Inventory Build Despite Middle East Supply Disruption Concerns",
+        "tickers": [
+          {
+            "symbol": "XOM"
+          },
+          {
+            "symbol": "XLE"
+          }
+        ],
+        "meta": "Crude Correlation: 0.88",
+        "metaTone": "down"
+      }
+    ],
+    "social": [
+      {
+        "source": "StockTwits · 6m ago",
+        "sentiment": "Bullish (+0.91)",
+        "sentimentTone": "strongUp",
+        "title": "$NVDA call sweeps stacking at the 150 strike into earnings - 12k contracts in 20 minutes",
+        "tickers": [
+          {
+            "symbol": "NVDA",
+            "highlight": true
+          }
+        ],
+        "meta": "Mention Velocity: 4.2x",
+        "metaTone": "up"
+      },
+      {
+        "source": "X / FinTwit · 21m ago",
+        "sentiment": "Bullish (+0.66)",
+        "sentimentTone": "strongUp",
+        "title": "TSLA reclaiming 250 on volume; retail flow index printing highest level since March",
+        "tickers": [
+          {
+            "symbol": "TSLA",
+            "highlight": true
+          }
+        ],
+        "meta": "Retail Flow: 92nd pct",
+        "metaTone": "up"
+      },
+      {
+        "source": "Reddit r/stocks · 48m ago",
+        "sentiment": "Bearish (-0.51)",
+        "sentimentTone": "down",
+        "title": "SMCI auditor headlines resurfacing - options IV jumps above 140%",
+        "tickers": [
+          {
+            "symbol": "SMCI"
+          }
+        ],
+        "meta": "IV Rank: 97",
+        "metaTone": "down"
+      }
+    ],
+    "stocktwits": [
+      {
+        "ticker": "NVDA",
+        "value": "84% Bull"
+      },
+      {
+        "ticker": "TSLA",
+        "value": "72% Bull"
+      }
+    ]
+  },
+  "earnings": {
+    "items": [
+      {
+        "ticker": "TGT",
+        "price": "$152.10",
+        "when": "Tomorrow BMO · Est $2.05",
+        "move": "±6.4%"
+      },
+      {
+        "ticker": "NVDA",
+        "rating": "STRONG BUY",
+        "when": "Tomorrow AMC · Est $0.75",
+        "move": "±8.2%",
+        "highlight": true
+      },
+      {
+        "ticker": "DE",
+        "price": "$398.50",
+        "when": "Thu BMO · Est $4.10",
+        "move": "±4.1%"
+      },
+      {
+        "ticker": "INTU",
+        "price": "$640.20",
+        "when": "Thu AMC · Est $2.35",
+        "move": "±5.8%"
+      }
+    ],
+    "footer": "Options IV skew elevated"
+  }
+}

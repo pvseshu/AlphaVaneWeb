@@ -1,0 +1,26 @@
+{
+  "rowOptions": [500, 2500, 10000],
+  "defaultRows": 10000,
+  "filters": ["Sector: Technology", "Signal: Strong Buy, Buy", "Price > $50"],
+  "seed": [
+    { "ticker": "NVDA", "name": "NVIDIA Corp", "price": 142.85, "d1": 3.82, "d5": 8.45, "signal": "STRONG BUY", "stars": 5, "bull": 12, "bear": 2, "regime": "Breakout Momentum", "rsi": 74.2,
+      "evidence": {
+        "bull": ["RSI (74.2) [Bull]", "ADX (42.1 Strong)", "CMF (+0.28)", "Supertrend (Bullish)", "EMA 9/21 Golden", "MACD Cross (>0)", "OBV Accumulation", "VWAP (>Band 1)", "SMA Stack (20/50/200)", "ROC (+8.4%)", "S/R Breakout", "Volume Surge (2.4x)"],
+        "bear": ["RSI Overbought >70", "BB Upper Pierce"],
+        "bearClean": ["Death Cross (Neg)", "CMF Outflow (Neg)", "Supertrend Bear (Neg)", "MACD Divergence (Neg)", "OBV Distribution (Neg)", "VWAP Below (Neg)", "SMA Breakdown (Neg)", "Stoch Oversold (Neg)", "Parabolic SAR (Neg)"]
+      } },
+    { "ticker": "AAPL", "name": "Apple Inc", "price": 228.14, "d1": 1.15, "d5": 3.10, "signal": "BUY", "stars": 4, "bull": 9, "bear": 5, "regime": "Consolidation S/R", "rsi": 58.4 },
+    { "ticker": "MSFT", "name": "Microsoft Corp", "price": 428.15, "d1": -0.42, "d5": 1.80, "signal": "HOLD", "stars": 3, "bull": 7, "bear": 7, "regime": "Rangebound High", "rsi": 51.2 },
+    { "ticker": "TSLA", "name": "Tesla Inc", "price": 256.40, "d1": 5.20, "d5": 14.12, "signal": "STRONG BUY", "stars": 5, "bull": 13, "bear": 1, "regime": "High Volatility Long", "rsi": 78.9 },
+    { "ticker": "INTC", "name": "Intel Corp", "price": 22.45, "d1": -2.48, "d5": -6.12, "signal": "SELL", "stars": 2, "bull": 3, "bear": 11, "regime": "Bearish Breakdown", "rsi": 28.4 },
+    { "ticker": "AMD", "name": "Adv Micro Dev", "price": 156.90, "d1": 2.18, "d5": 4.90, "signal": "BUY", "stars": 4, "bull": 10, "bear": 4, "regime": "EMA 20/50 Cross", "rsi": 63.1 },
+    { "ticker": "SMCI", "name": "Super Micro", "price": 28.12, "d1": -8.92, "d5": -24.40, "signal": "STRONG SELL", "stars": 1, "bull": 1, "bear": 13, "regime": "High Beta Collapse", "rsi": 19.2 }
+  ],
+  "synthPool": {
+    "prefixes": ["AL", "BR", "CX", "DY", "EQ", "FN", "GR", "HX", "IO", "JT", "KV", "LM", "MQ", "NZ", "OR", "PX", "QU", "RV", "SY", "TK", "UV", "VX", "WR", "XN", "YL", "ZT"],
+    "suffixes": ["A", "B", "C", "D", "E", "F", "G", "H", "K", "M", "N", "P", "R", "S", "T", "X"],
+    "names": ["Systems", "Holdings", "Networks", "Robotics", "Biosciences", "Analytics", "Semiconductor", "Energy", "Logistics", "Payments", "Therapeutics", "Cloud"],
+    "regimes": ["Breakout Momentum", "Consolidation S/R", "Rangebound High", "Bearish Breakdown", "EMA 20/50 Cross", "Mean Reversion", "Trend Continuation", "Volatility Squeeze"]
+  },
+  "summary": { "avgReturn": "+1.48%", "mktCap": "$38.42T", "rsi": "52.4", "strategy": "Breakout Vol (+31.2% CAGR)" }
+}

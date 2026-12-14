@@ -1,0 +1,39 @@
+{
+  "status": [
+    { "icon": "radio_button_checked", "label": "OMS Core Engine", "value": "HYDRA-V4.8", "badge": "99.999%", "sub": "Uptime: 14d 06h 18m", "tone": "up" },
+    { "icon": "schedule", "label": "PTP IEEE 1588", "value": "GPS LOCKED", "sub": "Drift: < 38.4ns (Stratum 0)", "tone": "primary" },
+    { "icon": "show_chart", "label": "NASDAQ ITCH & OPRA", "value": "842,109", "unit": "msg/s", "sub": "Loss: 0.000% UDP", "subTone": "up", "tone": "up" },
+    { "icon": "hub", "label": "Colocation Sentry", "value": "Equinix NY4", "badge": "Rack B12", "badgeTone": "primary", "sub": "Secaucus Cross-Connect", "tone": "default" }
+  ],
+  "gateways": [
+    { "name": "Alpaca Live Trading API", "tag": "REST / WSS", "ping": "Ping 1.2ms", "rows": [["Rate:", "184/200 r/m"], ["Auth:", "Bearer OAuth", "up"], ["Dropped:", "0"]], "footer": { "label": "KEY:", "value": "pk_live_************98f2", "action": "Rotate", "chip": "NY4-VPC" } },
+    { "name": "Interactive Brokers (FIX 4.4 Engine)", "tag": "PORT 4001", "tagTone": "primary", "ping": "Ping 0.8ms", "rows": [["TargetComp:", "IB_ROUTER_01"], ["SenderComp:", "ALPHA_VANE"], ["SeqIn/Out:", "14829/14829", "primary"]], "footer": { "label": "HEARTBEAT:", "value": "30s interval · In Sync", "action": "Re-Handshake", "icon": "sync" } },
+    { "name": "Synthetic Engine (SIM-94)", "tag": "PAPER OMS", "tagTone": "primary", "ping": "0.0ms (In-Memory)", "pingTone": "muted", "dot": "primary", "rows": [["Slippage:", "Stochastic Poisson"], ["Queue Model:", "FIFO Priority"], ["Fills:", "Instant NBBO", "up"]] }
+  ],
+  "egress": { "label": "Egress IP Whitelist:", "value": "198.51.100.24/29 (Equinix NY4 Secaucus Dedicated Block)", "chip": "L3 ENFORCED" },
+  "risk": {
+    "dailyLoss": { "used": "$0.00", "pct": "0.0%", "threshold": "Threshold: $5,000.00", "bar": 0 },
+    "gross": { "value": "$142,500.00", "pct": "57.0%", "max": "Max: $250,000.00", "bar": 57 },
+    "concurrency": { "used": 4, "total": 8, "allocated": "Allocated: STAT-ARB, MOMENTUM, VWAP, MEAN-REV" },
+    "singleTicker": { "value": "20.0% Max", "peak": "Peak: 14.2%", "note": "NVDA: $35.5k", "bar": 71 },
+    "fatFinger": "Max single ticket: $50,000 · Price deviation threshold: ±3.0% vs NBBO mid"
+  },
+  "hardware": {
+    "blade": "NY4 B2-R14 Blade",
+    "cpu": { "pct": "18.4%", "model": "AMD EPYC 9654 (96-Core, 2.40GHz)", "bar": 18, "note": "Isolated Cores: 0-63 pinned for OMS tick handling" },
+    "memory": { "value": "42.1 / 512 GB", "model": "DDR5 4800MHz ECC Registered", "bar": 8, "note": "Hugepages: 2048 x 2MB allocated (Zero swap)" },
+    "nic": { "name": "Solarflare SFN8522 (Dual-port 10GbE SFP+)", "badge": "OPENONLOAD 8.1.2 ACTIVE" },
+    "nicStats": [["Rx Ticks", "8.42B", "default"], ["Tx Orders", "412.9K", "default"], ["L2 Drops", "0.000%", "up"], ["NIC Temp", "43.2°C", "default"]],
+    "kernel": { "path": "M 0,14 L 10,12 L 20,13 L 30,10 L 40,11 L 50,12 L 60,9 L 70,11 L 80,6 L 90,12 L 100,11 L 110,12", "min": "410ns", "avg": "690ns", "max": "1.4μs" }
+  },
+  "audit": {
+    "engine": "ClickHouse v24.3",
+    "venues": [["NYSE (Mahwah)", "0.42ms", "Direct Dark Fiber"], ["NASDAQ (Carteret)", "0.28ms", "NY4 Cross-connect"], ["CME (Aurora IL)", "14.12ms", "Microwave Line"], ["CBOE (Secaucus)", "0.14ms", "In-Room Copper"]],
+    "log": [
+      ["15:42:01.092", "[PRE-TRADE-OK]", "TICK NVDA ORDER_ID=84920 SIZE=100 LMT=$142.85 RISK_CHECK=PASS"],
+      ["15:42:01.094", "[FIX-OUT]", "8=FIX.4.4|35=D|49=ALPHA_VANE|56=IB_ROUTER_01|11=84920"],
+      ["15:42:01.095", "[FIX-ACK]", "8=FIX.4.4|35=8|39=0|150=0|ORDER_ID=84920 SEC_ACK"],
+      ["15:42:02.418", "[PTP-SYNCH]", "Stratum-0 pulse verified. Root dispersion offset 38.4ns"]
+    ]
+  }
+}

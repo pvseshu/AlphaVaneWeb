@@ -1,0 +1,52 @@
+{
+  "universe": 2840,
+  "query": "Tech & Semi stocks with EMA 20 > 50 by 1.5%, RVOL > 2.5x and Quant Alpha > 85%",
+  "presets": [
+    { "label": "Golden Cross + RSI Divergence", "count": 18, "tone": "default", "active": true },
+    { "label": "Oversold Institutional Dip", "count": 24, "tone": "neutral" },
+    { "label": "Breakout Volume Surge > 3x", "count": 12, "tone": "up" },
+    { "label": "Momentum High Alpha > 90%", "count": 31, "tone": "primary" },
+    { "label": "Short Squeeze Candidate", "count": 9, "tone": "tertiary" }
+  ],
+  "conditions": [
+    { "id": "rsi", "category": "Tech", "field": "RSI (14)", "op": "is between", "value": ["45", "68"], "valueTone": "upBold",
+      "code": { "pandas": "(df['rsi_14'].between(45, 68))", "polars": "pl.col('rsi_14').is_between(45, 68)", "sql": "rsi_14 BETWEEN 45 AND 68" } },
+    { "id": "ema", "category": "Trend", "field": "EMA 20 > EMA 50", "op": "by", "value": ">= 1.5%", "valueTone": "upBold",
+      "code": { "pandas": "(df['ema_20'] >= df['ema_50'] * 1.015)", "polars": "pl.col('ema_20') >= pl.col('ema_50') * 1.015", "sql": "ema_20 >= ema_50 * 1.015" } },
+    { "id": "rvol", "category": "Vol", "field": "RVOL 20D", "op": ">=", "value": "2.50x", "valueTone": "upBold",
+      "code": { "pandas": "(df['rvol_20d'] >= 2.50)", "polars": "pl.col('rvol_20d') >= 2.50", "sql": "rvol_20d >= 2.50" } },
+    { "id": "cap", "category": "Fund", "field": "Market Cap", "op": ">=", "value": "$20.0B+", "valueTone": "defaultSemibold",
+      "code": { "pandas": "(df['market_cap'] >= 20e9)", "polars": "pl.col('market_cap') >= 20e9", "sql": "market_cap >= 20e9" } },
+    { "id": "alpha", "category": "Quant", "categoryTone": "up", "field": "Quant Alpha Confidence", "op": ">=", "value": "85.0%", "valueTone": "upBold",
+      "code": { "pandas": "(df['quant_alpha'] >= 0.85)", "polars": "pl.col('quant_alpha') >= 0.85", "sql": "quant_alpha >= 0.85" } },
+    { "id": "er", "category": "Event", "field": "Earnings Clearance", "op": ">=", "value": "7 Days", "valueTone": "primaryBold",
+      "code": { "pandas": "(df['days_to_er'] >= 7)", "polars": "pl.col('days_to_er') >= 7", "sql": "days_to_er >= 7" } }
+  ],
+  "candidates": [
+    { "ticker": "NVDA", "name": "NVIDIA Corp", "price": "$142.85", "d1": "+3.82%", "rvol": "2.8x", "rvolHot": true, "rsi": "64.2", "ema": "Bull Stack (9>21>50>200)", "emaTone": "up", "macd": ["trending_up", "Bull Divergence", "up"], "alpha": 99.4, "bull": 12, "bear": 2, "er": "38d", "spark": "M1 13L14 10L28 12L42 5L56 7L63 2", "sector": "semis", "fails": [] },
+    { "ticker": "AVGO", "name": "Broadcom Inc", "price": "$174.20", "d1": "+2.15%", "rvol": "3.1x", "rvolHot": true, "rsi": "58.4", "ema": "Bull Stack", "emaTone": "up", "macd": ["speed", "Accelerating", "up"], "alpha": 94.2, "bull": 11, "bear": 1, "er": "19d", "spark": "M1 14L16 11L30 13L45 6L58 4L63 1", "sector": "semis", "fails": [] },
+    { "ticker": "PLTR", "name": "Palantir Tech", "price": "$58.12", "d1": "+4.10%", "rvol": "4.2x", "rvolHot": true, "rsi": "66.8", "ema": "Bull Stack", "emaTone": "up", "macd": ["expand", "Expansion Surge", "up"], "alpha": 96.1, "bull": 13, "bear": 1, "er": "42d", "spark": "M1 15L12 13L26 8L39 10L52 3L63 1", "sector": "software", "fails": [] },
+    { "ticker": "LLY", "name": "Eli Lilly", "price": "$842.10", "d1": "+1.85%", "rvol": "2.5x", "rsi": "61.2", "ema": "Bull Stack", "emaTone": "up", "macd": ["arrow_forward", "Steady Inflow", "default"], "alpha": 91.5, "bull": 11, "bear": 2, "er": "14d", "spark": "M1 12L15 13L29 9L44 8L57 4L63 3", "sector": "bio", "fails": [] },
+    { "ticker": "AMD", "name": "Adv Micro Devices", "price": "$156.90", "d1": "+2.18%", "rvol": "2.6x", "rsi": "52.1", "ema": "Golden Cross Pend", "emaTone": "primary", "macd": ["call_merge", "Bull Cross Fired", "up"], "alpha": 89.8, "bull": 10, "bear": 3, "er": "24d", "spark": "M1 11L14 12L28 9L42 11L56 6L63 4", "sector": "semis", "fails": [] },
+    { "ticker": "CRWD", "name": "CrowdStrike Inc", "price": "$348.50", "d1": "+3.40%", "rvol": "3.4x", "rvolHot": true, "rsi": "59.8", "ema": "Bull Stack", "emaTone": "up", "macd": ["autorenew", "Fresh Reversal", "up"], "alpha": 88.4, "bull": 10, "bear": 2, "er": "28d", "spark": "M1 13L15 12L29 11L43 7L56 6L63 2", "sector": "software", "fails": [] },
+    { "ticker": "META", "name": "Meta Platforms", "price": "$568.20", "d1": "+1.92%", "rvol": "2.5x", "rsi": "63.1", "ema": "Bull Stack", "emaTone": "up", "macd": ["trending_up", "Histogram Expansion", "up"], "alpha": 87.2, "bull": 9, "bear": 2, "er": "32d", "spark": "M1 12L15 10L29 11L43 6L57 5L63 3", "sector": "software", "fails": [] },
+    { "ticker": "AMZN", "name": "Amazon.com Inc", "price": "$198.40", "d1": "+1.24%", "rvol": "2.7x", "rsi": "57.6", "ema": "Bull Stack", "emaTone": "up", "macd": ["arrow_forward", "Positive Slope", "up"], "alpha": 86.5, "bull": 9, "bear": 3, "er": "21d", "spark": "M1 11L15 12L29 10L43 9L57 6L63 5", "sector": "software", "fails": [] },
+    { "ticker": "TSLA", "name": "Tesla Motors", "price": "$248.90", "d1": "-0.45%", "rvol": "2.9x", "rsi": "49.2", "ema": "Consolidating 50", "emaTone": "neutral", "macd": ["sync", "Curving Inflow", "default"], "alpha": 85.1, "bull": 8, "bear": 4, "er": "11d", "spark": "M1 6L15 4L29 8L43 7L57 10L63 9", "down": true, "sector": "industrial", "fails": [] },
+    { "ticker": "MSFT", "name": "Microsoft Corp", "price": "$418.50", "d1": "+0.84%", "rvol": "1.4x", "rsi": "56.9", "ema": "Bull Stack", "emaTone": "up", "macd": ["arrow_forward", "Positive Slope", "up"], "alpha": 90.2, "bull": 10, "bear": 3, "er": "9d", "spark": "M1 12L15 11L29 10L43 8L57 7L63 5", "sector": "software", "fails": ["rvol"] },
+    { "ticker": "ISRG", "name": "Intuitive Surgical", "price": "$512.40", "d1": "+1.12%", "rvol": "2.6x", "rsi": "71.4", "ema": "Bull Stack", "emaTone": "up", "macd": ["trending_up", "Overextended", "default"], "alpha": 88.0, "bull": 10, "bear": 3, "er": "33d", "spark": "M1 13L15 11L29 8L43 6L57 4L63 2", "sector": "bio", "fails": ["rsi"] },
+    { "ticker": "SNOW", "name": "Snowflake Inc", "price": "$168.30", "d1": "+2.95%", "rvol": "3.6x", "rvolHot": true, "rsi": "62.7", "ema": "Bull Stack", "emaTone": "up", "macd": ["speed", "Accelerating", "up"], "alpha": 82.4, "bull": 9, "bear": 4, "er": "16d", "spark": "M1 14L15 12L29 12L43 7L57 6L63 3", "sector": "software", "fails": ["alpha"] },
+    { "ticker": "ROK", "name": "Rockwell Automation", "price": "$286.10", "d1": "+1.38%", "rvol": "2.7x", "rsi": "60.5", "ema": "Bull Stack", "emaTone": "up", "macd": ["arrow_forward", "Steady Inflow", "default"], "alpha": 86.9, "bull": 9, "bear": 3, "er": "4d", "spark": "M1 12L15 11L29 11L43 8L57 7L63 4", "sector": "industrial", "fails": ["er"] }
+  ],
+  "sectors": [
+    { "key": "semis", "label": "Semiconductors & Equip", "dot": "bg-primary", "tone": "primary" },
+    { "key": "software", "label": "Enterprise Software & Cloud", "dot": "bg-secondary", "tone": "up" },
+    { "key": "bio", "label": "Biopharma & Healthcare", "dot": "bg-tertiary", "tone": "tertiary" },
+    { "key": "industrial", "label": "Industrial Automation", "dot": "bg-outline", "tone": "neutral" }
+  ],
+  "profile": [
+    { "label": "Median Beta", "value": "1.28", "tone": "default", "sub": "vs SPY 1.00", "subCls": "text-outline-variant" },
+    { "label": "5D Alpha Exp.", "value": "+3.42%", "tone": "up", "sub": "95% Conf Int.", "subCls": "text-secondary-container" },
+    { "label": "Agg. 24H Liquidity", "value": "$14.2B", "tone": "default", "sub": "Top Tier Depth", "subCls": "text-outline-variant" },
+    { "label": "Sharpe Est.", "value": "2.41", "tone": "primary", "sub": "Zero slippage sim", "subCls": "text-primary-fixed-dim" }
+  ]
+}

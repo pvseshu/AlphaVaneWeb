@@ -1,0 +1,10 @@
+{
+  "fearGreed": { "value": 68, "label": "Greed" },
+  "indices": [
+    { "symbol": "SPY", "price": "$592.40", "change": "+0.42%", "up": true },
+    { "symbol": "QQQ", "price": "$518.25", "change": "+0.78%", "up": true }
+  ],
+  "session": { "tz": "MST", "open": true, "state": "Market open", "detail": "closes in 2h 14m", "lastClose": "Fri, Dec 4", "label": "Market open · closes in 2h 14m" },
+  "unreadAlerts": 3,
+  "oms": { "label": "OMS: LOW LATENCY", "latency": "1.2ms" }
+}

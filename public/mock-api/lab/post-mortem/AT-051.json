@@ -1,0 +1,94 @@
+{
+  "ruleId": "AT-051",
+  "title": "Rule #AT-051 (AAPL vs QQQ Cointegrated Spread)",
+  "status": "AUDIT: COMPLETED (WALK-FORWARD & SENSITIVITY)",
+  "outcomes": [
+    { "label": "Actual Realized Exit", "badge": "LIVE FILL", "badgeCls": "live", "value": "+$638.40", "pct": "(+2.55%)", "tone": "up", "side": "Z = +1.42σ", "sideCls": "z", "foot": ["Exit: 14:31:02.046 EST", "Latency: 3.2ms · Slippage: -0.012%"], "footTone": "default" },
+    { "label": "Simulated Reversion (Z = 0.0σ)", "badge": "HYPOTHETICAL", "badgeCls": "hypo", "value": "+$882.50", "pct": "(+3.53%)", "tone": "primary", "side": "Δ +$244.10 (+0.98%)", "sideCls": "delta", "foot": ["Settled: 15:14:22 EST", "Max Drawdown: -0.42σ"] },
+    { "label": "EOD Close Drift (16:00 EST)", "badge": "DRIFT TEST", "badgeCls": "drift", "value": "+$714.20", "pct": "(+2.85%)", "tone": "default", "side": "Z = +0.88σ", "sideCls": "zMuted", "foot": ["Regime Shock Exposure", "Vol Expansion: +18.4%"], "footTone": "tertiary" }
+  ],
+  "efficacy": { "value": 92.4, "label": "Optimum De-risk" },
+  "spec": {
+    "version": "β-KALMAN v2.4",
+    "rows": [
+      ["Cointegration Model", "Johansen + 2-State Kalman", "default"],
+      ["Rolling Half-Life (t½)", "14.2 Trading Bars", "up"],
+      ["Hedge Ratio (β)", "0.8423 ± 0.015", "primary"],
+      ["Leg 1 (Long Alpha)", "AAPL (+55 shs @ $228.14)", "up"],
+      ["Leg 2 (Short Hedge)", "QQQ (-24 shs @ $518.25)", "tertiary"],
+      ["Gross Notional Value", "$24,985.70 USD", "default"]
+    ]
+  },
+  "latency": {
+    "decay": "α-Decay: -$1.02/10ms",
+    "decayPer10ms": 1.02,
+    "basePnl": 641.10,
+    "scenarios": [
+      { "ms": 0, "label": "0.0ms (Zero Slip Ideal)", "pnl": "+$641.10", "slip": "0.00% slip" },
+      { "ms": 3.2, "label": "3.2ms (Actual Replay Fill)", "pnl": "+$638.40", "slip": "-0.012% slip", "actual": true },
+      { "ms": 10, "label": "10.0ms (Colo Delay)", "pnl": "+$624.15", "slip": "-0.042% slip" },
+      { "ms": 50, "label": "50.0ms (Public Internet SIP)", "pnl": "+$588.00", "slip": "-0.168% slip", "warn": true }
+    ]
+  },
+  "monteCarlo": {
+    "paths": "1,000 PATHS",
+    "text": "Synthetic paths test cointegration breakdown if spread expands beyond +3.5σ prior to reversion.",
+    "cells": [
+      ["VaR 99.0% (Worst Path)", "-$412.00", "tertiary"],
+      ["Conditional VaR (CVaR)", "-$495.20", "tertiary"],
+      ["Median Path Profit", "+$812.30", "up"],
+      ["Reversion Probability", "96.8%", "primary"]
+    ]
+  },
+  "routing": {
+    "mode": "DIRECT DMA",
+    "rows": [
+      ["AAPL Venue", "NASDAQ ITCH (Swept 55 shs @ $228.14)", "default"],
+      ["QQQ Venue", "ARCA BBO (Swept 24 shs @ $518.25)", "default"],
+      ["Inter-leg Fill Latency", "0.41ms (Zero Unhedged Exposure)", "up"]
+    ]
+  },
+  "zscore": {
+    "subtitle": "Actual emergency exit triggered at trailing stop ratchet (+1.42σ) vs simulated path to mean (0.0σ)",
+    "realized": "M 0,118 Q 80,115 150,122 T 260,95 T 320,52 T 350,60 T 420,100",
+    "counterfactual": "M 420,100 Q 480,115 560,118 T 680,120 T 800,105",
+    "entry": { "x": 320, "y": 52, "label": "ENTRY (+2.18σ @ 14:28:04)", "lx": 245, "ly": 44 },
+    "exit": { "x": 420, "y": 100, "label": "ACTUAL EXIT (+1.42σ @ 14:31:02)", "lx": 390, "ly": 90 },
+    "reversion": { "x": 680, "y": 120, "label": "SIMULATED REVERSION (0.0σ @ 15:14:22)", "lx": 590, "ly": 135 },
+    "cursor": ["Cursor: T+14:31:02.046", "Realized Gain: +$638.40", "Efficacy: 72.3% of max drift"],
+    "timeline": ["14:20:00 EST (Spread Pre-Break)", "14:28:04 EST (Divergence Spike)", "14:31:02 EST (Emergency Stop)", "15:14:22 EST (Mean Reversion)", "16:00:00 EST (Mkt Close)"]
+  },
+  "liquidity": {
+    "time": "14:31:02.046 EST",
+    "legs": [
+      { "label": "AAPL Fill (Ask Sweep)", "fill": "55 / 55 shs @ $228.14 (Level 1 Mid)", "a": 82, "b": 18, "bCls": "bg-primary" },
+      { "label": "QQQ Fill (Bid Sweep)", "fill": "24 / 24 shs @ $518.25 (Level 1 BBO)", "a": 94, "b": 6, "bCls": "bg-tertiary" }
+    ],
+    "impact": "0.0004% (Negligible)"
+  },
+  "convergence": {
+    "cells": [
+      ["R-Squared Residual", "0.912", "default"],
+      ["ADF Stationarity p-val", "0.0014 (Rejects H0)", "up"],
+      ["Optimal Ratchet", "+1.80% (vs +2.00%)", "primary"],
+      ["Capture Ratio", "72.34% of Peak", "up"]
+    ],
+    "note": "No unhedged market drift recorded during the 3.2ms transmission window."
+  },
+  "regimes": {
+    "columns": ["Actual Execution", "5Y Baseline Avg", "Sim Full Reversion", "2022 Bear Stress"],
+    "rows": [
+      ["Annualized Sharpe Ratio", ["2.84", "upBold"], ["2.14", "default"], ["2.96", "primary"], ["1.62", "neutral"]],
+      ["Profit Factor", ["3.12", "upBold"], ["2.45", "default"], ["3.28", "primary"], ["1.88", "neutral"]],
+      ["Pair Win Rate", ["78.4%", "upBold"], ["71.2%", "default"], ["82.1%", "primary"], ["64.5%", "neutral"]],
+      ["Max Intraday Adverse Excursion", ["-1.82%", "defaultBold"], ["-2.40%", "default"], ["-2.15%", "primary"], ["-4.85%", "tertiary"]],
+      ["Fill Synchronization Skew", ["3.2ms", "upBold"], ["4.1ms", "default"], ["0.0ms (Model)", "neutral"], ["14.8ms", "tertiary"]]
+    ]
+  },
+  "recommendation": {
+    "z": "Z = +1.42σ",
+    "capture": "72.3%",
+    "from": "+2.0%",
+    "to": "+1.8%"
+  }
+}

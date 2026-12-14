@@ -1,0 +1,92 @@
+{
+  "header": { "status": "11 GICS SECTORS MONITORED · FLOW VELOCITY: +3.8σ · V4.2 VECTOR ENGINE", "benches": ["SPY", "RSP", "QQQ", "IWM"], "timeframes": ["1D", "5D", "1M", "3M", "6M", "1Y"], "smoothing": "SMOOTH 2x" },
+  "cards": {
+    "leading": { "symbol": "XLK", "name": "Technology", "flow": "+$4.82B", "rs": "104.2", "rsDelta": "(+1.8%)" },
+    "weakest": { "symbol": "XLE", "name": "Energy", "flow": "-$2.14B", "rs": "94.8", "rsDelta": "(-2.4%)" },
+    "velocity": { "symbol": "XLC", "name": "Communication", "index": "+3.4σ Sigma", "path": "Imp → Lead" },
+    "defCyc": { "value": "0.72", "spread": "-0.08 (1M Spread)", "appetite": 78 },
+    "breadth": { "above": 8, "total": 11, "pct": "72.7% > 50 SMA", "liquidity": "+1.4% MoM" }
+  },
+  "rrg": {
+    "trails": [
+      { "quadrant": "leading", "path": "M 680,240 Q 720,200 780,140 Q 820,110 860,95", "dots": [[680, 240, 2.5, 0.4], [780, 140, 3.5, 0.7], [860, 95, 6, 1]], "width": 2.5 },
+      { "quadrant": "leading", "path": "M 450,180 Q 520,130 620,110 Q 690,100 740,115", "dots": [[450, 180, 2.5, 0.4], [620, 110, 3.5, 0.7], [740, 115, 5.5, 1]], "width": 2 },
+      { "quadrant": "leading", "path": "M 620,210 Q 660,180 700,175 Q 730,170 760,185", "dots": [[760, 185, 5, 1]], "width": 1.8, "dashed": true },
+      { "quadrant": "weakening", "path": "M 720,270 Q 730,320 710,360 Q 690,390 660,420", "dots": [[720, 270, 2.5, 0.4], [660, 420, 5, 1]], "width": 2 },
+      { "quadrant": "weakening", "path": "M 680,290 Q 670,340 640,370 Q 600,410 560,440", "dots": [[560, 440, 5, 1]], "width": 1.8 },
+      { "quadrant": "lagging", "path": "M 380,480 Q 320,510 260,530 Q 210,540 160,535", "dots": [[380, 480, 3, 0.4], [160, 535, 5.5, 1]], "width": 2.5 },
+      { "quadrant": "lagging", "path": "M 410,430 Q 350,460 300,490 Q 250,510 220,505", "dots": [[220, 505, 5, 1]], "width": 1.8 },
+      { "quadrant": "lagging", "path": "M 440,380 Q 390,420 340,450 Q 290,470 270,480", "dots": [[270, 480, 4.5, 1]], "width": 1.8 },
+      { "quadrant": "improving", "path": "M 280,320 Q 290,260 320,200 Q 350,160 390,140", "dots": [[280, 320, 2.5, 0.4], [390, 140, 5, 1]], "width": 2 },
+      { "quadrant": "improving", "path": "M 230,360 Q 240,300 270,240 Q 300,195 330,175", "dots": [[330, 175, 5, 1]], "width": 1.8 },
+      { "quadrant": "improving", "path": "M 330,390 Q 340,340 370,290 Q 400,250 430,225", "dots": [[430, 225, 4.5, 1]], "width": 1.8 }
+    ],
+    "labels": [
+      { "symbol": "XLK", "value": "104.8", "quadrant": "leading", "left": 85, "top": 12 },
+      { "symbol": "XLC", "value": "103.5", "quadrant": "leading", "left": 73, "top": 15 },
+      { "symbol": "XLY", "value": "101.9", "quadrant": "leading", "left": 75, "top": 29 },
+      { "symbol": "XLF", "value": "98.2", "quadrant": "weakening", "left": 65, "top": 68 },
+      { "symbol": "XLI", "value": "97.6", "quadrant": "weakening", "left": 55, "top": 72 },
+      { "symbol": "XLE", "value": "94.8", "quadrant": "lagging", "left": 14, "top": 87 },
+      { "symbol": "XLU", "value": "95.4", "quadrant": "lagging", "left": 20, "top": 82 },
+      { "symbol": "XLB", "value": "96.1", "quadrant": "lagging", "left": 25, "top": 78 },
+      { "symbol": "XLV", "value": "101.4", "quadrant": "improving", "left": 37, "top": 20 },
+      { "symbol": "XLP", "value": "99.8", "quadrant": "improving", "left": 31, "top": 26 },
+      { "symbol": "XLRE", "value": "98.9", "quadrant": "improving", "left": 41, "top": 35 }
+    ],
+    "focus": {
+      "XLK": { "ratio": "104.20", "mom": "102.65", "heading": "038° (NE)", "quadrant": "QUADRANT 1", "velocity": "+2.4 pts/wk (Clockwise)" },
+      "XLC": { "ratio": "103.50", "mom": "101.90", "heading": "045° (NE)", "quadrant": "QUADRANT 1", "velocity": "+2.9 pts/wk (Clockwise)" },
+      "XLY": { "ratio": "101.90", "mom": "100.80", "heading": "052° (NE)", "quadrant": "QUADRANT 1", "velocity": "+1.6 pts/wk (Clockwise)" },
+      "XLF": { "ratio": "100.80", "mom": "98.20", "heading": "214° (SW)", "quadrant": "QUADRANT 4", "velocity": "-1.8 pts/wk (Clockwise)" },
+      "XLI": { "ratio": "99.70", "mom": "97.60", "heading": "226° (SW)", "quadrant": "QUADRANT 4", "velocity": "-2.1 pts/wk (Clockwise)" },
+      "XLE": { "ratio": "94.80", "mom": "94.10", "heading": "258° (W)", "quadrant": "QUADRANT 3", "velocity": "-3.2 pts/wk (Clockwise)" },
+      "XLU": { "ratio": "95.40", "mom": "95.00", "heading": "247° (WSW)", "quadrant": "QUADRANT 3", "velocity": "-2.4 pts/wk (Clockwise)" },
+      "XLB": { "ratio": "96.10", "mom": "95.80", "heading": "241° (WSW)", "quadrant": "QUADRANT 3", "velocity": "-1.9 pts/wk (Clockwise)" },
+      "XLV": { "ratio": "98.60", "mom": "101.40", "heading": "032° (NNE)", "quadrant": "QUADRANT 2", "velocity": "+2.2 pts/wk (Clockwise)" },
+      "XLP": { "ratio": "96.80", "mom": "99.80", "heading": "028° (NNE)", "quadrant": "QUADRANT 2", "velocity": "+1.7 pts/wk (Clockwise)" },
+      "XLRE": { "ratio": "97.40", "mom": "98.90", "heading": "036° (NE)", "quadrant": "QUADRANT 2", "velocity": "+1.4 pts/wk (Clockwise)" }
+    }
+  },
+  "flows": [
+    { "symbol": "XLK", "name": "Technology", "value": 1840 },
+    { "symbol": "XLC", "name": "Communication", "value": 920 },
+    { "symbol": "XLF", "name": "Financials", "value": 480 },
+    { "symbol": "XLY", "name": "Cons Discretionary", "value": 310 },
+    { "symbol": "XLI", "name": "Industrials", "value": 140 },
+    { "symbol": "XLV", "name": "Healthcare", "value": 45 },
+    { "symbol": "XLRE", "name": "Real Estate", "value": -120 },
+    { "symbol": "XLP", "name": "Cons Staples", "value": -290 },
+    { "symbol": "XLB", "name": "Materials", "value": -410 },
+    { "symbol": "XLU", "name": "Utilities", "value": -630 },
+    { "symbol": "XLE", "name": "Energy", "value": -1150 }
+  ],
+  "darkPool": { "status": "NET ACCUMULATION", "ratio": "64.2% Bullish", "last": "Last Block: 250k XLK @ $228.40 (Cross Floor)" },
+  "stack": [
+    ["XLK", "Technology", "32.40%", "+1.14%", "+3.22%", "+8.45%", "104.20", "LEADING", "88.5%", "68.2", "1.42x", "M0,15 L20,14 L40,11 L60,8 L80,4 L100,2", "Semiconductors (+18.4%)"],
+    ["XLF", "Financials", "13.10%", "+0.42%", "+0.95%", "+3.80%", "100.80", "WEAKENING", "76.0%", "57.4", "0.98x", "M0,8 L20,6 L40,4 L60,5 L80,9 L100,12", "Investment Banking (+6.1%)"],
+    ["XLV", "Health Care", "11.80%", "+0.28%", "+1.15%", "+2.10%", "98.60", "IMPROVING", "62.5%", "53.1", "1.05x", "M0,16 L20,17 L40,14 L60,11 L80,8 L100,6", "Medical Devices (+4.8%)"],
+    ["XLY", "Cons Discretionary", "10.40%", "+0.86%", "+2.40%", "+5.90%", "101.90", "LEADING", "71.0%", "62.8", "1.12x", "M0,14 L20,12 L40,11 L60,8 L80,6 L100,3", "Broadline Retail (+7.2%)"],
+    ["XLC", "Communication", "9.20%", "+1.32%", "+2.90%", "+7.10%", "103.50", "LEADING", "84.0%", "66.4", "1.35x", "M0,17 L20,15 L40,11 L60,9 L80,5 L100,2", "Interactive Media (+8.1%)"],
+    ["XLI", "Industrials", "8.40%", "+0.12%", "-0.45%", "+1.80%", "99.70", "WEAKENING", "74.2%", "51.9", "0.89x", "M0,6 L20,5 L40,7 L60,9 L80,12 L100,14", "Aerospace & Defense (+3.4%)"],
+    ["XLP", "Cons Staples", "5.80%", "-0.24%", "-0.60%", "-1.20%", "96.80", "IMPROVING", "54.0%", "46.5", "0.82x", "M0,18 L20,16 L40,15 L60,13 L80,11 L100,10", "Beverages (+1.2%)"],
+    ["XLE", "Energy", "3.60%", "-1.45%", "-3.10%", "-6.80%", "94.80", "LAGGING", "36.5%", "34.2", "1.28x", "M0,4 L20,7 L40,10 L60,13 L80,16 L100,19", "Oil & Gas Refining (-7.8%)"],
+    ["XLU", "Utilities", "2.40%", "-0.88%", "-1.95%", "-4.10%", "95.40", "LAGGING", "41.0%", "42.1", "0.76x", "M0,6 L20,9 L40,12 L60,14 L80,17 L100,18", "Independent Power (-5.2%)"],
+    ["XLRE", "Real Estate", "2.20%", "+0.15%", "+0.30%", "-0.90%", "97.40", "IMPROVING", "48.0%", "49.0", "0.85x", "M0,17 L20,15 L40,16 L60,14 L80,12 L100,11", "Industrial REITs (+2.2%)"],
+    ["XLB", "Materials", "2.10%", "-0.45%", "-1.20%", "-2.70%", "96.10", "LAGGING", "52.4%", "44.8", "0.91x", "M0,8 L20,11 L40,12 L60,15 L80,16 L100,18", "Specialty Chemicals (-3.4%)"]
+  ],
+  "dispersion": {
+    "delta": "DELTA: 30.8%",
+    "top": [["Semiconductors & Equip", "XLK Sub-Group", "+18.4%"], ["Software Infrastructure", "XLK Sub-Group", "+9.2%"], ["Interactive Media & Serv", "XLC Sub-Group", "+8.1%"], ["Broadline Retail / E-comm", "XLY Sub-Group", "+7.2%"]],
+    "bottom": [["Clean Energy & Solar", "XLE / XLU Hybrid", "-12.4%"], ["Oil & Gas Exploration", "XLE Sub-Group", "-9.8%"], ["Electric Utilities Pure-Play", "XLU Sub-Group", "-6.2%"], ["Specialty Mining & Chem", "XLB Sub-Group", "-5.1%"]],
+    "sigma": "2.82σ (High Dispersion)"
+  },
+  "playbook": {
+    "confidence": "CONFIDENCE: 91.4%",
+    "items": [
+      { "icon": "trending_up", "title": "Bull Momentum Tech/Comm Overweight", "badge": "READY", "text": "Optimal weighting: 45% XLK, 25% XLC, 15% XLF, 15% Cash/Short-Term Bil." },
+      { "icon": "swap_horiz", "title": "Statistical Spread: Long XLK / Short XLE", "badge": "+3.1σ Z-SCORE", "badgeTone": "primary", "text": "Mean reversion window: 14 market days. Estimated Sharpe 2.41." }
+    ],
+    "checks": "Risk checks validated · Slippage Model: < 0.02%"
+  }
+}

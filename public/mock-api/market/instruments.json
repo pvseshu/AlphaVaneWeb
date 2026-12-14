@@ -1,0 +1,18 @@
+[
+  { "symbol": "AAPL", "name": "Apple Inc.", "type": "Equity" },
+  { "symbol": "NVDA", "name": "NVIDIA Corporation", "type": "Equity" },
+  { "symbol": "MSFT", "name": "Microsoft Corporation", "type": "Equity" },
+  { "symbol": "TSLA", "name": "Tesla, Inc.", "type": "Equity" },
+  { "symbol": "AMD", "name": "Advanced Micro Devices", "type": "Equity" },
+  { "symbol": "META", "name": "Meta Platforms, Inc.", "type": "Equity" },
+  { "symbol": "AMZN", "name": "Amazon.com, Inc.", "type": "Equity" },
+  { "symbol": "GOOGL", "name": "Alphabet Inc. Class A", "type": "Equity" },
+  { "symbol": "PLTR", "name": "Palantir Technologies", "type": "Equity" },
+  { "symbol": "SMCI", "name": "Super Micro Computer", "type": "Equity" },
+  { "symbol": "INTC", "name": "Intel Corporation", "type": "Equity" },
+  { "symbol": "SPY", "name": "SPDR S&P 500 ETF Trust", "type": "ETF" },
+  { "symbol": "QQQ", "name": "Invesco QQQ Trust", "type": "ETF" },
+  { "symbol": "STRAT-01", "name": "Momentum Breakout Strategy", "type": "Strategy", "route": "/strategies/STRAT-01" },
+  { "symbol": "AT-051", "name": "AAPL vs QQQ Spread Rule", "type": "Rule", "route": "/auto-trade/AT-051" },
+  { "symbol": "AT-052", "name": "Re-deployed Spread Rule", "type": "Rule", "route": "/auto-trade/AT-052" }
+]

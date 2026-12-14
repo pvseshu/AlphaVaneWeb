@@ -1,0 +1,143 @@
+{
+  "ticker": "AAPL",
+  "name": "Apple Inc.",
+  "exchange": "NASDAQ",
+  "layout": "execution",
+  "feed": { "label": "FEED ACTIVE: BATS L2", "session": "REGULAR HRS", "asset": "EQUITY · US" },
+  "rating": "STRONG BUY · 88.4",
+  "rsRank": "RS RANK #4/74",
+  "facts": [
+    { "label": "SECTOR", "value": "Tech / Consumer Hardware" },
+    { "label": "MCAP", "value": "$3.48T" },
+    { "label": "BETA", "value": "1.05" },
+    { "label": "SHARES OUT", "value": "15.12B" },
+    { "label": "FREE FLOAT", "value": "99.8%" }
+  ],
+  "quote": {
+    "price": 228.45, "change": "+$3.12 (+1.38%)", "up": true,
+    "post": { "price": "$228.90", "change": "+0.20%" },
+    "vwap": "$226.15 (+1.02%)"
+  },
+  "kpis": [
+    { "label": "Quant Alpha Score", "icon": "auto_graph", "iconTone": "primary", "value": "88.4", "valueTone": "up", "unit": "/ 100", "unitTone": "neutral", "foot": [{ "text": "Momentum Tier-1", "tone": "up" }, { "text": "99th %tile" }] },
+    { "label": "14-Day RSI", "icon": "speed", "value": "58.4", "valueTone": "default", "unit": "+1.2 pts", "unitTone": "up", "foot": [{ "text": "Expansion Band" }, { "text": "Zone 50-70", "tone": "default" }] },
+    { "label": "20D Relative Vol", "icon": "bar_chart", "value": "1.18x", "valueTone": "primary", "unit": "RVOL", "unitTone": "neutral", "foot": [{ "text": "Inst. Inflow Accum" }, { "text": "58.2M Vol", "tone": "default" }] },
+    { "label": "Dist to 200 SMA", "icon": "timeline", "value": "+12.4%", "valueTone": "up", "unit": "Above", "unitTone": "neutral", "foot": [{ "text": "200 SMA: $203.20" }, { "text": "Secular Bull", "tone": "up" }] },
+    { "label": "Short Int. & DTC", "icon": "lock", "value": "0.82%", "valueTone": "default", "unit": "Float", "unitTone": "neutral", "foot": [{ "text": "DTC: 1.2 Days" }, { "text": "Low Squeeze", "tone": "default" }] },
+    { "label": "Options Implied Move", "icon": "warning", "iconTone": "tertiary", "value": "±4.1%", "valueTone": "primary", "unit": "$9.36", "unitTone": "neutral", "foot": [{ "text": "Q4 FY26 · Aug 01" }, { "text": "IV 24.8%", "tone": "default" }] }
+  ],
+  "chart": {
+    "timeframes": ["1D", "5D", "1M", "3M", "6M", "1Y", "5Y", "ALL"],
+    "defaultTimeframe": "1Y",
+    "overlays": [
+      { "key": "ema9", "label": "EMA 9: 226.80", "tone": "primary" },
+      { "key": "ema21", "label": "EMA 21: 224.10", "tone": "up" },
+      { "key": "sma200", "label": "200 SMA: 203.20", "tone": "tertiary" },
+      { "key": "avwap", "label": "AVWAP: 226.15", "tone": "muted" }
+    ],
+    "yLabels": [
+      { "text": "$236.00" }, { "text": "$230.00" },
+      { "text": "$228.45 [LAST]", "kind": "last" }, { "text": "$226.15 [VWAP]", "kind": "vwap" },
+      { "text": "$220.00" }, { "text": "$214.00" }, { "text": "$203.20 [200D]" }
+    ],
+    "paths": {
+      "sma200": "M 0,310 Q 250,290 500,260 T 1000,230",
+      "vwapBand": "M 0,220 C 180,240 320,160 480,140 C 640,110 800,80 1000,60 L 1000,160 C 800,170 640,210 480,230 C 320,260 180,290 0,300 Z",
+      "avwap": "M 0,260 C 200,270 380,210 520,180 C 680,150 820,130 1000,110",
+      "ema21": "M 0,245 C 190,250 360,185 530,155 C 700,120 840,100 1000,85",
+      "ema9": "M 0,230 C 180,235 350,170 510,140 C 690,105 830,85 1000,72"
+    },
+    "candles": [
+      [40, 210, 255, 220, 28, false], [80, 215, 260, 222, 25, true], [120, 195, 245, 205, 30, true], [160, 200, 250, 212, 22, false],
+      [220, 170, 228, 175, 42, true], [260, 160, 215, 168, 34, true], [380, 130, 185, 134, 46, true], [420, 110, 165, 118, 38, true],
+      [460, 120, 160, 128, 18, false], [530, 135, 180, 142, 30, false], [570, 125, 170, 132, 26, true], [680, 95, 145, 100, 36, true],
+      [720, 85, 135, 90, 32, true], [760, 90, 130, 96, 20, false], [800, 75, 120, 80, 30, true], [840, 65, 110, 72, 28, true],
+      [880, 70, 115, 78, 22, false], [920, 58, 102, 64, 26, true]
+    ],
+    "lastCandle": [960, 50, 92, 56, 24],
+    "crosshair": { "x": 960, "y": 68 },
+    "annotations": [
+      { "label": "Apple Intelligence Launch", "left": 370, "top": 90, "tone": "primary", "dot": true },
+      { "label": "$110B Buyback Auth", "left": 210, "top": 140, "tone": "up", "icon": "payments" }
+    ],
+    "xLabels": ["OCT 23", "DEC 23", "FEB 24", "APR 24", "JUN 24", "AUG 24", "TODAY"]
+  },
+  "volume": {
+    "headline": "58.21M (1.18x)",
+    "bars": [[40, "down"], [65, "up70"], [30, "down"], [85, "up80"], [45, "up70"], [55, "down"], [95, "upFull"], [60, "up70"], [50, "down"], [75, "up80"], [88, "upFull"]],
+    "ma": "MA(20): 49.3M",
+    "bias": "Accumulation Bias 64%"
+  },
+  "macd": {
+    "d": "+1.84", "s": "+1.22", "hist": "+0.62",
+    "bars": [[20, 22, 8, true], [35, 16, 14, true], [50, 30, 10, false], [65, 30, 6, false], [80, 14, 16, true], [95, 10, 20, true], [110, 6, 24, true], [125, 12, 18, true], [140, 8, 22, true], [155, 4, 26, true], [170, 2, 28, true]],
+    "dPath": "M 0,40 Q 60,35 110,22 T 200,8",
+    "sPath": "M 0,42 Q 60,38 110,26 T 200,14",
+    "note": "Bullish Divergence",
+    "relative": "Relative SPY: +9.0% 6M"
+  },
+  "dock": { "slippage": "EST SLIPPAGE <0.5 BPS", "limit": 228.45, "shares": 250, "maxShares": 250 },
+  "book": {
+    "bidPct": 61,
+    "asks": [
+      { "price": "228.60", "size": "3,450 shs", "venue": "ARCA", "depth": 78 },
+      { "price": "228.55", "size": "2,100 shs", "venue": "NSDQ", "depth": 52 },
+      { "price": "228.50", "size": "1,400 shs", "venue": "EDGX", "depth": 35 }
+    ],
+    "spread": "SPREAD: $0.05 (0.02%)",
+    "last": "$228.45 LAST",
+    "bids": [
+      { "price": "228.45", "size": "4,820 shs", "venue": "NSDQ", "depth": 68 },
+      { "price": "228.40", "size": "6,150 shs", "venue": "BATS", "depth": 85 },
+      { "price": "228.35", "size": "3,020 shs", "venue": "IEX", "depth": 44 }
+    ]
+  },
+  "factors": {
+    "rank": "INSTITUTIONAL RANK: 94",
+    "items": [
+      { "label": "Quality & ROIC", "pct": 98, "tone": "up" },
+      { "label": "Profitability Margins", "pct": 96, "tone": "up" },
+      { "label": "Price Momentum (12-1)", "pct": 74, "tone": "primary" },
+      { "label": "EPS Growth Trend", "pct": 68, "tone": "primary" },
+      { "label": "Low Volatility Shield", "pct": 42, "tone": "muted" },
+      { "label": "Value Multiples (Elevated)", "pct": 38, "tone": "risk" }
+    ],
+    "regime": "HIGH-QUALITY GROWTH LEADER"
+  },
+  "matrix": {
+    "bull": 11, "caution": 3,
+    "items": [
+      { "label": "EMA Golden Alignment (9 > 21 > 50 > 200)", "pts": "+18 pts", "ok": true },
+      { "label": "Anchored VWAP Above Trend Support ($226.15)", "pts": "+14 pts", "ok": true },
+      { "label": "MACD Bullish Expansion Over Zero Line", "pts": "+12 pts", "ok": true },
+      { "label": "Free Cash Flow Generation > $100B Annual", "pts": "+15 pts", "ok": true },
+      { "label": "Forward P/E 31.2x (Historically Premium)", "pts": "-6 pts", "ok": false },
+      { "label": "Greater China Hardware Demand Drag Risk", "pts": "-4 pts", "ok": false }
+    ],
+    "confidence": "CONFIDENCE: 92.4%",
+    "signal": "SIGNAL: ACCELERATE LONG"
+  },
+  "darkPool": {
+    "pcRatio": "P/C RATIO: 0.64",
+    "prints": [
+      { "title": "185,000 shs @ $228.10", "sub": "ADF Cross · Sig: Institutional Block", "value": "$42.20M", "time": "14:18:02" },
+      { "title": "92,400 shs @ $227.95", "sub": "Sigma X · Hidden Accumulation", "value": "$21.06M", "time": "13:54:19" },
+      { "title": "AAPL $240.00 CALL 21DTE", "sub": "Sweeper Print (12,500 contracts)", "value": "$4.88M Prem", "time": "13:30:11", "options": true },
+      { "title": "64,000 shs @ $228.02", "sub": "Crossfinder · Lit Intercept", "value": "$14.59M", "time": "12:48:44" }
+    ],
+    "total": "28.4M shs (48.8% lit ratio)"
+  },
+  "financials": {
+    "catalyst": "Q4 FY26 · 01 AUG 2026",
+    "eps": "$1.58",
+    "beat": "4 of 4 Qtrs (100%)",
+    "cards": [
+      { "label": "QUARTERLY REV", "value": "$94.9B", "sub": "+4.8% YoY", "subTone": "up" },
+      { "label": "NET INCOME", "value": "$21.4B", "sub": "Net Margin 22.5%", "subTone": "up" },
+      { "label": "GROSS MARGIN", "value": "46.2%", "sub": "+140 bps YoY", "subTone": "up" },
+      { "label": "FORWARD P/E", "value": "28.5x", "sub": "Trailing 33.8x", "subTone": "neutral" },
+      { "label": "EV / EBITDA", "value": "22.4x", "sub": "Peer Avg 24.1x", "subTone": "neutral" },
+      { "label": "FCF YIELD", "value": "3.4%", "valueTone": "up", "sub": "$108B TTM FCF", "subTone": "neutral" }
+    ]
+  }
+}

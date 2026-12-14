@@ -1,0 +1,160 @@
+{
+  "ticker": "NVDA",
+  "name": "NVIDIA Corporation",
+  "exchange": "NASDAQ",
+  "layout": "intelligence",
+  "sector": "Technology · Semiconductors",
+  "regime": "Breakout Momentum",
+  "sync": "Sync 14:00 MST",
+  "rating": "STRONG BUY",
+  "stars": 5,
+  "alpha": "Quant Alpha 99.4%",
+  "quote": { "price": 142.85, "changePct": "+3.82%", "change": "(+$5.25)", "up": true, "mcap": "$3.51T", "volume": "48.2M" },
+  "range52w": { "low": "$45.60", "high": "$149.77", "position": 94, "toHigh": "-4.6% to High" },
+  "autoTrade": { "active": true, "label": "Auto-Trade Active" },
+  "chart": {
+    "title": "Live Executions",
+    "regime": "RISK-ON BULLISH REGIME",
+    "timeframes": ["1M", "3M", "6M", "1Y", "2Y", "5Y"],
+    "defaultTimeframe": "6M",
+    "studies": [
+      { "key": "ema", "label": "EMA 9/21/50/200", "on": true, "tone": "primary" },
+      { "key": "bb", "label": "BB(20,2)", "on": false },
+      { "key": "vwap", "label": "VWAP", "on": true, "tone": "up" },
+      { "key": "supertrend", "label": "Supertrend", "on": false }
+    ],
+    "ohlc": { "o": "139.10", "h": "143.20", "l": "138.80", "c": "142.85" },
+    "legend": { "ema9": "138.40", "ema21": "132.10", "vwap": "140.22" },
+    "paths": {
+      "ema9": "M 20 180 Q 200 160 380 120 T 780 48",
+      "ema21": "M 20 200 Q 220 185 410 145 T 780 72",
+      "vwap": "M 20 190 Q 210 170 390 132 T 780 58",
+      "bbUpper": "M 20 160 Q 210 140 390 100 T 780 22",
+      "bbLower": "M 20 214 Q 210 196 390 160 T 780 92",
+      "supertrend": "M 20 208 L 180 208 L 180 176 L 300 176 L 300 140 L 450 140 L 450 104 L 600 104 L 600 80 L 780 80"
+    },
+    "candles": [[30,170,205,180,20,false],[60,165,198,172,22,true],[90,155,185,160,20,true],[120,152,180,158,15,false],[150,140,175,145,25,true],[180,130,168,135,28,true],[210,132,162,138,18,false],[240,110,155,115,32,true],[270,98,140,105,25,true],[300,102,135,112,8,false],[330,92,128,98,22,true],[360,85,120,90,22,true],[390,88,118,94,16,false],[420,78,110,82,24,true],[450,62,98,68,26,true],[480,66,92,72,14,false],[510,58,88,62,20,true],[540,52,80,55,20,true],[570,42,78,46,28,true],[600,48,82,54,19,false],[630,40,70,44,22,true],[660,36,65,38,22,true],[690,38,68,42,18,false],[720,28,58,32,22,true]],
+    "lastCandle": [750, 22, 52, 24, 24],
+    "lastLabel": "$142.85",
+    "signals": [
+      { "x": 180, "y": 180, "label": "BUY", "labelX": 172 },
+      { "x": 450, "y": 110, "label": "S.BUY", "labelX": 438 }
+    ],
+    "earnings": [{ "x": 240, "y": 98 }, { "x": 570, "y": 32 }],
+    "volume": [["down30", 4], ["up40", 8], ["up60", 10], ["down20", 5], ["up40", 7], ["up80", 12], ["down30", 6], ["primary70", 14], ["up50", 9], ["down20", 4], ["up60", 8], ["up50", 7], ["down40", 5], ["up70", 11], ["up90", 14], ["down30", 6], ["up60", 9], ["up80", 13], ["primary90", 16], ["down20", 5], ["up60", 10], ["up70", 12], ["down30", 6], ["up80", 13], ["upFull", 15]],
+    "indicators": [
+      { "label": "RSI (14)", "value": "74.2", "tag": "Bull", "tone": "up" },
+      { "label": "MACD", "value": "+3.42", "tag": "Div+", "tone": "up" },
+      { "label": "ADX/DI", "value": "42.1", "tag": "Strong", "tone": "up" },
+      { "label": "OBV", "value": "+184M", "tag": "Acc", "tone": "primary" },
+      { "label": "CMF (20)", "value": "+0.28", "tag": "Inflow", "tone": "up" }
+    ]
+  },
+  "history": {
+    "streak": "Current: 12-Day Strong Buy Streak",
+    "codes": "HHBBSSSHHXXHBBBSSSSHHBBSSSSSBBBBHHBBBSSSHHBBSSSSBBBHBSSSSBBHHXBBSSSSBBHHBBSSSSCCCCCCCCCCC"
+  },
+  "criteria": {
+    "total": 28, "fired": 19, "inactive": 9, "bullActive": 12, "bearActive": 2,
+    "bull": [
+      { "label": "EMA 9/21 Golden Trend Cross", "value": "FIRED · +4.8% Spread", "fired": true },
+      { "label": "RSI Bullish Momentum < 80", "value": "FIRED · 74.2 Strong", "fired": true },
+      { "label": "ADX Trend Strength > 30", "value": "FIRED · 42.1 Accelerating", "fired": true },
+      { "label": "Price Above Anchored VWAP", "value": "FIRED · +1.8% Above", "fired": true },
+      { "label": "Supertrend Bullish Active", "value": "FIRED · Stop $134.10", "fired": true },
+      { "label": "MACD Histogram Positive Div", "value": "FIRED · +3.42 Expansion", "fired": true },
+      { "label": "Chaikin Money Flow > 0.20", "value": "FIRED · +0.28 Accumulation", "fired": true },
+      { "label": "On-Balance Volume Expansion", "value": "FIRED · +184M Peak", "fired": true },
+      { "label": "Donchian 20-Day High Breakout", "value": "FIRED · At $142.85", "fired": true },
+      { "label": "50-Day Moving Average Slope", "value": "FIRED · +28.4° Angle", "fired": true },
+      { "label": "Bollinger Band Upper Extension", "value": "FIRED · Walking Upper", "fired": true },
+      { "label": "Sector Relative Strength (SMH)", "value": "FIRED · +1.84 Alpha", "fired": true },
+      { "label": "Stochastic %K Oversold Cross", "value": "Inactive (82.1 Overbought)", "fired": false },
+      { "label": "Weekly Pivot R2 Clearance", "value": "Inactive ($144.20 Res)", "fired": false }
+    ],
+    "bear": [
+      { "label": "RSI Divergence High Clustered", "value": "FIRED · Extreme >70", "fired": true },
+      { "label": "ATR Volatility Expansion Spill", "value": "FIRED · 3.4% Elevated", "fired": true },
+      { "label": "EMA 9/21 Bear Death Cross", "value": "Inactive (Bull Align)", "fired": false },
+      { "label": "ADX Bearish Negative DI > +DI", "value": "Inactive (-DI: 9.4)", "fired": false },
+      { "label": "Price Below 200 SMA", "value": "Inactive (+38.2% Above)", "fired": false },
+      { "label": "Parabolic SAR Reversal Down", "value": "Inactive (SAR Bullish)", "fired": false },
+      { "label": "Chaikin Money Flow < 0 Outflow", "value": "Inactive (+0.28 Positive)", "fired": false },
+      { "label": "Volume Distribution Climax", "value": "Inactive (Buying Dominance)", "fired": false },
+      { "label": "Supertrend Bearish Breakdown", "value": "Inactive (Active Bull)", "fired": false },
+      { "label": "Elder Ray Bear Power Flush", "value": "Inactive (Bulls In Force)", "fired": false },
+      { "label": "Rate of Change (10d) Negative", "value": "Inactive (+6.8% Positive)", "fired": false },
+      { "label": "Keltner Channel Rejection Lower", "value": "Inactive (Upper Channel)", "fired": false },
+      { "label": "Put/Call Ratio Spikes > 1.3", "value": "Inactive (0.64 Bull Skew)", "fired": false },
+      { "label": "Weekly Breakdown Below S1", "value": "Inactive (Above Pivot)", "fired": false }
+    ]
+  },
+  "strategyFit": {
+    "title": "Quantitative Strategy Fit (15 Strategies)",
+    "scope": "Backtested on 5Y NVDA Ticks",
+    "rows": [
+      { "name": "Strong Buy + Trailing Stop", "stars": 5, "verdict": "BEST FIT", "verdictTone": "best", "cagr": "+54.8%", "cagrTone": "up", "dd": "-14.2%", "ddTone": "muted", "win": "71.8%", "sharpe": "2.18", "sharpeTone": "up", "meets": true,
+        "preview": { "title": "Strong Buy + Trailing Stop (8% ATR Trailing)", "text": "Captures 91% of upside momentum while pruning drawdowns during deep semiconductor sector inventory corrections.", "curve": "M 0 35 Q 40 28 80 18 T 160 10 T 200 4" } },
+      { "name": "Breakout Momentum Follower", "stars": 5, "verdict": "Good Fit", "verdictTone": "good", "cagr": "+48.6%", "cagrTone": "up", "dd": "-18.2%", "ddTone": "muted", "win": "68.4%", "sharpe": "1.92", "meets": true,
+        "preview": { "title": "Breakout Momentum Follower (20D Donchian)", "text": "Enters on fresh 20-day highs with volume confirmation; gives back more on failed breakouts during consolidation phases.", "curve": "M 0 36 Q 40 30 80 22 T 160 12 T 200 8" } },
+      { "name": "Signal Follow 2.0 (Alpha)", "stars": 4, "verdict": "Good Fit", "verdictTone": "good", "cagr": "+42.1%", "cagrTone": "up", "dd": "-16.5%", "ddTone": "muted", "win": "65.2%", "sharpe": "1.84", "meets": true,
+        "preview": { "title": "Signal Follow 2.0 (Alpha)", "text": "Mirrors composite quant rating transitions with a one-bar confirmation delay to reduce whipsaw.", "curve": "M 0 35 Q 50 29 100 22 T 200 10" } },
+      { "name": "Buy & Hold Benchmark", "stars": 4, "verdict": "Neutral", "verdictTone": "neutral", "cagr": "+46.2%", "cagrTone": "up", "dd": "-36.4%", "ddTone": "down", "win": "54.0%", "sharpe": "1.41", "meets": true,
+        "preview": { "title": "Buy & Hold Benchmark", "text": "Full participation in secular AI capex cycle, but absorbs the complete 2022 semiconductor drawdown.", "curve": "M 0 34 Q 40 38 80 26 T 160 14 T 200 6" } },
+      { "name": "DCA + Adaptive Take-Profit", "stars": 4, "verdict": "Good Fit", "verdictTone": "good", "cagr": "+39.4%", "cagrTone": "up", "dd": "-11.8%", "ddTone": "up", "win": "76.2%", "sharpe": "2.04", "meets": true,
+        "preview": { "title": "DCA + Adaptive Take-Profit", "text": "Weekly accumulation with ATR-scaled profit harvesting; lowest drawdown profile of the tested set.", "curve": "M 0 34 Q 50 28 100 22 T 200 12" } },
+      { "name": "Mean Reversion Dip Buyer", "stars": 3, "verdict": "Sub-Optimal", "verdictTone": "warn", "cagr": "+21.3%", "cagrTone": "up", "dd": "-22.1%", "ddTone": "muted", "win": "59.1%", "sharpe": "1.12", "meets": false,
+        "preview": { "title": "Mean Reversion Dip Buyer (RSI-2)", "text": "Buys oversold RSI(2) dips; underperforms in persistent trends where pullbacks are shallow.", "curve": "M 0 34 Q 50 32 100 26 T 200 20" } },
+      { "name": "Short Volatility Strangle", "stars": 1, "verdict": "AVOID", "verdictTone": "avoid", "cagr": "-8.4%", "cagrTone": "down", "dd": "-44.7%", "ddTone": "down", "win": "41.0%", "sharpe": "-0.32", "sharpeTone": "down", "meets": false,
+        "preview": { "title": "Short Volatility Strangle (30 DTE)", "text": "Premium selling is overrun by NVDA's realized volatility around earnings gaps.", "curve": "M 0 20 Q 50 18 100 26 T 200 34" } }
+    ]
+  },
+  "predictor": {
+    "model": "Model v4.88 (99.2% Conf)",
+    "horizons": [
+      { "label": "5-DAY", "pct": 78, "verdict": "BULLISH" },
+      { "label": "20-DAY", "pct": 84, "verdict": "BULLISH", "emphasis": true },
+      { "label": "60-DAY", "pct": 71, "verdict": "BULLISH" }
+    ],
+    "synthesis": {
+      "lead": "Multi-horizon transformer models indicate",
+      "highlight": "Strong Momentum Continuation",
+      "rest": ". NVDA shows institutional accumulation with zero block distribution prints. Expect near-term resistance clearance targeting $149.77 before potential volatility contraction ahead of AMC earnings release."
+    }
+  },
+  "position": {
+    "held": true,
+    "mode": "PAPER TRADING",
+    "shares": "150 Shares",
+    "avgPrice": "$132.40",
+    "marketValue": "$21,427.50",
+    "pnl": "+$1,567.50 (+7.89%)",
+    "rule": "Rule #AT-042",
+    "trailingStop": "Trailing Stop: $134.10"
+  },
+  "earnings": {
+    "countdown": "1d 4h Left",
+    "timing": "Tomorrow AMC",
+    "estimate": "$0.74 / $33.1B",
+    "reactions": [
+      { "quarter": "Q2 2024", "move": "+8.2%", "up": true },
+      { "quarter": "Q1 2024", "move": "-2.1%", "up": false },
+      { "quarter": "Q4 2023", "move": "+14.5%", "up": true }
+    ]
+  },
+  "metas": [
+    { "label": "Beta (1Y)", "value": "1.68" },
+    { "label": "ATR (14D)", "value": "3.4% ($4.85)" },
+    { "label": "RS vs SPY", "value": "+28.4%", "tone": "up", "bold": true },
+    { "label": "Off 52W High", "value": "-4.6%", "tone": "tertiary" },
+    { "label": "P/E (FWD)", "value": "39.2x" },
+    { "label": "Short Interest", "value": "1.18% (Low)", "tone": "up" }
+  ],
+  "social": {
+    "bullPct": 84,
+    "volume": "Stocktwits / X: 142.4k Msgs/24h",
+    "activity": "Extremely High Activity",
+    "spark": "M 0 18 Q 20 14 40 16 T 80 8 T 120 4",
+    "wow": "+12% WoW"
+  }
+}

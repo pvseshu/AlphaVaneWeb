@@ -1,0 +1,120 @@
+{
+  "id": "STRAT-01",
+  "breadcrumb": "#STRAT-01: Strong Buy Momentum + Trailing Stop",
+  "badges": [
+    { "label": "ACTIVE IN AUTO-TRADE", "kind": "live" },
+    { "label": "MOMENTUM ARCHETYPE", "kind": "primary" },
+    { "label": "MEGA-CAP TECH FOCUS", "kind": "muted" },
+    { "label": "PAPER READY", "kind": "paper" },
+    { "label": "RISK TIER: MODERATE", "kind": "risk" }
+  ],
+  "title": "Strong Buy Momentum + Dynamic Ratchet Stop",
+  "modelId": "ID: ST-MOM-MEGA-v4.2",
+  "description": "Algorithmic multi-factor momentum engine operating on liquidity-screened Mega-Cap Tech equities with ATR volatility-pegged high-water stops.",
+  "kpis": [
+    { "label": "5Y Ann. CAGR", "value": "+54.8%", "tone": "up", "unit": "α +42.4%", "unitTone": "secondaryFixed", "foot": "vs SPY 500 Baseline", "footStyle": "label" },
+    { "label": "Risk Multipliers", "value": "2.18", "tone": "primary", "unit": "Sharpe", "unitTone": "neutral", "foot": "Sortino: 3.04 · Calmar: 3.86", "footTone": "muted" },
+    { "label": "Max Drawdown", "value": "-14.2%", "tone": "tertiary", "unit": "38d Recov", "unitTone": "neutral", "foot": "SPY Max DD: -24.8%", "footStyle": "label" },
+    { "label": "Win Rate & Expectancy", "value": "71.8%", "tone": "up", "unit": "2.35x PF", "unitTone": "muted", "foot": "Payoff Ratio: 1.84 : 1", "footTone": "neutral" },
+    { "label": "Trade Sample", "value": "342", "tone": "default", "unit": "Execs", "unitTone": "neutral", "foot": "+$1,240 avg exp / 4.8d hold", "footTone": "up" },
+    { "label": "Active Deployed Capital", "value": "$21,427.50", "tone": "up", "foot": "NVDA 150sh · Peg $134.10", "footTone": "primary" }
+  ],
+  "blueprint": {
+    "status": "VERIFIED PASS",
+    "entry": [
+      { "label": "Quant Alpha Score", "rule": ">= 90.0%", "ruleTone": "upBold", "live": "Live: 94.2%", "dot": "up" },
+      { "label": "Moving Average Alignment", "rule": "EMA 9 > EMA 21 > EMA 50", "ruleTone": "primary", "dot": "up" },
+      { "label": "RSI(14) Expansion Channel", "rule": "55.0 <= RSI <= 72.0", "ruleTone": "defaultSemibold", "dot": "up" },
+      { "label": "RVOL 20-Day Surge Threshold", "rule": ">= 2.2x Institutional Vol", "ruleTone": "up", "dot": "up" },
+      { "label": "Macro Regime Trend Baseline", "rule": "Δ 200 SMA > +2.0%", "ruleTone": "outlineVariant", "dot": "up" }
+    ],
+    "exit": [
+      { "label": "Dynamic ATR Trailing Stop", "rule": "8.0% (Tightens to 4.0% @ +15% PnL)", "ruleTone": "tertiaryBold", "dot": "tertiary" },
+      { "label": "Hard Floor Stop-Loss", "rule": "-4.50% from Entry Fill", "ruleTone": "tertiary", "dot": "strongDown" },
+      { "label": "Sideways Time-Stop Window", "rule": "15 Market Trading Days", "ruleTone": "muted", "dot": "neutral" },
+      { "label": "Earnings Pre-Announcement Blackout", "rule": "Forced Flat -24h AMC/BMO", "ruleTone": "muted", "dot": "down" }
+    ]
+  },
+  "calibration": {
+    "lookback": { "min": 10, "max": 50, "value": 20, "default": 20, "minLabel": "10d (Hyper)", "maxLabel": "50d (Conservative)" },
+    "ratchet": { "min": 4, "max": 15, "step": 0.5, "value": 8, "optimal": 8, "minLabel": "4.0% (Tight)", "maxLabel": "15.0% (Wide)" },
+    "maxPositions": { "value": "5 Tickers", "cap": "Cap: 10" },
+    "sizing": { "value": "20% Equity", "kelly": "Kelly 0.42" },
+    "wfoLabel": "Run Walk-Forward Optimization (0.6s)"
+  },
+  "growth": {
+    "headline": "#STRAT-01: +428.4%",
+    "qqq": "QQQ: +162.0%",
+    "spy": "SPY: +84.2%",
+    "timeframes": ["1Y", "3Y", "5Y", "MAX"],
+    "defaultTimeframe": "5Y",
+    "executions": "342 Execution Dots Synchronized",
+    "paths": {
+      "spy": "M 0,175 Q 120,165 240,158 T 480,150 T 650,135 T 800,120",
+      "qqq": "M 0,175 Q 130,150 250,135 T 480,115 T 660,85 T 800,65",
+      "strategy": "M 0,175 Q 100,140 180,110 T 320,80 T 450,95 T 580,45 T 720,25 T 800,12",
+      "wfo": "M 0,175 Q 100,146 180,118 T 320,92 T 450,104 T 580,58 T 720,40 T 800,28"
+    },
+    "dots": [[180, 110, true], [320, 80, false], [450, 95, true], [580, 45, true], [720, 25, true]],
+    "last": [800, 12],
+    "xLabels": ["2021-Q1", "2022-Q1 (Fed Shock)", "2023-Q1 (AI Wave)", "2024-Q1", "2025-Q1", "2026-LIVE"]
+  },
+  "drawdown": {
+    "summary": "Max Drawdown: -14.2% · Bench: -24.8%",
+    "path": "M 0,5 L 80,5 Q 120,18 160,5 L 240,5 Q 280,48 340,32 T 400,5 L 520,5 Q 560,22 620,5 L 750,5 Q 770,12 800,5",
+    "trough": "Trough: 2022 Fed Hike (-14.2%)"
+  },
+  "monteCarlo": {
+    "ruin": "Ruin Probability (>50% DD): < 0.01%",
+    "cells": [
+      { "label": "95th Percentile", "value": "+68.2% CAGR", "tone": "up" },
+      { "label": "50th Median", "value": "+53.4% CAGR", "tone": "primary" },
+      { "label": "5th Conservative", "value": "+28.6% CAGR", "tone": "default" },
+      { "label": "Recovery Duration", "value": "38 Days Avg", "tone": "up" }
+    ]
+  },
+  "heatmap": {
+    "baseCap": "Base Cap: $100,000 Model",
+    "rows": [
+      { "year": 2026, "months": [6.4, 8.2, 11.4, 4.1, 0.8, -1.4, 3.8, 2.9, 2.2, null, null, null], "ytd": 38.4 },
+      { "year": 2025, "months": [4.2, 5.1, -2.1, 9.0, 3.4, 7.8, 4.5, -0.8, 3.1, 6.2, 8.4, 4.2], "ytd": 58.0 },
+      { "year": 2024, "months": [3.8, 7.2, 4.1, -3.4, 8.6, 5.4, -1.9, 2.5, 4.0, 3.8, 9.2, 4.7], "ytd": 51.2 },
+      { "year": 2023, "months": [12.1, 2.4, 8.7, 1.2, 14.2, 7.6, 3.8, -2.8, -1.4, 2.1, 8.9, 4.2], "ytd": 64.5 },
+      { "year": 2022, "months": [-4.2, -2.1, 3.2, -6.8, 1.4, -3.1, 9.8, -2.4, -4.1, 8.2, 12.4, 6.1], "ytd": 18.4 },
+      { "year": 2021, "months": [3.1, 4.8, -1.2, 5.4, 0.4, 7.2, 3.9, 4.1, -3.8, 8.4, 5.1, 7.8], "ytd": 48.2 }
+    ]
+  },
+  "walkForward": {
+    "badge": "ZERO OVERFIT",
+    "text": "Out-of-sample test across 10 disjoint walk-forward intervals maintains 94.7% performance retention.",
+    "metrics": [
+      { "label": "In-Sample Sharpe (Train)", "value": "2.24", "tone": "defaultBold" },
+      { "label": "Out-of-Sample Sharpe (Test)", "value": "2.12", "tone": "upBold" },
+      { "label": "Degradation Variance", "value": "-5.3% (Target <15%)", "tone": "secondaryFixed" },
+      { "label": "6-Month Rolling Alpha Correlation", "value": "0.89 r²", "tone": "primaryBold" }
+    ],
+    "health": "HEALTHY / PASS"
+  },
+  "ledger": {
+    "filter": "Filter: Last 5 Fills",
+    "rows": [
+      { "status": "ACTIVE", "ticker": "NVDA", "side": "BUY · 150 shs", "entry": "$132.40", "exit": "$142.85", "hold": "4.2d", "pnl": "+$1,567.50", "ret": "+7.89%", "catalyst": "Pegged Trail @ $134.10", "slippage": "0.00%", "active": true },
+      { "status": "2026-10-18", "ticker": "AVGO", "side": "BUY · 150 shs", "entry": "$162.20", "exit": "$181.50", "hold": "6.0d", "pnl": "+$2,895.00", "ret": "+11.90%", "catalyst": "Trailing Ratchet Trigger", "slippage": "+0.01%" },
+      { "status": "2026-10-04", "ticker": "PLTR", "side": "BUY · 200 shs", "entry": "$48.20", "exit": "$55.40", "hold": "5.0d", "pnl": "+$1,440.00", "ret": "+14.93%", "catalyst": "Target Step 2 Ratchet", "slippage": "0.00%" },
+      { "status": "2026-09-22", "ticker": "AMD", "side": "BUY · 100 shs", "entry": "$158.00", "exit": "$151.20", "hold": "2.0d", "pnl": "-$680.00", "ret": "-4.30%", "catalyst": "Hard Stop-Loss Trigger", "slippage": "-0.02%", "loss": true },
+      { "status": "2026-09-12", "ticker": "META", "side": "BUY · 80 shs", "entry": "$520.10", "exit": "$568.20", "hold": "8.0d", "pnl": "+$3,848.00", "ret": "+9.25%", "catalyst": "Trailing Ratchet Trigger", "slippage": "+0.01%" }
+    ]
+  },
+  "attribution": {
+    "text": "Breakdown of total strategy alpha generated across institutional liquid assets.",
+    "items": [
+      { "ticker": "NVDA", "pct": 34.2, "bar": "bg-secondary" },
+      { "ticker": "AVGO", "pct": 22.8, "bar": "bg-secondary-fixed-dim" },
+      { "ticker": "PLTR", "pct": 18.4, "bar": "bg-primary" },
+      { "ticker": "META", "pct": 14.1, "bar": "bg-primary-container" }
+    ],
+    "universe": "NASDAQ-100 & S&P 500 Tech",
+    "adv": "Min ADV > $250M",
+    "note": "Restricted to sub-sectors with average daily trading volume exceeding $250 million to enforce sub-millisecond execution zero-impact guarantees."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "AT-052",
+  "parent": "AT-051",
+  "banner": {
+    "status": "RULE CLONED & RE-DEPLOYED: #AT-052 (ACTIVE / ARMED)",
+    "calibration": "Calibrated via Lab Post-Mortem",
+    "scan": "SCANNING TICK FEED",
+    "ratchetFrom": "+2.00%",
+    "ratchetTo": "➔ +1.80% (Optimized)",
+    "beta": "0.8423",
+    "routing": "DMA Colo Atomic Sweep (<4ms)",
+    "notional": "$25,000 Notional"
+  },
+  "controller": { "engine": "ENGINE: HYDRA-V4.8", "monitored": "4 Strategies Monitored" },
+  "rule": {
+    "name": "AAPL vs QQQ Statistical Cointegration Arbitrage",
+    "archetype": "Pair Archetype: Long Beta-Weighted Alpha Leg · Short Index Dynamic Hedge",
+    "z": { "value": "+0.42σ", "label": "Equilibrium", "pct": 54 },
+    "band": { "value": "|Z| ≥ 2.00σ", "note": "Mean Revert Z=0.0σ" },
+    "ratchet": { "value": "+1.80%", "old": "+2.00%", "note": "Alpha Lock +72% Prob" },
+    "maxLoss": { "value": "-$750.00", "note": "or Z > +3.50σ Stop" },
+    "gross": "$25,000.00 USD",
+    "leg1": "~$12,500 (55 shs @ $228.14)",
+    "leg2": "~$12,500 (24 shs @ $518.25)",
+    "tags": ["ARCA+NASDAQ ITCH", "SYNTHETIC ATOMIC FILL"]
+  },
+  "phase": {
+    "path": "M 0,98 L 35,92 L 70,84 L 110,88 L 150,78 L 190,68 L 230,62 L 270,72 L 310,79 L 350,75 L 390,82 L 430,76 L 470,71 L 510,74 L 550,77 L 590,75 L 630,73 L 680,72",
+    "last": [680, 72],
+    "stdev": "STDEV: 0.284",
+    "halfLife": "HALF-LIFE: 18.4 MIN",
+    "current": "+0.423σ"
+  },
+  "tickers": [
+    { "label": "Ticker 1: AAPL (NASDAQ)", "price": "$228.14", "bid": "$228.12", "bidSize": "800", "ask": "$228.15", "askSize": "1,200", "bidPct": 48 },
+    { "label": "Ticker 2: QQQ (NASDAQ)", "price": "$518.25", "bid": "$518.23", "bidSize": "2,100", "ask": "$518.26", "askSize": "1,950", "bidPct": 55 }
+  ],
+  "oms": { "ratio": "0.4402 β-R", "itch": "0.8ms", "sentry": "ACTIVE" },
+  "registry": [
+    { "id": "AT-052", "pair": "AAPL vs QQQ Cointegration", "status": "ARMED", "z": "|Z| ≥ 2.00σ", "ratchet": "+1.80% (Calib)", "pnl": "$0.00 (Pending)", "action": "settings", "current": true },
+    { "id": "AT-051", "pair": "AAPL vs QQQ (Parent Pre-Calibration)", "status": "ARCHIVED", "z": "|Z| ≥ 2.00σ", "ratchet": "+2.00% (Decayed)", "pnl": "+$638.40", "action": "assignment" },
+    { "id": "AT-048", "pair": "NVDA vs SMH Semiconductor Arbitrage", "status": "PAUSED", "z": "|Z| ≥ 2.25σ", "ratchet": "+2.40%", "pnl": "+$1,412.00", "action": "play_arrow" },
+    { "id": "AT-042", "pair": "MSFT vs XLK Beta Drift Arb", "status": "ARMED", "z": "|Z| ≥ 1.85σ", "ratchet": "+1.50%", "pnl": "+$2,180.20", "action": "settings" }
+  ],
+  "pipeline": {
+    "johansen": "0.0014 (H0 Rejected)",
+    "kalman": "14.2 Bars (Dynamic Beta)",
+    "observation": "Z = +0.42σ (Awaiting |Z| ≥ 2.0σ)",
+    "hedge": "0.8423 ± 0.015",
+    "cap": "$25,000 USD",
+    "postMortem": "identified mean reversion decay between +1.8% and +2.0%, leaving $310 unrealized alpha on the table.",
+    "sla": "< 3.2ms round-trip",
+    "guards": [["Max Daily Loss: ", "$1,500", false], ["Max Legs Concurrency: ", "2 Legs", false], ["Hardware Kill-Switch: ", "LINKED", true], ["Auto-Unwind On Fail: ", "ENABLED", true]],
+    "approval": "Rule #AT-052 has ingested historical tick logs from Session #2491. Risk parameters signed by Quant Engine Sentry."
+  },
+  "telemetry": [["OMS GATEWAY", "1.2ms", "up"], ["ITCH FEED", "0.8ms", "up"], ["SLIPPAGE SENTRY", "<0.012%", "primary"]]
+}

@@ -1,0 +1,375 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ---- Theme tokens (consumed by tailwind.config.js as rgb(var(--c-*) / <alpha>)) ---- */
+  /* Light theme (default when <html> has no .dark class) */
+  :root {
+    color-scheme: light;
+    --elev-shadow: rgba(15, 23, 42, 0.16);
+    --sp-margin: 1rem;
+    --sp-gutter: 0.75rem;
+    --c-surface-container-low: 255 255 255; /* #ffffff */
+    --c-inverse-surface: 31 41 51; /* #1f2933 */
+    --c-primary-fixed-dim: 156 196 238; /* #9cc4ee */
+    --c-background: 237 241 245; /* #edf1f5 */
+    --c-surface: 237 241 245; /* #edf1f5 */
+    --c-on-secondary-fixed: 11 61 18; /* #0b3d12 */
+    --c-surface-container-high: 230 235 241; /* #e6ebf1 */
+    --c-on-tertiary: 255 255 255; /* #ffffff */
+    --c-surface-tint: 0 111 207; /* #006fcf */
+    --c-tertiary-fixed-dim: 255 183 77; /* #ffb74d */
+    --c-inverse-primary: 174 198 255; /* #aec6ff */
+    --c-on-tertiary-container: 255 255 255; /* #ffffff */
+    --c-on-secondary-container: 255 255 255; /* #ffffff */
+    --c-surface-variant: 230 235 241; /* #e6ebf1 */
+    --c-secondary-fixed: 200 230 201; /* #c8e6c9 */
+    --c-outline-variant: 154 165 177; /* #9aa5b1 */
+    --c-secondary-fixed-dim: 129 199 132; /* #81c784 */
+    --c-tertiary-fixed: 255 224 178; /* #ffe0b2 */
+    --c-error: 211 47 47; /* #d32f2f */
+    --c-tertiary: 239 108 0; /* #ef6c00 */
+    --c-tertiary-container: 198 40 40; /* #c62828 */
+    --c-on-primary-fixed: 0 23 90; /* #00175a */
+    --c-secondary: 46 125 50; /* #2e7d32 */
+    --c-on-tertiary-fixed: 62 31 0; /* #3e1f00 */
+    --c-error-container: 183 28 28; /* #b71c1c */
+    --c-surface-dim: 227 232 238; /* #e3e8ee */
+    --c-surface-container-lowest: 255 255 255; /* #ffffff */
+    --c-on-surface: 31 41 51; /* #1f2933 */
+    --c-outline: 97 110 124; /* #616e7c */
+    --c-on-secondary-fixed-variant: 27 94 32; /* #1b5e20 */
+    --c-surface-bright: 211 219 229; /* #d3dbe5 */
+    --c-secondary-container: 27 94 32; /* #1b5e20 */
+    --c-on-primary-container: 255 255 255; /* #ffffff */
+    --c-on-primary-fixed-variant: 21 101 192; /* #1565c0 */
+    --c-on-surface-variant: 62 76 89; /* #3e4c59 */
+    --c-inverse-on-surface: 244 246 249; /* #f4f6f9 */
+    --c-surface-container: 244 246 249; /* #f4f6f9 */
+    --c-surface-container-highest: 218 225 234; /* #dae1ea */
+    --c-primary-container: 21 101 192; /* #1565c0 */
+    --c-on-error: 255 255 255; /* #ffffff */
+    --c-on-tertiary-fixed-variant: 168 67 0; /* #a84300 */
+    --c-on-background: 31 41 51; /* #1f2933 */
+    --c-on-error-container: 255 255 255; /* #ffffff */
+    --c-primary: 0 111 207; /* #006fcf */
+    --c-on-primary: 255 255 255; /* #ffffff */
+    --c-primary-fixed: 214 232 250; /* #d6e8fa */
+    --c-on-secondary: 255 255 255; /* #ffffff */
+    --c-warn: 198 124 0; /* #c67c00 */
+    --c-amber: 249 168 37; /* #f9a825 */
+    --c-caution: 185 120 0; /* #b97800 */
+  }
+  /* Dark theme: the original "Quantitative Intelligence Terminal" palette */
+  :root.dark {
+    color-scheme: dark;
+    --elev-shadow: rgba(0, 0, 0, 0.65);
+    --sp-margin: 0.75rem;
+    --sp-gutter: 0.5rem;
+    --c-surface-container-low: 18 28 41; /* #121c29 */
+    --c-inverse-surface: 217 227 245; /* #d9e3f5 */
+    --c-primary-fixed-dim: 174 198 255; /* #aec6ff */
+    --c-background: 10 20 32; /* #0a1420 */
+    --c-surface: 10 20 32; /* #0a1420 */
+    --c-on-secondary-fixed: 0 33 16; /* #002110 */
+    --c-surface-container-high: 33 43 56; /* #212b38 */
+    --c-on-tertiary: 104 0 21; /* #680015 */
+    --c-surface-tint: 174 198 255; /* #aec6ff */
+    --c-tertiary-fixed-dim: 255 179 179; /* #ffb3b3 */
+    --c-inverse-primary: 0 90 195; /* #005ac3 */
+    --c-on-tertiary-container: 91 0 17; /* #5b0011 */
+    --c-on-secondary-container: 0 93 54; /* #005d36 */
+    --c-surface-variant: 44 53 67; /* #2c3543 */
+    --c-secondary-fixed: 85 255 168; /* #55ffa8 */
+    --c-outline-variant: 66 71 83; /* #424753 */
+    --c-secondary-fixed-dim: 14 227 140; /* #0ee38c */
+    --c-tertiary-fixed: 255 218 217; /* #ffdad9 */
+    --c-error: 255 180 171; /* #ffb4ab */
+    --c-tertiary: 255 179 179; /* #ffb3b3 */
+    --c-tertiary-container: 255 82 97; /* #ff5261 */
+    --c-on-primary-fixed: 0 26 66; /* #001a42 */
+    --c-secondary: 69 253 163; /* #45fda3 */
+    --c-on-tertiary-fixed: 64 0 9; /* #400009 */
+    --c-error-container: 147 0 10; /* #93000a */
+    --c-surface-dim: 10 20 32; /* #0a1420 */
+    --c-surface-container-lowest: 5 15 27; /* #050f1b */
+    --c-on-surface: 217 227 245; /* #d9e3f5 */
+    --c-outline: 140 144 159; /* #8c909f */
+    --c-on-secondary-fixed-variant: 0 82 47; /* #00522f */
+    --c-surface-bright: 48 58 72; /* #303a48 */
+    --c-secondary-container: 0 224 138; /* #00e08a */
+    --c-on-primary-container: 0 39 93; /* #00275d */
+    --c-on-primary-fixed-variant: 0 67 149; /* #004395 */
+    --c-on-surface-variant: 194 198 214; /* #c2c6d6 */
+    --c-inverse-on-surface: 39 49 63; /* #27313f */
+    --c-surface-container: 22 32 45; /* #16202d */
+    --c-surface-container-highest: 44 53 67; /* #2c3543 */
+    --c-primary-container: 78 142 255; /* #4e8eff */
+    --c-on-error: 105 0 5; /* #690005 */
+    --c-on-tertiary-fixed-variant: 146 0 34; /* #920022 */
+    --c-on-background: 217 227 245; /* #d9e3f5 */
+    --c-on-error-container: 255 218 214; /* #ffdad6 */
+    --c-primary: 174 198 255; /* #aec6ff */
+    --c-on-primary: 0 46 106; /* #002e6a */
+    --c-primary-fixed: 216 226 255; /* #d8e2ff */
+    --c-on-secondary: 0 57 31; /* #00391f */
+    --c-warn: 201 162 39; /* #c9a227 */
+    --c-amber: 246 195 67; /* #f6c343 */
+    --c-caution: 251 191 36; /* #fbbf24 */
+  }
+}
+
+/* Charts are inline SVG with hex presentation attributes; CSS overrides those attributes,
+   so each design-token hex follows the active theme without touching every chart. */
+[fill="#45fda3" i] { fill: rgb(var(--c-secondary)); }
+[stroke="#45fda3" i] { stroke: rgb(var(--c-secondary)); }
+[stop-color="#45fda3" i] { stop-color: rgb(var(--c-secondary)); }
+[fill="#00e676" i] { fill: rgb(var(--c-secondary)); }
+[stroke="#00e676" i] { stroke: rgb(var(--c-secondary)); }
+[stop-color="#00e676" i] { stop-color: rgb(var(--c-secondary)); }
+[fill="#aec6ff" i] { fill: rgb(var(--c-primary)); }
+[stroke="#aec6ff" i] { stroke: rgb(var(--c-primary)); }
+[stop-color="#aec6ff" i] { stop-color: rgb(var(--c-primary)); }
+[fill="#8c909f" i] { fill: rgb(var(--c-outline)); }
+[stroke="#8c909f" i] { stroke: rgb(var(--c-outline)); }
+[stop-color="#8c909f" i] { stop-color: rgb(var(--c-outline)); }
+[fill="#ff5261" i] { fill: rgb(var(--c-tertiary-container)); }
+[stroke="#ff5261" i] { stroke: rgb(var(--c-tertiary-container)); }
+[stop-color="#ff5261" i] { stop-color: rgb(var(--c-tertiary-container)); }
+[fill="#212b38" i] { fill: rgb(var(--c-surface-container-high)); }
+[stroke="#212b38" i] { stroke: rgb(var(--c-surface-container-high)); }
+[stop-color="#212b38" i] { stop-color: rgb(var(--c-surface-container-high)); }
+[fill="#ffb4ab" i] { fill: rgb(var(--c-error)); }
+[stroke="#ffb4ab" i] { stroke: rgb(var(--c-error)); }
+[stop-color="#ffb4ab" i] { stop-color: rgb(var(--c-error)); }
+[fill="#2c3543" i] { fill: rgb(var(--c-surface-container-highest)); }
+[stroke="#2c3543" i] { stroke: rgb(var(--c-surface-container-highest)); }
+[stop-color="#2c3543" i] { stop-color: rgb(var(--c-surface-container-highest)); }
+[fill="#00e08a" i] { fill: rgb(var(--c-secondary-container)); }
+[stroke="#00e08a" i] { stroke: rgb(var(--c-secondary-container)); }
+[stop-color="#00e08a" i] { stop-color: rgb(var(--c-secondary-container)); }
+[fill="#4e8eff" i] { fill: rgb(var(--c-primary-container)); }
+[stroke="#4e8eff" i] { stroke: rgb(var(--c-primary-container)); }
+[stop-color="#4e8eff" i] { stop-color: rgb(var(--c-primary-container)); }
+[fill="#ffb3b3" i] { fill: rgb(var(--c-tertiary)); }
+[stroke="#ffb3b3" i] { stroke: rgb(var(--c-tertiary)); }
+[stop-color="#ffb3b3" i] { stop-color: rgb(var(--c-tertiary)); }
+[fill="#424753" i] { fill: rgb(var(--c-outline-variant)); }
+[stroke="#424753" i] { stroke: rgb(var(--c-outline-variant)); }
+[stop-color="#424753" i] { stop-color: rgb(var(--c-outline-variant)); }
+[fill="#d9e3f5" i] { fill: rgb(var(--c-on-surface)); }
+[stroke="#d9e3f5" i] { stroke: rgb(var(--c-on-surface)); }
+[stop-color="#d9e3f5" i] { stop-color: rgb(var(--c-on-surface)); }
+[fill="#c2c6d6" i] { fill: rgb(var(--c-on-surface-variant)); }
+[stroke="#c2c6d6" i] { stroke: rgb(var(--c-on-surface-variant)); }
+[stop-color="#c2c6d6" i] { stop-color: rgb(var(--c-on-surface-variant)); }
+[fill="#16202d" i] { fill: rgb(var(--c-surface-container)); }
+[stroke="#16202d" i] { stroke: rgb(var(--c-surface-container)); }
+[stop-color="#16202d" i] { stop-color: rgb(var(--c-surface-container)); }
+[fill="#0a1420" i] { fill: rgb(var(--c-surface)); }
+[stroke="#0a1420" i] { stroke: rgb(var(--c-surface)); }
+[stop-color="#0a1420" i] { stop-color: rgb(var(--c-surface)); }
+[fill="#050f1b" i] { fill: rgb(var(--c-surface-container-lowest)); }
+[stroke="#050f1b" i] { stroke: rgb(var(--c-surface-container-lowest)); }
+[stop-color="#050f1b" i] { stop-color: rgb(var(--c-surface-container-lowest)); }
+[fill="#f6c343" i] { fill: rgb(var(--c-amber)); }
+[stroke="#f6c343" i] { stroke: rgb(var(--c-amber)); }
+[stop-color="#f6c343" i] { stop-color: rgb(var(--c-amber)); }
+/* Price-tag label text drawn on the secondary-container flag */
+:root:not(.dark) [fill="#002110" i] { fill: #ffffff; }
+/* ================================ Light-mode polish ================================ */
+
+/* Light-mode colour schemes, picked from the palette menu in the top bar (<html data-scheme="...">).
+   Each scheme only sets variables:
+     --bn-*      banner (sidebar / top bar / footer) surfaces + text, as "r g b" triplets
+     --accent    panel top stripe, header wash and active menu pill
+     --title     panel title colour                                                  */
+:root:not(.dark) {
+  /* graphite (default): slate banners, brand-blue accent */
+  --bn-scheme: dark;
+  --bn-0: 31 41 51; --bn-1: 40 52 64; --bn-2: 47 60 73; --bn-3: 56 70 85; --bn-4: 66 81 97; --bn-5: 76 92 110;
+  --bn-fg: 245 247 250; --bn-fg2: 203 210 217; --bn-fg3: 154 165 177; --bn-line: 97 110 124;
+  --bn-primary: 125 186 242;
+  --bn-up: 111 207 123; --bn-up2: 95 192 108; --bn-down: 255 138 128; --bn-warm: 255 183 77;
+  --bn-edge: 0 2px 8px rgba(15, 23, 42, 0.18);
+  --accent: 0 111 207;   /* #006fcf */
+  --title: 0 23 90;      /* #00175a */
+  /* Panel decoration: accent stripe along the top + soft header wash */
+  --panel-stripe: inset 0 3px 0 rgb(var(--accent));
+  --panel-wash: linear-gradient(180deg, rgb(var(--accent) / 0.10) 0, rgb(var(--accent) / 0.04) 2.25rem, rgb(var(--accent) / 0) 3.5rem);
+}
+/* classic: white banners with hairline edges, brand-blue accent */
+:root[data-scheme="classic"]:not(.dark) {
+  --bn-scheme: light;
+  --bn-0: 255 255 255; --bn-1: 244 246 249; --bn-2: 238 242 246; --bn-3: 230 235 241; --bn-4: 218 225 234; --bn-5: 211 219 229;
+  --bn-fg: 31 41 51; --bn-fg2: 62 76 89; --bn-fg3: 97 110 124; --bn-line: 203 210 217;
+  --bn-primary: 0 111 207;
+  --bn-up: 46 125 50; --bn-up2: 27 94 32; --bn-down: 211 47 47; --bn-warm: 239 108 0;
+  --bn-edge: 0 1px 0 rgba(15, 23, 42, 0.10), 0 1px 4px rgba(15, 23, 42, 0.05);
+  --accent: 0 111 207;
+  --title: 0 23 90;
+}
+/* teal: deep teal banners, teal accent */
+:root[data-scheme="teal"]:not(.dark) {
+  --bn-0: 15 61 62; --bn-1: 22 74 75; --bn-2: 28 85 86; --bn-3: 35 98 99; --bn-4: 43 111 112; --bn-5: 52 124 125;
+  --bn-fg: 240 250 249; --bn-fg2: 191 221 219; --bn-fg3: 141 182 180; --bn-line: 74 128 129;
+  --bn-primary: 127 214 207;
+  --accent: 0 137 123;   /* #00897b */
+  --title: 0 77 69;      /* #004d45 */
+}
+/* indigo: soft indigo-violet banners, indigo accent */
+:root[data-scheme="indigo"]:not(.dark) {
+  --bn-0: 45 43 85; --bn-1: 55 53 99; --bn-2: 63 61 110; --bn-3: 74 72 124; --bn-4: 86 84 138; --bn-5: 98 96 150;
+  --bn-fg: 246 245 255; --bn-fg2: 209 207 238; --bn-fg3: 165 162 205; --bn-line: 106 103 160;
+  --bn-primary: 176 170 255;
+  --accent: 84 74 196;   /* #544ac4 */
+  --title: 40 33 110;    /* #28216e */
+}
+/* sunset: warm charcoal banners, orange accent */
+:root[data-scheme="sunset"]:not(.dark) {
+  --bn-0: 44 36 32; --bn-1: 55 45 40; --bn-2: 64 53 47; --bn-3: 76 63 56; --bn-4: 88 74 66; --bn-5: 100 85 76;
+  --bn-fg: 252 246 240; --bn-fg2: 226 212 200; --bn-fg3: 180 162 148; --bn-line: 110 94 84;
+  --bn-primary: 255 178 107;
+  --accent: 239 108 0;   /* #ef6c00 */
+  --title: 109 50 0;     /* #6d3200 */
+}
+
+/* report ("Amex Blue"): American Express brand palette —
+     Bright Blue #006FCF (primary), Deep Blue #00175A (headlines/backgrounds), Light Blue #66A9E2 (accent only),
+     on a #F7F8F9 canvas with #ECEDEE hairlines. Bright-blue top bar with a deep-blue strip under it,
+     deep-blue sidebar, white panels with a bright-blue left edge and deep-blue titles. */
+:root[data-scheme="report"]:not(.dark) {
+  --c-background: 247 248 249; --c-surface: 247 248 249; --c-surface-dim: 236 237 238;  /* #F7F8F9 / #ECEDEE */
+  --c-surface-container: 247 248 249; --c-surface-container-high: 236 237 238;
+  --c-primary: 0 111 207;                /* #006FCF */
+  --c-primary-container: 0 111 207;      /* buttons in Bright Blue, like the brand */
+  --c-on-primary-fixed: 0 23 90;
+  --bn-0: 0 23 90; --bn-1: 10 36 106; --bn-2: 18 46 118; --bn-3: 27 58 132; --bn-4: 38 71 146; --bn-5: 50 84 160;
+  --bn-fg: 255 255 255; --bn-fg2: 204 215 238; --bn-fg3: 150 168 208; --bn-line: 56 82 150;
+  --bn-primary: 102 169 226;             /* #66A9E2 light-blue accent on deep blue */
+  --bn-edge: 0 3px 0 rgb(0 23 90), 0 4px 10px rgba(0, 23, 90, 0.18);
+  --accent: 0 111 207;                   /* #006FCF */
+  --title: 0 23 90;                      /* #00175A */
+  --panel-stripe: inset 4px 0 0 rgb(var(--accent));
+  --panel-wash: none;
+}
+
+/* Banners (sidebar, top bar, footer): re-pointing the tokens inside .banner recolours everything in them. */
+:root:not(.dark) :is(.banner, .brandbar) {
+  color-scheme: var(--bn-scheme);
+  --c-surface-container-lowest: var(--bn-0);
+  --c-surface-container-low: var(--bn-1);
+  --c-surface-container: var(--bn-2);
+  --c-surface-container-high: var(--bn-3);
+  --c-surface-container-highest: var(--bn-4);
+  --c-surface-bright: var(--bn-5);
+  --c-on-surface: var(--bn-fg);
+  --c-on-surface-variant: var(--bn-fg2);
+  --c-outline: var(--bn-fg3);
+  --c-outline-variant: var(--bn-line);
+  --c-primary: var(--bn-primary);
+  --c-primary-container: var(--accent);
+  --c-on-primary-container: 255 255 255;
+  --c-secondary: var(--bn-up);
+  --c-secondary-container: var(--bn-up2);
+  --c-error: var(--bn-down);
+  --c-tertiary: var(--bn-warm);
+  --c-tertiary-container: 229 57 53;
+  --c-error-container: 198 40 40;
+  --c-on-error: 255 255 255;
+}
+:root:not(.dark) :is(header.banner, .brandbar) { box-shadow: var(--bn-edge); }
+/* Dark: a hairline under the brand bar + top bar so the top strip reads as one band */
+:root.dark :is(header.banner, .brandbar) { box-shadow: 0 1px 0 rgb(var(--c-surface-container-high)); }
+/* report scheme: the top bar is the Bright Blue band (#006FCF); chips inside sit a shade deeper */
+:root[data-scheme="report"]:not(.dark) header.banner {
+  --bn-0: 0 111 207; --bn-1: 0 92 180; --bn-2: 0 82 165; --bn-3: 26 128 214; --bn-4: 51 140 217;
+  --bn-fg2: 222 236 250; --bn-fg3: 178 210 240; --bn-line: 102 169 226;
+  --bn-primary: 255 255 255;
+}
+/* Simulated-orders chip tint on the blue bar (the logo tile keeps the brand blue) */
+:root[data-scheme="report"]:not(.dark) header.banner { --c-primary-container: 255 255 255; }
+/* Brand bar stays Deep Blue with the sidebar (Bright Blue logo tile, Light Blue "Vane", like the brand's
+   blue box on a dark field); a soft divider replaces the top bar's strip so the column reads as one piece. */
+:root[data-scheme="report"]:not(.dark) .brandbar { box-shadow: 0 1px 0 rgb(255 255 255 / 0.10); }
+:root:not(.dark) aside.banner { box-shadow: 1px 0 0 rgb(var(--bn-line) / 0.35); }
+/* Active menu item: solid accent pill */
+:root:not(.dark) aside.banner a[aria-current="page"] { background-color: rgb(var(--accent)); color: #ffffff; }
+:root:not(.dark) aside.banner a[aria-current="page"] .material-symbols-outlined { color: #ffffff; }
+
+/* Panels: white cards with an accent top edge and a soft accent header wash that fades into the body,
+   so every panel title sits on a coloured band whatever the page's markup looks like. */
+:root:not(.dark) main .bg-surface-container-low:is(.shadow-sm, .rounded-lg, header) {
+  background-image: var(--panel-wash);
+  box-shadow: var(--panel-stripe), 0 1px 3px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+/* ...but not on cards nested inside another card (inner tiles stay plain). */
+:root:not(.dark) main .bg-surface-container-low .bg-surface-container-low {
+  background-image: none;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.07);
+}
+/* Panel titles in the scheme's deep title colour */
+:root:not(.dark) main :is(.font-headline-sm, .font-headline-md, .font-headline-lg).text-on-surface,
+:root:not(.dark) main :is(h1, h2, h3):not([class*="text-primary"], [class*="text-secondary"], [class*="text-error"], [class*="text-tertiary"]) {
+  color: rgb(var(--title));
+}
+/* Remaining flat surfaces (lowest-level cards/strips) get a hairline edge so they separate from the canvas */
+:root:not(.dark) main .shadow-sm:not(.bg-surface-container-low) { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.08); }
+
+@layer base {
+  html, body { margin: 0; padding: 0; }
+  body { transition: background-color 0.2s ease, color 0.2s ease; }
+  body { overscroll-behavior: none; }
+  main > :first-child { margin-top: 0 !important; }
+  main > :last-child { margin-bottom: 0 !important; }
+  /* Tabular figures for all monospaced data (DESIGN.md: Monospaced Data Integrity) */
+  .font-data-mono-sm, .font-data-mono-md, .font-data-mono-lg { font-variant-numeric: tabular-nums; }
+}
+
+::-webkit-scrollbar { display: none; }
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  line-height: 1;
+  user-select: none;
+}
+
+@keyframes skeleton-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.9; } }
+.skeleton { animation: skeleton-pulse 1.4s ease-in-out infinite; }
+
+/* ===================== InfoTip (components/common/InfoTip.jsx) ===================== */
+.infotip {
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgb(var(--tip-accent) / 0.16), transparent 60%),
+    linear-gradient(180deg, rgb(var(--c-surface-container-high) / 0.94), rgb(var(--c-surface-container-low) / 0.96));
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgb(var(--tip-accent) / 0.35);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.04) inset,
+    0 18px 40px -12px var(--elev-shadow),
+    0 0 28px -6px rgb(var(--tip-accent) / 0.35);
+  color: rgb(var(--c-on-surface));
+  pointer-events: auto;
+}
+:root:not(.dark) .infotip {
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgb(var(--tip-accent) / 0.10), transparent 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.97), rgb(var(--c-surface-container) / 0.97));
+  box-shadow: 0 18px 40px -14px rgba(15, 23, 42, 0.30), 0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+.infotip-stripe { background: linear-gradient(90deg, rgb(var(--tip-accent)), rgb(var(--tip-accent) / 0.15)); }
+.infotip-title { color: rgb(var(--tip-accent)); }
+.infotip-arrow {
+  position: absolute; width: 12px; height: 12px; transform: rotate(45deg);
+  background: rgb(var(--c-surface-container-high));
+  border-color: rgb(var(--tip-accent) / 0.35);
+}
+:root:not(.dark) .infotip-arrow { background: #ffffff; }
+@keyframes infotip-down { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes infotip-up { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.infotip-in-down { animation: infotip-down 0.16s ease-out; transform-origin: top center; }
+.infotip-in-up { animation: infotip-up 0.16s ease-out; transform-origin: bottom center; }
+@media (prefers-reduced-motion: reduce) { .infotip-in-down, .infotip-in-up { animation: none; } }

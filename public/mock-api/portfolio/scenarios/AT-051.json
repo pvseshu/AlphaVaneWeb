@@ -1,0 +1,52 @@
+{
+  "banner": {
+    "tone": "primary",
+    "title": "FILTER APPLIED: Pair Rule #AT-051 (AAPL / QQQ Spread Arbitrage)",
+    "status": "Status: 2/2 Legs Filled (Dollar Neutral)",
+    "facts": [["Spread Z-Score: ", ["+1.42σ", "defaultBold"]], ["Synthetic PnL: ", ["+$640.00 (+2.56%)", "upBold"]]],
+    "actions": [
+      { "label": "Reset / Show All Positions", "icon": "refresh", "do": "reset" },
+      { "label": "Unwind Spread", "danger": true, "do": "unwind" }
+    ]
+  },
+  "visibleTickers": ["NVDA", "TSLA", "PLTR", "AMD"],
+  "pairRows": [
+    {
+      "kind": "group", "icon": "compare_arrows", "title": "PAIR RULE #AT-051: AAPL vs QQQ SPREAD ARBITRAGE", "chip": "SYNTHETIC LONG SPREAD", "chipTone": "up",
+      "cells": [["$126.75", "Net"], ["+$147.00", "(+1.17%)", "up"], ["+$640.00", "(+2.56%)", "up"], ["Z-Score: +1.42σ", "(Exit: 0.0σ)", "muted"], ["Kalman β =", "0.842", "muted"]],
+      "action": { "label": "Unwind Pair", "do": "unwind" }
+    },
+    {
+      "kind": "leg", "ticker": "AAPL", "exchange": "NASDAQ", "tag": "LONG", "tagTone": "up", "name": "Apple Inc. (Leg 1)", "avatar": "high",
+      "shares": "55", "avg": "$228.40", "mark": "$228.45", "value": "$12,564.75", "d1": ["+$195.00", "+1.15%", "up"], "unrealized": ["+$412.00", "+3.39%", "up"],
+      "stop": ["Tgt $235.00", "target", "Stop $221.00", "outline"], "rule": "Rule #AT-051 (Leg 1)", "ruleIcon": "swap_horiz", "actions": ["trim", "unwind"]
+    },
+    {
+      "kind": "leg", "ticker": "QQQ", "exchange": "NASDAQ", "tag": "SHORT HEDGE", "tagTone": "down", "name": "Invesco QQQ Trust (Leg 2)", "avatar": "tertiary",
+      "shares": "-24", "avg": "$518.20", "mark": "$518.25", "value": "-$12,438.00", "d1": ["-$48.00", "-0.38%", "down"], "unrealized": ["+$228.00", "+1.83%", "up"],
+      "stop": ["Z-Reversion", "tertiary", "Ratio Target 0.441", "outline"], "rule": "Rule #AT-051 (Leg 2)", "ruleIcon": "swap_horiz", "actions": ["trim", "unwind"]
+    }
+  ],
+  "resting": {
+    "title": "Resting Orders & Triggers",
+    "badge": ["3 ACTIVE SPREAD", "primary"],
+    "items": [
+      { "ticker": "AAPL/QQQ", "type": "RATIO LIMIT", "typeTone": "up", "detail": "Z = 0.0σ", "note": "Mean Reversion Exit @ Z=0.0σ (Spread Value ~$0.00 / Tgt +3.5%) · ACTIVE", "accent": "primary" },
+      { "ticker": "AAPL/QQQ", "type": "RATCHET", "typeTone": "primary", "detail": "Floor +2.0%", "note": "Trailing Ratchet: Lock-in floor at +2.0% spread gain · ARMED", "accent": "primary" },
+      { "ticker": "PAIR GUARD", "tickerTone": "tertiary", "type": "CIR-BRK", "typeTone": "tertiary", "detail": "-$750 / -2.8σ", "detailTone": "tertiary", "note": "Trigger atomic unwind if pair loss > -$750.00 or Z < -2.8σ", "accent": "tertiary" }
+    ],
+    "footer": ["Contingent Synthetic Router: ", ["ARMED", "defaultBold"]],
+    "footerAction": "Manage Triggers"
+  },
+  "ledger": {
+    "title": "Pair Execution Ledger — #AT-051",
+    "badge": ["ATOMIC FILLS", "up"],
+    "icon": "receipt_long",
+    "items": [
+      { "head": "BUY 55 AAPL", "at": "$228.40", "tag": "LEG 1", "status": "FILLED", "time": "14:28:04.112 EST · Slip: +$0.001 · Atomic Mid-Cross", "id": "ID: #ALP-984221 · 0.8ms" },
+      { "head": "SELL SHORT 24 QQQ", "headTone": "tertiary", "at": "$518.20", "tag": "LEG 2", "status": "FILLED", "time": "14:28:04.116 EST · Slip: +$0.000 · Atomic Mid-Cross", "id": "ID: #ALP-984222 · Δ 4ms" }
+    ],
+    "summary": [["SYNC AUDIT: Cointegration Active", "Dollar Neutrality: 99.8%"], "Kalman β = 0.842 · Johansen p = 0.018 · Net Spread Slip: +0.008%"],
+    "links": [{ "label": "Export CSV", "icon": "download", "do": "export" }, { "label": "Cointegration Telemetry", "icon": "insights", "do": "inspect" }, { "label": "Emergency Unwind", "icon": "power_settings_new", "do": "unwind", "danger": true }]
+  }
+}

@@ -1,0 +1,678 @@
+{
+  "header": {
+    "route": "/strategies",
+    "online": "15 Models Online · Live Backtest Feeds",
+    "benchmark": "SPY 500"
+  },
+  "categories": [
+    {
+      "key": "all",
+      "label": "All Models"
+    },
+    {
+      "key": "momentum",
+      "label": "Momentum"
+    },
+    {
+      "key": "trend",
+      "label": "Trend-Following"
+    },
+    {
+      "key": "mean-reversion",
+      "label": "Mean Reversion"
+    },
+    {
+      "key": "breakout-vol",
+      "label": "Breakout & Volatility"
+    },
+    {
+      "key": "multi-factor",
+      "label": "Multi-Factor Alpha"
+    }
+  ],
+  "composite": {
+    "badge": "PORTFOLIO SYNTHESIS ACTIVE",
+    "title": "15-Strategy Composite Alpha Portfolio",
+    "engine": "| 5Y SIMD Walk-Forward Vector Engine",
+    "stats": [
+      {
+        "label": "5Y Ann. CAGR",
+        "value": "+34.8%",
+        "tone": "up",
+        "sub": "vs +12.4% SPY",
+        "subTone": "neutral"
+      },
+      {
+        "label": "Composite Sharpe",
+        "value": "2.42",
+        "tone": "primary",
+        "sub": "+1.64 Δ",
+        "subTone": "strongUp"
+      },
+      {
+        "label": "Max Portfolio DD",
+        "value": "-11.2%",
+        "tone": "tertiary",
+        "sub": "Peak Sep '22",
+        "subTone": "neutral"
+      },
+      {
+        "label": "Calmar / Market ρ",
+        "value": "3.11",
+        "tone": "default",
+        "sub": "0.38 ρ",
+        "subTone": "primary"
+      }
+    ],
+    "deployment": {
+      "capital": "$84,250",
+      "rules": "6 Rules",
+      "winRate": "66.2%",
+      "benchPath": "M 0,26 L 40,24 L 80,22 L 120,25 L 160,19 L 200,18 L 240,14 L 280,11",
+      "equityPath": "M 0,28 L 35,24 L 70,26 L 105,18 L 140,14 L 175,15 L 210,8 L 245,7 L 280,2",
+      "cumulative": "+283.4% Cumulative"
+    }
+  },
+  "strategies": [
+    {
+      "id": "STRAT-01",
+      "category": "momentum",
+      "categoryLabel": "Momentum",
+      "categoryTone": "up",
+      "stars": 5,
+      "name": "Strong Buy Momentum + Trailing Stop",
+      "description": "Multi-timeframe relative strength filter combined with 3x ATR dynamic volatility ratchet.",
+      "status": "active",
+      "risk": "Moderate Risk",
+      "riskTone": "neutral",
+      "universe": "Mega-Cap Tech",
+      "metrics": {
+        "cagr": 54.8,
+        "sharpe": 2.18,
+        "maxDD": -14.2,
+        "winRate": 71.8,
+        "profitFactor": 2.35,
+        "hold": "4.8d"
+      },
+      "ddTone": "tertiary",
+      "spark": "M 0,18 L 15,16 L 30,12 L 45,14 L 60,8 L 75,9 L 90,4 L 100,2",
+      "tags": [
+        "EMA 9/21",
+        "RVOL > 2.2x",
+        "ATR Trailing"
+      ]
+    },
+    {
+      "id": "STRAT-02",
+      "category": "trend",
+      "categoryLabel": "Trend-Following",
+      "categoryTone": "primary",
+      "stars": 4,
+      "name": "EMA Golden Stack Breakout (9/21/50)",
+      "description": "Sequential alignment of medium and long duration EMAs with ADX slope confirmation.",
+      "status": "paper",
+      "risk": "Conservative",
+      "riskTone": "neutral",
+      "universe": "S&P 500 High Beta",
+      "metrics": {
+        "cagr": 42.1,
+        "sharpe": 1.95,
+        "maxDD": -11.8,
+        "winRate": 68.4,
+        "profitFactor": 2.1,
+        "hold": "12.4d"
+      },
+      "ddTone": "up",
+      "spark": "M 0,16 L 20,15 L 40,11 L 60,12 L 80,7 L 100,3",
+      "tags": [
+        "EMA Stack 9>21>50",
+        "ADX > 25",
+        "SMA 200 Anchor"
+      ]
+    },
+    {
+      "id": "STRAT-03",
+      "category": "mean-reversion",
+      "categoryLabel": "Mean Reversion",
+      "categoryTone": "tertiary",
+      "stars": 4,
+      "name": "Mean Reversion RSI-14 Deep Dip Buyer",
+      "description": "Exploits liquidity cascades during extreme intraday oversold panics in liquid indices.",
+      "status": "active",
+      "risk": "Aggressive",
+      "riskTone": "neutral",
+      "universe": "NASDAQ 100",
+      "metrics": {
+        "cagr": 38.4,
+        "sharpe": 1.84,
+        "maxDD": -16.5,
+        "winRate": 64.2,
+        "profitFactor": 1.92,
+        "hold": "3.1d"
+      },
+      "ddTone": "tertiary",
+      "spark": "M 0,14 L 20,18 L 40,9 L 60,13 L 80,6 L 100,4",
+      "tags": [
+        "RSI-14 < 28",
+        "2.5 σ Lower BB",
+        "Mean Exit"
+      ]
+    },
+    {
+      "id": "STRAT-04",
+      "category": "breakout-vol",
+      "categoryLabel": "Breakout",
+      "categoryTone": "primaryContainer",
+      "stars": 5,
+      "name": "Donchian 20D Channel Breakout",
+      "description": "Classic Turtle system upgraded with dynamic volatility position sizing and ATR exit bands.",
+      "status": "backtested",
+      "risk": "Moderate",
+      "riskTone": "neutral",
+      "universe": "Commodities & Rates",
+      "metrics": {
+        "cagr": 49.2,
+        "sharpe": 2.04,
+        "maxDD": -15.1,
+        "winRate": 58.7,
+        "profitFactor": 2.44,
+        "hold": "18.2d"
+      },
+      "ddTone": "tertiary",
+      "spark": "M 0,17 L 25,16 L 45,8 L 65,10 L 85,3 L 100,1",
+      "tags": [
+        "Donchian 20 High",
+        "10D Low Stop",
+        "Vol Parity"
+      ]
+    },
+    {
+      "id": "STRAT-05",
+      "category": "multi-factor",
+      "categoryLabel": "Multi-Factor Alpha",
+      "categoryTone": "up",
+      "stars": 5,
+      "name": "Neural Horizon Multi-Factor Alpha",
+      "description": "Ensemble gradient boosting weighting momentum, earnings surprise, and sentiment delta.",
+      "status": "active",
+      "risk": "Conservative",
+      "riskTone": "neutral",
+      "universe": "Russell 1000 Core",
+      "metrics": {
+        "cagr": 62.4,
+        "sharpe": 2.68,
+        "maxDD": -9.4,
+        "winRate": 74.1,
+        "profitFactor": 2.89,
+        "hold": "7.2d"
+      },
+      "ddTone": "up",
+      "spark": "M 0,19 L 20,14 L 40,11 L 60,6 L 80,4 L 100,1",
+      "tags": [
+        "Quant Alpha > 88%",
+        "EPS Rev > 12%",
+        "NLP News > 0.7"
+      ]
+    },
+    {
+      "id": "STRAT-06",
+      "category": "breakout-vol",
+      "categoryLabel": "Volatility",
+      "categoryTone": "neutral",
+      "stars": 3,
+      "name": "Earnings Catalyst Volatility Straddle",
+      "description": "Captures implied volatility crush and post-earnings drift across high-dispersion tickers.",
+      "status": "paper",
+      "risk": "Aggressive",
+      "riskTone": "neutral",
+      "universe": "Earnings Calendar",
+      "metrics": {
+        "cagr": 36.8,
+        "sharpe": 1.72,
+        "maxDD": -17.9,
+        "winRate": 61,
+        "profitFactor": 1.85,
+        "hold": "1.5d"
+      },
+      "ddTone": "tertiary",
+      "spark": "M 0,16 L 20,13 L 40,15 L 60,8 L 80,10 L 100,5",
+      "tags": [
+        "IV Rank > 75",
+        "Expected Move ±5%",
+        "Delta Hedge"
+      ]
+    },
+    {
+      "id": "STRAT-07",
+      "category": "mean-reversion",
+      "categoryLabel": "Mean Reversion",
+      "categoryTone": "tertiary",
+      "stars": 5,
+      "name": "VWAP Institutional Anchored Reversal",
+      "description": "Anchored volume weighted standard deviation bands to front-run institutional rebalancing.",
+      "status": "active",
+      "risk": "Moderate",
+      "riskTone": "neutral",
+      "universe": "Liquid Equities",
+      "metrics": {
+        "cagr": 44.3,
+        "sharpe": 2.11,
+        "maxDD": -10.2,
+        "winRate": 69.7,
+        "profitFactor": 2.28,
+        "hold": "Intraday"
+      },
+      "ddTone": "up",
+      "spark": "M 0,15 L 20,12 L 40,8 L 60,11 L 80,4 L 100,2",
+      "tags": [
+        "AVWAP ± 2σ",
+        "Delta Divergence",
+        "Tick Index"
+      ]
+    },
+    {
+      "id": "STRAT-08",
+      "category": "trend",
+      "categoryLabel": "Trend-Following",
+      "categoryTone": "primary",
+      "stars": 4,
+      "name": "Supertrend Trend Continuation Rider",
+      "description": "ATR multiplier 3.0 on 10 period baseline filtered by Chaikin Money Flow confirmation.",
+      "status": "backtested",
+      "risk": "Moderate",
+      "riskTone": "neutral",
+      "universe": "Broad Equities",
+      "metrics": {
+        "cagr": 40.7,
+        "sharpe": 1.89,
+        "maxDD": -13.4,
+        "winRate": 63.5,
+        "profitFactor": 2.05,
+        "hold": "9.6d"
+      },
+      "ddTone": "tertiary",
+      "spark": "M 0,18 L 25,14 L 50,11 L 75,7 L 100,3",
+      "tags": [
+        "Supertrend(10,3)",
+        "CMF > +0.12",
+        "Volume Step"
+      ]
+    },
+    {
+      "id": "STRAT-09",
+      "category": "breakout-vol",
+      "categoryLabel": "Breakout",
+      "categoryTone": "primaryContainer",
+      "stars": 5,
+      "name": "Bollinger Band Squeeze Expansion",
+      "description": "Detects volatility compression when BB sits inside Keltner Channels, firing on velocity release.",
+      "status": "active",
+      "risk": "Moderate",
+      "riskTone": "neutral",
+      "universe": "Semiconductors",
+      "metrics": {
+        "cagr": 46.9,
+        "sharpe": 2.15,
+        "maxDD": -12,
+        "winRate": 67.9,
+        "profitFactor": 2.32,
+        "hold": "5.4d"
+      },
+      "ddTone": "up",
+      "spark": "M 0,16 L 30,17 L 50,16 L 70,8 L 85,6 L 100,2",
+      "tags": [
+        "BB/KC Squeeze",
+        "Momentum Dot > 0",
+        "ATR Dynamic Stop"
+      ]
+    },
+    {
+      "id": "STRAT-10",
+      "category": "momentum",
+      "categoryLabel": "Momentum",
+      "categoryTone": "up",
+      "stars": 4,
+      "name": "Dual-Momentum Cross-Asset Rotation",
+      "description": "Gary Antonacci framework rotating between Equities, Gold, and Treasury Bills on 12M lookbacks.",
+      "status": "paper",
+      "risk": "Conservative",
+      "riskTone": "neutral",
+      "universe": "Global Multi-Asset",
+      "metrics": {
+        "cagr": 35.2,
+        "sharpe": 1.98,
+        "maxDD": -8.7,
+        "winRate": 65.4,
+        "profitFactor": 2.14,
+        "hold": "21.0d"
+      },
+      "ddTone": "up",
+      "spark": "M 0,17 L 30,13 L 60,10 L 80,6 L 100,2",
+      "tags": [
+        "Rel Momentum 12M",
+        "BIL Cash Filter",
+        "Month-End Rebal"
+      ]
+    },
+    {
+      "id": "STRAT-11",
+      "category": "momentum",
+      "categoryLabel": "Momentum",
+      "categoryTone": "up",
+      "stars": 4,
+      "name": "MACD Zero-Lag Histogram Divergence",
+      "description": "Zero-lag recursive filters detecting momentum deceleration prior to major price inflection pivots.",
+      "status": "backtested",
+      "risk": "Moderate",
+      "riskTone": "neutral",
+      "universe": "Mega-Cap Tech",
+      "metrics": {
+        "cagr": 39.6,
+        "sharpe": 1.91,
+        "maxDD": -14.8,
+        "winRate": 63.2,
+        "profitFactor": 1.99,
+        "hold": "6.4d"
+      },
+      "ddTone": "tertiary",
+      "spark": "M 0,16 L 25,18 L 50,11 L 75,7 L 100,2",
+      "tags": [
+        "Z-MACD Divergence",
+        "Volume Confirm",
+        "Parabolic Trail"
+      ]
+    },
+    {
+      "id": "STRAT-12",
+      "category": "momentum",
+      "categoryLabel": "Momentum",
+      "categoryTone": "up",
+      "stars": 5,
+      "name": "High Relative Volume (RVOL) Surge",
+      "description": "Aggressive intraday opening range breakouts supported by institutional accumulation flow.",
+      "status": "active",
+      "risk": "Aggressive",
+      "riskTone": "neutral",
+      "universe": "Small/Mid-Cap Momentum",
+      "metrics": {
+        "cagr": 51.4,
+        "sharpe": 2.23,
+        "maxDD": -13.1,
+        "winRate": 70.5,
+        "profitFactor": 2.41,
+        "hold": "2.2d"
+      },
+      "ddTone": "tertiary",
+      "spark": "M 0,18 L 20,13 L 40,15 L 60,6 L 80,4 L 100,1",
+      "tags": [
+        "RVOL > 3.0x",
+        "ORB 15-Min",
+        "VWAP Cross"
+      ]
+    },
+    {
+      "id": "STRAT-13",
+      "category": "trend",
+      "categoryLabel": "Trend-Following",
+      "categoryTone": "primary",
+      "stars": 4,
+      "name": "Keltner Channel Pullback Sniper",
+      "description": "Buys retracements to the midline 20 EMA within a confirmed upward sloping 1.5 ATR envelope.",
+      "status": "backtested",
+      "risk": "Conservative",
+      "riskTone": "neutral",
+      "universe": "Liquid Leaders",
+      "metrics": {
+        "cagr": 37.5,
+        "sharpe": 1.86,
+        "maxDD": -11.4,
+        "winRate": 66.3,
+        "profitFactor": 2.08,
+        "hold": "8.5d"
+      },
+      "ddTone": "up",
+      "spark": "M 0,16 L 25,12 L 50,14 L 75,9 L 100,4",
+      "tags": [
+        "KC Mid Touch",
+        "Bullish Divergence",
+        "EMA 50 Bias"
+      ]
+    },
+    {
+      "id": "STRAT-14",
+      "category": "trend",
+      "categoryLabel": "Trend-Following",
+      "categoryTone": "primary",
+      "stars": 4,
+      "name": "Parabolic SAR Acceleration Runner",
+      "description": "Step acceleration system catching prolonged parabolic extensions with zero early exits.",
+      "status": "paper",
+      "risk": "Moderate",
+      "riskTone": "neutral",
+      "universe": "Clean Momentum",
+      "metrics": {
+        "cagr": 43.2,
+        "sharpe": 1.97,
+        "maxDD": -12.9,
+        "winRate": 64.8,
+        "profitFactor": 2.18,
+        "hold": "11.2d"
+      },
+      "ddTone": "up",
+      "spark": "M 0,17 L 20,15 L 45,10 L 70,5 L 100,1",
+      "tags": [
+        "PSAR(0.02, 0.2)",
+        "ADX > 30",
+        "EMA 21 Filter"
+      ]
+    },
+    {
+      "id": "STRAT-15",
+      "category": "mean-reversion",
+      "categoryLabel": "Mean Reversion",
+      "categoryTone": "tertiary",
+      "stars": 3,
+      "name": "Short Overextended Mean Reversion",
+      "description": "Tactical hedging model fading parabolic vertical exhaustion spikes with strict stop thresholds.",
+      "status": "backtested",
+      "risk": "Aggressive Short",
+      "riskTone": "tertiary",
+      "universe": "Overheated High Beta",
+      "metrics": {
+        "cagr": 31.8,
+        "sharpe": 1.78,
+        "maxDD": -15.8,
+        "winRate": 62.1,
+        "profitFactor": 1.88,
+        "hold": "3.5d"
+      },
+      "ddTone": "tertiary",
+      "spark": "M 0,14 L 30,16 L 60,9 L 80,12 L 100,5",
+      "tags": [
+        "RSI-14 > 82",
+        "Price > 3.0σ BB",
+        "Bearish Divergence"
+      ]
+    }
+  ],
+  "regimeMatrix": {
+    "subtitle": "Normalized against SPX Historical Regimes (2019-2024)",
+    "columns": [
+      "Bull Run (SPY > 200d)",
+      "High Vol (VIX > 25)",
+      "Bear / Correction (< 0)",
+      "Chop / Range-bound",
+      "Avg Win Rate",
+      "Market Beta"
+    ],
+    "rows": [
+      {
+        "label": "Momentum Archetypes (4)",
+        "dot": "bg-secondary",
+        "cells": [
+          [
+            "+62.4%",
+            "upBold"
+          ],
+          [
+            "-8.4%",
+            "tertiary"
+          ],
+          [
+            "-12.8%",
+            "tertiary"
+          ],
+          [
+            "+4.2%",
+            "neutral"
+          ],
+          [
+            "69.8%",
+            "default"
+          ],
+          [
+            "1.24",
+            "primary"
+          ]
+        ]
+      },
+      {
+        "label": "Trend-Following (3)",
+        "dot": "bg-primary",
+        "cells": [
+          [
+            "+44.1%",
+            "upBold"
+          ],
+          [
+            "+11.2%",
+            "strongUp"
+          ],
+          [
+            "+4.6%",
+            "strongUp"
+          ],
+          [
+            "-6.1%",
+            "tertiary"
+          ],
+          [
+            "66.1%",
+            "default"
+          ],
+          [
+            "0.68",
+            "primary"
+          ]
+        ]
+      },
+      {
+        "label": "Mean Reversion (3)",
+        "dot": "bg-tertiary",
+        "cells": [
+          [
+            "+18.5%",
+            "default"
+          ],
+          [
+            "+38.2%",
+            "upBold"
+          ],
+          [
+            "+14.9%",
+            "strongUp"
+          ],
+          [
+            "+29.4%",
+            "up"
+          ],
+          [
+            "67.6%",
+            "default"
+          ],
+          [
+            "0.12",
+            "primary"
+          ]
+        ]
+      },
+      {
+        "label": "Breakout & Volatility (3)",
+        "dot": "bg-primary-container",
+        "cells": [
+          [
+            "+48.0%",
+            "upBold"
+          ],
+          [
+            "+26.4%",
+            "upBold"
+          ],
+          [
+            "-4.2%",
+            "tertiary"
+          ],
+          [
+            "-11.3%",
+            "tertiary"
+          ],
+          [
+            "62.5%",
+            "default"
+          ],
+          [
+            "0.89",
+            "primary"
+          ]
+        ]
+      },
+      {
+        "label": "Multi-Factor Alpha (2)",
+        "dot": "bg-secondary-fixed",
+        "cells": [
+          [
+            "+52.8%",
+            "upBold"
+          ],
+          [
+            "+19.5%",
+            "up"
+          ],
+          [
+            "+8.1%",
+            "strongUp"
+          ],
+          [
+            "+15.2%",
+            "up"
+          ],
+          [
+            "73.2%",
+            "default"
+          ],
+          [
+            "0.45",
+            "primary"
+          ]
+        ]
+      }
+    ],
+    "pairing": {
+      "a": "STRAT-01",
+      "aLabel": "#STRAT-01 (Momentum)",
+      "b": "STRAT-03",
+      "bLabel": "#STRAT-03 (Mean Reversion)",
+      "ddReduction": "42%",
+      "sharpe": "2.58"
+    }
+  },
+  "codeTemplate": {
+    "runtime": "Python 3.11 / Rust SIMD Core",
+    "header": [
+      "# ALPHAVANE SYSTEMATIC ENGINE - COMPILED PRODUCTION KERNEL",
+      "# Vectorized Tick Pipeline with Latency Budget < 1.5ms"
+    ],
+    "source": "from alphavane.engine import StrategyBase, Signal, OrderType\nimport numpy as np\n\nclass StrategyExecutor(StrategyBase):\n    def __init__(self, symbol: str, lookback: int = 20):\n        super().__init__(symbol)\n        self.fast_ema = 9\n        self.slow_ema = 21\n        self.atr_multiplier = 3.0\n        \n    def on_tick(self, bar):\n        # Calculate vectorized multi-period signals\n        ema_fast = self.indicators.ema(bar.close, self.fast_ema)\n        ema_slow = self.indicators.ema(bar.close, self.slow_ema)\n        rvol = self.indicators.relative_volume(bar.volume, window=20)\n        \n        # Risk Gate Trigger Validation\n        if ema_fast[-1] > ema_slow[-1] and rvol > 2.2:\n            stop_px = bar.close[-1] - (self.indicators.atr(14)[-1] * self.atr_multiplier)\n            return Signal.BUY(symbol=self.symbol, stop_loss=stop_px, allocation=0.08)\n        return Signal.HOLD",
+    "footer": "Simulated Latency: 420μs | Backtested on 5,000,000 Ticks"
+  }
+}

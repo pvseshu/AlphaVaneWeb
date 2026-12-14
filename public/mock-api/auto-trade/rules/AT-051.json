@@ -1,0 +1,138 @@
+{
+  "id": "AT-051",
+  "title": "AAPL vs QQQ Statistical Cointegrated Mean-Reversion Arbitrage",
+  "tag": "SYNTHETIC SPREAD",
+  "phases": {
+    "active": {
+      "rulesCount": "7 Rules",
+      "rule": {
+        "id": "AT-051", "name": "AAPL vs QQQ Pairs Spread Arbitrage", "state": "active", "focus": true, "triggeredToday": true,
+        "chip": ["Target: ", ["AAPL", "defaultMono"], " (Long 1.05x) / ", ["QQQ", "defaultMono"], " (Short Hedge)"],
+        "chipStyle": "focus",
+        "status": "Active · 22 Trades", "statusDot": true,
+        "pnl": "+$3,840.00 (Win 77.3%)",
+        "actions": ["pause", "inspect", "unwind", "history"],
+        "grid": [
+          { "label": "Trigger Logic", "side": ["p-val: 0.018", "up"], "text": [["Z > +2.0σ", "upSemibold"], " (60D Rolling, β=0.84, Half-life 9.2D)"], "title": "Spread Divergence Z-Score > +2.0σ (60D Lookback, Kalman Hedge Ratio β=0.84, Half-life: 9.2D)" },
+          { "label": "Allocation & Position", "side": ["Market Neutral", "primary"], "text": [["$25,000 Total", "primaryMedium"], " ($12.5k AAPL Long / $12.5k QQQ Short)"] },
+          { "label": "Exit Protection", "side": ["Ratchet Stop", "muted"], "text": "Mean Z=0.0σ | Ratchet +3.5% | Hard -2.8σ", "title": "Mean Reversion Z=0.0σ | Ratchet +3.5% Profit | Hard Stop -2.8σ | Max 14D" }
+        ],
+        "footer": [
+          ["Current State: ", ["Z-Score +1.42σ", "upSemibold"], " (", ["+$640 Unrealized PnL", "up"], ")"],
+          ["OMS Latency: ", ["0.8ms", "upBold"]],
+          ["Pairs Sync: ", ["100%", "primaryBold"]]
+        ],
+        "footerRight": [["Rule Health: 100.0% · Paper Ready", "primaryMedium"]]
+      },
+      "stream": [
+        {
+          "time": "14:02:18 MST", "live": true, "badge": ["PAIRS_REBALANCED", "filledBold"],
+          "ticker": "AAPL / QQQ", "action": ["SYNTH_PAIR", "primaryMedium"], "value": ["SPREAD Z: +1.42σ", "upBold"],
+          "note": "LONG 55 AAPL @ $228.40 · SHORT 24 QQQ @ $518.20", "noteTone": "muted",
+          "meta": [["Latency: ", ["1.1ms", "upBold"], " · Mid-Cross"], ["Rule: ", ["#AT-051", "primaryBold"]]]
+        }
+      ],
+      "modal": {
+        "status": { "label": "SPREAD ACTIVE", "live": true },
+        "pipelineNote": ["All 6 Gates Validated", "up"],
+        "steps": [
+          { "label": "STEP 01 · UNIVERSE & PAIR", "title": "AAPL (Long 1.05x) vs QQQ (Short Hedge)", "text": ["Johansen Cointegration Test: ", ["p=0.018", "upMedium"], " (Trace Stat > 99% Crit). Half-life: 9.2 trading sessions."] },
+          { "label": "STEP 02 · SIGNAL TRIGGERS", "title": "Divergence Z-Score > ±2.0σ", "text": ["Rolling Lookback: 60 Days. Dynamic Kalman Filter Beta = ", ["0.84", "primaryMedium"], ". ADF Stationary: Passed."] },
+          { "label": "STEP 03 · POSITION SIZING", "title": "$25,000 Dollar Market Neutral", "text": "$12,500 Long AAPL / $12,500 Short QQQ ETF. Max allocation capped at 15.0% total nav." },
+          { "label": "STEP 04 · STOP & TARGET", "title": "Mean Reversion (Z=0.0σ) + Ratchet", "text": "Take Profit at Z=0.0σ (+3.5% target). Dynamic trailing ratchet at +2.0%. Hard Stop at -2.8σ spread blowout." },
+          { "label": "STEP 05 · EXECUTION MODE", "title": "Synthetic Simultaneous Mid-Cross", "text": "Dual atomic limit order at spread mid-point. Maximum cross delay < 5ms. Slippage tolerance: 0.04%." },
+          { "label": "STEP 06 · SAFETY GUARDRAILS", "title": "Earnings Blackout & Circuit Breakers", "text": "48h blackout prior to AAPL reporting. Auto unwind if intraday loss > -$750.00. 15:55 EST purge.", "guard": true }
+        ],
+        "telemetry": {
+          "title": "Live Spread Telemetry & Gauge",
+          "label": "Divergence Z-Score", "value": "+1.42σ", "marker": "+1.42σ", "markerPct": 71, "live": true,
+          "rows": [
+            ["Unrealized PnL:", "+$640.00 (+2.56%)", "upBold"],
+            ["Leg 1 (AAPL):", "55 shs @ $228.40 (+$412)", "default"],
+            ["Leg 2 (QQQ):", "-24 shs @ $518.20 (+$228)", "default"],
+            ["Kalman Beta:", "0.842 (Hedged)", "primary"],
+            ["Engine Health:", "100% In-Sync", "up"]
+          ]
+        },
+        "footer": "Automated Rebalancer: Synchronized across Paper OMS",
+        "actions": ["dismiss", "backtest", "deploy"]
+      }
+    },
+    "settled": {
+      "rulesCount": "7 Rules",
+      "rule": {
+        "id": "AT-051", "name": "AAPL vs QQQ Pairs Spread Arbitrage", "state": "settled",
+        "chip": ["Target: ", ["AAPL / QQQ", "defaultMono"]],
+        "status": "SETTLED & DISARMED · 2/2 Legs Unwound", "statusDot": true,
+        "pnl": "Realized: +$638.40 (+2.55%)",
+        "actions": ["audit", "clone", "history"],
+        "grid": [
+          { "label": "Unwind Execution", "side": ["Latency 3.2ms", "up"], "text": [["Flat (0/0)", "upMedium"], " · Purged 14:31:02 EST"], "title": "Emergency unwind triggered at 14:31:02 EST. 55 AAPL Sold @ $228.44, 24 QQQ Covered @ $518.23" },
+          { "label": "Settled Realized P&L", "side": ["+$638.40 Net", "up"], "text": "+$414.20 AAPL / +$224.20 QQQ" },
+          { "label": "Guardrail Status", "side": ["Disarmed", "outline"], "text": "Bracket & Resting Triggers Purged", "tone": "outline", "title": "Resting Orders Purged | Spread archived" }
+        ],
+        "footer": [
+          ["Status: ", ["DISARMED", "outlineSemibold"], " (Unwind Slippage: ", ["-0.012%", "up"], ")"],
+          ["Final Z-Score: ", ["+1.42σ", "upBold"]],
+          ["Bracket Sync: ", ["0 Pending", "primaryBold"]]
+        ],
+        "footerRight": [["Archived · Standby Mode", "outlineMedium"]]
+      },
+      "stream": [
+        {
+          "time": "14:31:02.049 MST", "live": true, "badge": ["LEG_2_COVERED", "filledBold"],
+          "ticker": "QQQ", "action": ["BUY TO COVER", "upMedium"], "qty": "24 shs", "value": ["$518.23", "upBold"],
+          "note": "Leg 2 Unwind Filled · 3.2ms latency · Realized +$224.20", "noteTone": "muted",
+          "meta": [["Mid-Cross Execution: ", ["Filled", "upBold"]], ["Rule: ", ["#AT-051", "primaryBold"]]]
+        },
+        {
+          "time": "14:31:02.046 MST", "live": true, "badge": ["LEG_1_SOLD", "filledBold"],
+          "ticker": "AAPL", "action": ["SELL TO CLOSE", "upMedium"], "qty": "55 shs", "value": ["$228.44", "upBold"],
+          "note": "Leg 1 Unwind Filled · Slip: -$0.004 · Realized +$414.20", "noteTone": "muted",
+          "meta": [["Order Slicing: ", ["Atomic Dual-Leg", "upBold"]], ["Rule: ", ["#AT-051", "primaryBold"]]]
+        },
+        {
+          "time": "14:31:02.044 MST", "timeTone": "outline", "badge": ["DISARM_ACK", "muted"],
+          "ticker": "#AT-051", "action": ["EMERGENCY UNWIND", "primaryMedium"], "value": ["DISARMED", "primarySemibold"],
+          "note": "Emergency Kill Trigger Received · Bracket orders purged (2/2 canceled)"
+        }
+      ],
+      "modal": {
+        "status": { "label": "DISARMED & SETTLED (UNWOUND)", "live": false },
+        "summary": {
+          "title": "UNWIND SUMMARY: Settled at 14:31:02 EST",
+          "pnl": "NET REALIZED PnL: +$638.40 (+2.55%)",
+          "facts": [
+            ["Unwind Latency: ", ["3.2ms", "upSemibold"]],
+            ["Slippage: ", ["-0.012%", "upSemibold"]],
+            ["Execution Fill: ", ["2/2 Legs Liquidated at Mid-Cross", "defaultSemibold"]],
+            [["All Resting Triggers Purged", "primaryMedium"]]
+          ]
+        },
+        "pipelineNote": ["Gates 1-5 Finalized · Gate 6 Disarmed", "outline"],
+        "steps": [
+          { "label": "STEP 01 · UNIVERSE & PAIR", "title": "AAPL (Long 1.05x) vs QQQ (Short Hedge)", "text": "Johansen Cointegration: p=0.018. Status: Unwound & Position Closed Flat.", "done": true },
+          { "label": "STEP 02 · SIGNAL TRIGGERS", "title": "Divergence Z-Score > ±2.0σ", "text": "Final Entry Z: +2.18σ. Final captured spread Z-Score: +1.42σ at exit.", "done": true },
+          { "label": "STEP 03 · POSITION SIZING", "title": "$25,000 Sizing (Settled 100%)", "text": "Liquidated: 55 shs AAPL ($12,564.20) + 24 shs QQQ ($12,437.52). Cash released.", "done": true },
+          { "label": "STEP 04 · STOP & TARGET", "title": "Mean Reversion Target Captured", "text": "Profit locked at +2.55% net before mean midpoint (Z=0.0σ) convergence.", "done": true },
+          { "label": "STEP 05 · EXECUTION MODE", "title": "Synthetic Mid-Cross Unwind", "text": "Dual atomic limit executed with 3.2ms cross delay. Zero residual leg risk.", "done": true },
+          { "label": "STEP 06 · SAFETY GUARDRAILS", "title": "Emergency Manual Unwind Triggered", "text": "Triggered at 14:31:02 EST. 2/2 Legs Liquidated at Mid-Cross. Resting Orders Purged.", "guard": true, "fired": true }
+        ],
+        "telemetry": {
+          "title": "Post-Unwind Telemetry",
+          "label": "Final Spread Z-Score", "value": "+1.42σ (Flat)", "marker": "Final +1.42σ", "markerPct": 71, "live": false,
+          "rows": [
+            ["Settled Net PnL:", "+$638.40 (+2.55%)", "upBold"],
+            ["Leg 1 (AAPL):", "0 shs (Unwound @ $228.44)", "default"],
+            ["Leg 2 (QQQ):", "0 shs (Covered @ $518.23)", "default"],
+            ["Captured Spread Z:", "+1.42σ (Exit)", "primary"],
+            ["Engine Health:", "100% (Standby / Archived)", "upMedium"]
+          ],
+          "note": "Spread Closed / Flat (0 shs AAPL, 0 shs QQQ). Final spread Z-Score captured: +1.42σ. Engine Health: 100% (Standby / Archived)"
+        },
+        "footer": "Automated Rebalancer: Rule Disarmed · OMS State Synchronized & Settled",
+        "actions": ["archive", "audit", "postmortem", "redeploy"]
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "accounts": [
+    { "key": "paper", "label": "Paper Portfolio ($142,500.00)", "tag": "SIM-94", "dot": "up" },
+    { "key": "alpaca", "label": "Alpaca Live ($84,200.00)", "tag": "PROD", "dot": "neutral" },
+    { "key": "consolidated", "label": "Consolidated Aggregated", "icon": "pie_chart" }
+  ],
+  "oms": { "status": "ACTIVE (T+0 ROUTE)", "synced": "Synced 12s ago" },
+  "kpis": {
+    "netLiq": { "value": "$142,500.00", "ytd": "+14.2% YTD", "ytdAbs": "(+$17,680)", "progress": 78 },
+    "dayPnl": { "value": "+$2,145.80", "pct": "+1.53%", "high": "High: +$2,480", "low": "Low: -$110" },
+    "unrealized": { "value": "+$14,890.20", "pct": "+11.66%", "basis": "Basis: $127,610", "open": "8 Open" },
+    "realized": { "value": "+$12,480.50", "execs": "148 Execs", "win": "74.2% Win", "st": "ST: +$11,240", "lt": "LT: +$1,240" },
+    "cash": { "value": "$58,300.00", "bp": "BP: $116,600.00", "lev": "(2.0x)", "margin": "$0.00 (0.0%)" },
+    "risk": { "alpha": "ALPHA 3.2", "beta": "Beta 1.18", "sharpe": "Sharpe 2.14", "sortino": "Sortino: 2.82", "calmar": "Calmar: 2.95", "var": "VaR 95%: -$2,180" }
+  },
+  "allocation": {
+    "drift": "Target Drift < 2.5%",
+    "slices": [
+      { "label": "Tech", "title": "Technology", "pct": 48, "value": "$68.4k", "color": "bg-primary" },
+      { "label": "Health", "title": "Healthcare", "pct": 18, "value": "$25.6k", "color": "bg-secondary-container" },
+      { "label": "Comm", "title": "Communication", "pct": 14, "value": "$19.9k", "color": "bg-primary-container" },
+      { "label": "Cash", "title": "Cash & Equivalents", "pct": 20, "value": "$28.5k", "color": "bg-outline" }
+    ],
+    "hhi": "0.142 (Moderate)",
+    "rebalanced": "Rebalanced 4d ago"
+  },
+  "alpha": {
+    "spread": "+5.1% SPREAD", "port": "Port (+14.2%)", "spy": "SPY (+9.1%)",
+    "spyPath": "M0,85 Q60,78 120,80 T240,65 T360,60 T440,55 L500,48",
+    "portPath": "M0,88 Q60,82 120,72 T240,48 T360,35 T440,24 L500,16",
+    "xLabels": ["Jan 02", "Feb 15", "Apr 01", "May 18", "Current (Today)"]
+  },
+  "guardrails": {
+    "status": "NOMINAL",
+    "items": [
+      { "label": "Daily Circuit Breaker (-3.0%)", "value": "+$2,145 (Safe)", "tone": "up", "pct": 10, "bar": "bg-secondary" },
+      { "label": "Max Drawdown YTD", "value": "-4.8% (Tol: -10%)", "tone": "strongDownSemibold", "pct": 48, "bar": "bg-tertiary-container" },
+      { "label": "Parametric VaR (95% 1-Day)", "value": "$2,180 (1.53%)", "tone": "defaultSemibold", "pct": 32, "bar": "bg-primary" }
+    ],
+    "stress": "Stress Test: 2008 Crash: -14.2%"
+  },
+  "tabs": [
+    { "key": "open", "label": "Open Positions", "count": 8 },
+    { "key": "pending", "label": "Resting Orders", "count": 3 },
+    { "key": "history", "label": "Trade History", "count": 148 },
+    { "key": "taxlots", "label": "Tax Lots & Wash Sales" },
+    { "key": "dividends", "label": "Dividends & Accruals" }
+  ],
+  "positions": [
+    { "ticker": "NVDA", "exchange": "NASDAQ", "name": "NVIDIA Corporation", "avatar": "primary10", "shares": 150, "avg": "$132.40", "mark": "$142.85", "value": "$21,427.50", "d1": ["+$787.50", "+3.82%"], "unrealized": ["+$1,567.50", "+7.89%"], "stop": ["Trail $134.10", "trail", "Locked (+0.98%)", "outline"], "rule": "AT-042" },
+    { "ticker": "AAPL", "exchange": "NASDAQ", "name": "Apple Inc.", "avatar": "high", "shares": 75, "avg": "$221.10", "mark": "$228.14", "value": "$17,110.50", "d1": ["+$195.00", "+1.15%"], "unrealized": ["+$528.00", "+3.18%"], "stop": ["Tgt $235.00", "target", "Stop $218.00", "outline"], "rule": "AT-038" },
+    { "ticker": "TSLA", "exchange": "NASDAQ", "name": "Tesla Inc.", "avatar": "tertiary", "shares": 40, "avg": "$242.00", "mark": "$256.40", "value": "$10,256.00", "d1": ["+$532.00", "+5.20%"], "unrealized": ["+$576.00", "+5.95%"], "stop": ["Trail $248.50", "trail", "Ratchet Active", "strongUp"], "rule": null },
+    { "ticker": "PLTR", "exchange": "NYSE", "name": "Palantir Technologies", "avatar": "secondary", "shares": 200, "avg": "$52.80", "mark": "$58.12", "value": "$11,624.00", "d1": ["+$458.00", "+4.10%"], "unrealized": ["+$1,064.00", "+10.08%"], "stop": ["Tgt $62.00", "target", "Stop $54.20", "outline"], "rule": "AT-045" },
+    { "ticker": "AMD", "exchange": "NASDAQ", "name": "Adv. Micro Devices", "avatar": "primary10", "shares": 80, "avg": "$151.20", "mark": "$156.90", "value": "$12,552.00", "d1": ["+$267.20", "+2.18%"], "unrealized": ["+$456.00", "+3.77%"], "stop": ["Stop $148.00", "stop", "Risk -$256", "outline"], "rule": null },
+    { "ticker": "LLY", "exchange": "NYSE", "name": "Eli Lilly and Company", "avatar": "secondaryFixed", "shares": 15, "avg": "$810.00", "mark": "$842.10", "value": "$12,631.50", "d1": ["+$228.00", "+1.85%"], "unrealized": ["+$481.50", "+3.96%"], "stop": ["Tgt $880.00", "target", "Stop $820.00", "outline"], "rule": "AT-045" },
+    { "ticker": "META", "exchange": "NASDAQ", "name": "Meta Platforms Inc.", "avatar": "primaryContainer", "shares": 20, "avg": "$580.00", "mark": "$594.30", "value": "$11,886.00", "d1": ["+$191.00", "+1.64%"], "unrealized": ["+$286.00", "+2.47%"], "stop": ["Trail $582.00", "trail", "Breakeven+", "outline"], "rule": "AT-045" },
+    { "ticker": "MSFT", "exchange": "NASDAQ", "name": "Microsoft Corporation", "avatar": "primary20", "shares": 40, "avg": "$415.00", "mark": "$418.50", "value": "$16,740.00", "d1": ["+$140.00", "+0.84%"], "unrealized": ["+$140.00", "+0.84%"], "stop": ["Stop $408.00", "stop", "Risk -$280", "outline"], "rule": null }
+  ],
+  "aggregate": {
+    "label": "PORTFOLIO AGGREGATE (8)", "shares": "620 Shs", "value": "$114,227.50", "d1": "+$2,798.70 (+2.51%)",
+    "unrealized": "+$5,099.00 (+4.67%)", "cash": "Cash: $28,272.50", "hedges": "Active Hedges: 0", "exposure": "Net Exp: 80.2%"
+  },
+  "tax": {
+    "badge": "IRS § 1091 COMPLIANT",
+    "rows": [["YTD Short-Term Capital Gains:", "+$11,240.00", "upBold"], ["YTD Long-Term Capital Gains:", "+$1,240.50", "defaultBold"], ["Disallowed Loss Carryover:", "$0.00", "outline"]],
+    "guard": "Re-entry block timer enforced (30-day anti-wash algorithm). 0 violations logged across 148 fills.",
+    "method": "FIFO (Opt. MinTax)"
+  },
+  "resting": {
+    "title": "Resting Orders & Triggers",
+    "badge": ["3 LIVE", "primary"],
+    "items": [
+      { "ticker": "MSFT", "type": "BUY LIMIT", "typeTone": "up", "detail": "30 shs @ $418.50", "note": "VWAP Delta Trigger < -0.4% · Route: SMART" },
+      { "ticker": "NVDA", "type": "TRAIL STOP", "typeTone": "tertiary", "detail": "150 shs @ $134.10", "note": "Pegged Delta $8.75 · High watermark $142.85" },
+      { "ticker": "GOOGL", "type": "MOO BUY", "typeTone": "up", "detail": "45 shs @ $168.00", "note": "Queued for Market On Open · GTC" }
+    ],
+    "footer": ["Order Book Depth: ", ["L2 Connected", "defaultBold"]],
+    "footerAction": "Batch Cancel"
+  },
+  "ledger": {
+    "title": "Execution Ledger (Last 3)",
+    "badge": ["ALPACA ROUTE", "plain"],
+    "icon": "receipt_long",
+    "items": [
+      { "head": "BUY 200 PLTR", "at": "$52.80", "status": "FILLED", "time": "13:42:01.042 EST · Slip: +$0.01", "id": "ID: #ALP-984210" },
+      { "head": "SELL 50 QQQ", "headTone": "tertiary", "at": "$516.40", "status": "+$840.00", "time": "11:15:33.819 EST · Slip: $0.00", "id": "ID: #ALP-983992" },
+      { "head": "BUY 40 TSLA", "at": "$242.00", "status": "FILLED", "time": "09:31:05.112 EST · Slip: -$0.02", "id": "ID: #ALP-982144" }
+    ],
+    "footer": ["Average Fill Slippage: ", ["+$0.003 / shr", "upBold"]],
+    "footerAction": "Full Audit Log →"
+  }
+}

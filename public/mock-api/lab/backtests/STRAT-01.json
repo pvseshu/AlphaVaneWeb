@@ -1,0 +1,107 @@
+{
+  "strategyId": "STRAT-01",
+  "kernel": "SIMD Vectorized Kernel v4.2 · 10M Bars/sec · Low Latency",
+  "models": [
+    { "id": "STRAT-01", "label": "#STRAT-01: Strong Buy Momentum + Dynamic Ratchet Stop" },
+    { "id": "STRAT-05", "label": "#STRAT-05: Neural Horizon Cross-Asset Vol Regressor" },
+    { "id": "STRAT-03", "label": "#STRAT-03: RSI Deep Dip & VWAP Mean Reversion" },
+    { "id": "STRAT-08", "label": "#STRAT-08: Orderbook Imbalance Microstructure Scalper" }
+  ],
+  "config": {
+    "modelTag": "ALPHA v8",
+    "universe": "78 Tickers (Tech Lead)",
+    "range": "2021-01-01 → 2026-11-15 (5Y 10M)",
+    "ranges": ["1Y", "3Y", "5Y"],
+    "defaultRange": "5Y",
+    "account": "CASH ACCOUNT",
+    "capital": "$100,000",
+    "slippage": "1.0 bps",
+    "fidelity": "ZERO COMMISSION",
+    "order": "Next Bar Open",
+    "rebalance": "Daily Close"
+  },
+  "kpis": [
+    { "label": "5Y Ann. CAGR", "chip": "+42.4% vs SPY", "chipCls": "up", "value": "+54.8%", "tone": "up", "unit": "ann.", "foot": ["SPY: +12.4%", "QQQ: +18.9%"], "bar": "up" },
+    { "label": "Sharpe Ratio", "chip": "Tier-1 Inst", "chipCls": "primary", "value": "2.18", "tone": "primary", "unit": "rf 4.2%", "foot": [["Sortino:", "3.04"], ["Calmar:", "3.86"]], "bar": "primary" },
+    { "label": "Max Drawdown", "chip": "Alpha Shield", "chipCls": "high", "value": "-14.2%", "tone": "strongDown", "unit": "trough", "foot": ["SPY DD: -24.8%", "Dur: 38 Days"], "bar": "strongDown" },
+    { "label": "Win Rate & Trades", "chip": "342 Fills", "chipCls": "plain", "value": "71.8%", "tone": "up", "unit": "profit fac", "foot": [["PF:", "2.35x", "up"], "Payoff: 1.84:1"], "bar": "strongUp" },
+    { "label": "Ending Equity", "chip": "Net +$328.4k", "chipCls": "primary", "value": "$428,450", "tone": "default", "foot": ["Margin Used: $0", "Exposure: 78%"], "bar": "variant" },
+    { "label": "Expectancy / Trade", "chip": "Robust", "chipCls": "up", "value": "+$1,240", "tone": "up", "unit": "/fill", "foot": ["Avg Hold: 4.8d", "Best: +24.8% NVDA"], "bar": "up" }
+  ],
+  "params": {
+    "lookback": { "min": 10, "max": 50, "value": 20, "labels": ["10d (Fast/Noisy)", "30d", "50d (Lagging)"] },
+    "atr": { "min": 4, "max": 15, "step": 0.5, "value": 8, "labels": ["4.0% Scalp", "Tightens to 4.0% @ +15% PnL", "15.0% Wide"] },
+    "stop": { "min": 2, "max": 8, "step": 0.25, "value": 4.5, "labels": ["-2.00% (Tight)", "-4.50% (Calibrated)", "-8.00% (Deep)"] },
+    "rsi": { "lower": { "min": 30, "max": 65, "value": 55 }, "upper": { "min": 65, "max": 85, "value": 72 } },
+    "slots": { "value": 5, "note": "Max 20%/ticket" },
+    "rebalance": { "value": "EOD MOC", "note": "15:58 EST" },
+    "rigor": "Positions enter only when RSI crosses into 55-72 momentum pocket with Volume > 1.5x 20-day SMA. Trailing stops ratchet up at Fibonacci thresholds. Zero survivorship bias through backward point-in-time constituent adjustment."
+  },
+  "equity": {
+    "headline": "+$328,450.00 (+328.45%)",
+    "yLabels": [[55, "$400k"], [115, "$300k"], [175, "$200k"], [235, "$100k (Base)"]],
+    "xLabels": [[200, "2022"], [400, "2023"], [600, "2024"], [800, "2025"]],
+    "paths": {
+      "spy": "M 0 240 Q 120 220, 200 230 T 350 250 T 500 210 T 650 185 T 800 160 T 1000 150",
+      "qqq": "M 0 240 Q 120 205, 200 245 T 350 260 T 500 170 T 650 140 T 800 115 T 1000 95",
+      "strategy": "M 0 240 C 90 225, 140 190, 200 175 C 260 160, 310 180, 380 150 C 440 120, 520 135, 600 85 C 680 50, 750 70, 850 35 C 920 20, 970 30, 1000 22",
+      "strategyLin": "M 0 240 C 90 236, 140 226, 200 218 C 260 210, 310 214, 380 200 C 440 186, 520 190, 600 160 C 680 128, 750 132, 850 88 C 920 60, 970 52, 1000 30"
+    },
+    "trades": [[200, 175, "win"], [380, 150, "win"], [530, 130, "loss"], [600, 85, "big"], [760, 65, "win"], [850, 35, "marker"], [1000, 22, "last"]],
+    "tooltip": { "date": "2026-10-24 · Close Bar", "equity": "$428,450.00", "spy": "$182,340.00", "spread": "+246.1%" }
+  },
+  "drawdown": {
+    "trough": "-14.2%",
+    "troughNote": "(2022-09 Fed Hike)",
+    "recovery": "38 Days",
+    "path": "M 0 8 L 80 8 L 130 35 L 180 8 L 240 45 L 290 85 L 340 70 L 390 12 L 430 8 L 510 38 L 570 15 L 620 8 L 710 42 L 760 12 L 830 25 L 890 8 L 960 18 L 1000 8",
+    "troughPoint": [290, 85]
+  },
+  "walkForward": {
+    "badges": ["OVERFIT PROB: < 1.2%", "CERTIFIED ROBUST"],
+    "folds": [
+      { "fold": "Fold #1", "train": "2021-01 → 2022-03", "test": "2022-04 → 2022-12", "is": "2.31", "oos": "2.19", "deg": "-5.1%", "status": "PASS" },
+      { "fold": "Fold #2", "train": "2022-01 → 2023-03", "test": "2023-04 → 2023-12", "is": "2.18", "oos": "2.11", "deg": "-3.2%", "status": "PASS" },
+      { "fold": "Fold #3", "train": "2023-01 → 2024-03", "test": "2024-04 → 2024-12", "is": "2.44", "oos": "2.28", "deg": "-6.5%", "status": "PASS" },
+      { "fold": "Fold #4", "train": "2024-01 → 2025-03", "test": "2025-04 → 2025-12", "is": "2.12", "oos": "2.04", "deg": "-3.7%", "status": "PASS" },
+      { "fold": "Fold #5", "train": "2025-01 → 2026-03", "test": "2026-04 → 2026-11", "is": "2.29", "oos": "2.14", "deg": "-6.5%", "status": "PASS" }
+    ],
+    "avgIs": "2.27", "avgOos": "2.15", "meanDeg": "-5.2%", "limit": "(Inst limit: < 15.0%)"
+  },
+  "monteCarlo": {
+    "resamples": "1,000 RESAMPLES",
+    "bands": [
+      { "label": "95th Percentile (Optimistic)", "value": "+68.2% CAGR", "pct": 95, "tone": "up" },
+      { "label": "50th Percentile (Median Base)", "value": "+53.4% CAGR", "pct": 78, "tone": "primary", "emphasis": true },
+      { "label": "5th Percentile (Worst Regime)", "value": "+28.6% CAGR", "pct": 44, "tone": "bright" }
+    ],
+    "ruin": { "value": "< 0.01%", "note": "Zero Bankruptcy Hits" },
+    "cvar": { "value": "-8.85%", "note": "99% Confidence, 10-day" },
+    "engine": "Resampling engine: Block Bootstrap with stationary Markov-switching variance replacement."
+  },
+  "monthly": {
+    "range": "2021 – 2026 YTD",
+    "rows": [
+      { "year": 2026, "months": [4.8, 3.1, 6.2, -1.8, 5.0, 2.4, 4.1, -2.0, 3.8, 7.4, 3.2, null], "ytd": 41.2 },
+      { "year": 2025, "months": [5.2, 2.8, -3.4, 8.1, 3.9, 4.7, 1.2, 3.5, -4.1, 9.0, 4.3, 6.1], "ytd": 48.6 },
+      { "year": 2024, "months": [7.4, 5.1, 2.8, -2.9, 8.8, 6.4, 3.0, -1.4, 4.2, 3.9, 9.2, 4.5], "ytd": 61.8 },
+      { "year": 2023, "months": [8.9, -2.1, 4.3, 1.5, 11.2, 5.9, 4.0, -3.6, -4.8, -1.2, 10.5, 5.2], "ytd": 46.4 },
+      { "year": 2022, "months": [-5.2, -3.4, 3.8, -6.8, 1.2, -4.2, 6.5, -2.9, -7.4, 4.8, 5.1, -3.1], "ytd": -12.8 }
+    ],
+    "positive": "48 / 62 (77.4%)",
+    "maxGain": "+11.2%",
+    "maxLoss": "-7.4%"
+  },
+  "fills": {
+    "rows": [
+      { "asset": "NVDA", "side": "LONG", "entry": "$118.40", "exit": "$147.76", "hold": "6.2d", "ret": "+24.80%", "slip": "0.8 bps", "trigger": "Trailing Ratchet", "kind": "trail" },
+      { "asset": "AVGO", "side": "LONG", "entry": "$164.20", "exit": "$184.72", "hold": "4.0d", "ret": "+12.50%", "slip": "1.1 bps", "trigger": "Target Alpha Hit", "kind": "target" },
+      { "asset": "PLTR", "side": "LONG", "entry": "$42.80", "exit": "$49.65", "hold": "3.1d", "ret": "+16.00%", "slip": "0.9 bps", "trigger": "Trailing Ratchet", "kind": "trail" },
+      { "asset": "AMD", "side": "LONG", "entry": "$152.00", "exit": "$145.16", "hold": "1.8d", "ret": "-4.50%", "slip": "1.4 bps", "trigger": "Hard Floor Stop", "kind": "stop" },
+      { "asset": "META", "side": "LONG", "entry": "$568.00", "exit": "$614.50", "hold": "5.5d", "ret": "+8.19%", "slip": "0.7 bps", "trigger": "Trailing Ratchet", "kind": "trail" }
+    ],
+    "avgSlippage": "0.98 bps",
+    "protocol": "VWAP Arrival Px Model",
+    "total": 342
+  }
+}

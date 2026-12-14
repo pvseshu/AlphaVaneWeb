@@ -1,0 +1,54 @@
+{
+  "kpiOverrides": { "realized": { "value": "+$13,118.90", "execs": "150 Execs", "win": "74.7% Win" } },
+  "banner": {
+    "tone": "danger",
+    "title": "EMERGENCY UNWIND EXECUTED: Pair Rule #AT-051 (AAPL / QQQ Spread Arbitrage)",
+    "status": "STATUS: CLOSED & FLAT (2/2 LEGS UNWOUND)",
+    "facts": [["Realized Pair P&L: ", ["+$638.40 (+2.55%)", "upBold"]], ["Unwind Latency: ", ["3.2ms", "defaultBold"]], ["Fill Slippage: -0.012%"], [["Resting Triggers Purged", "upMedium"]]],
+    "actions": [
+      { "label": "View Unwind Audit Report", "icon": "receipt", "do": "postmortem" },
+      { "label": "Dismiss Banner / Show Open Ledger", "icon": "close", "do": "reset" }
+    ]
+  },
+  "visibleTickers": ["NVDA", "TSLA", "PLTR", "AMD"],
+  "pairRows": [
+    {
+      "kind": "group", "settled": true, "icon": "cancel", "title": "PAIR RULE #AT-051: AAPL vs QQQ SPREAD ARBITRAGE", "chip": "UNWOUND / FLAT", "chipTone": "plain",
+      "cells": [["0 Net"], ["+$147.00", "", "up"], ["+$638.40", "(+2.55% Realized)", "up"], ["Settled @", "14:31:02 EST", "muted"], ["Rule #AT-051", "(Archived/Flat)", "muted"]],
+      "action": { "label": "View Audit", "do": "postmortem" }
+    },
+    {
+      "kind": "leg", "closed": true, "ticker": "AAPL", "exchange": "NASDAQ", "tag": "FLAT", "tagTone": "plain", "name": "Apple Inc. (Leg 1 Unwound)", "avatar": "high",
+      "shares": "0 (Closed)", "avg": "$228.40", "mark": "$228.44 (Exit)", "value": "$0.00", "d1": ["+$195.00", "+1.15%", "up"], "unrealized": ["+$410.00", "+3.37% (Realized)", "up"],
+      "stop": ["Unwound", "outline", "Fill Slip: -$0.004", "outline"], "rule": "Closed Leg 1", "ruleIcon": "done_all", "actions": ["flat"]
+    },
+    {
+      "kind": "leg", "closed": true, "ticker": "QQQ", "exchange": "NASDAQ", "tag": "FLAT", "tagTone": "plain", "name": "Invesco QQQ Trust (Leg 2 Unwound)", "avatar": "high",
+      "shares": "0 (Closed)", "avg": "$518.20", "mark": "$518.23 (Exit)", "value": "$0.00", "d1": ["-$48.00", "-0.38%", "down"], "unrealized": ["+$228.40", "+1.83% (Realized)", "up"],
+      "stop": ["Unwound", "outline", "Fill Slip: -$0.008", "outline"], "rule": "Closed Leg 2", "ruleIcon": "done_all", "actions": ["flat"]
+    }
+  ],
+  "resting": {
+    "title": "Resting Orders & Triggers",
+    "badge": ["0 ACTIVE (3 CANCELLED)", "danger"],
+    "items": [
+      { "ticker": "AAPL/QQQ", "type": "CANCELLED", "typeTone": "tertiary", "detail": "Z = 0.0σ", "note": "Mean Reversion Exit @ Z=0.0σ · CANCELLED (UNWIND OVERRIDE)", "struck": true, "icon": "block" },
+      { "ticker": "AAPL/QQQ", "type": "CANCELLED", "typeTone": "tertiary", "detail": "Floor +2.0%", "note": "Trailing Ratchet: Lock-in floor at +2.0% · CANCELLED (UNWIND OVERRIDE)", "struck": true, "icon": "block" },
+      { "ticker": "PAIR GUARD", "type": "PURGED", "typeTone": "tertiary", "detail": "-$750 / -2.8σ", "note": "Atomic unwind trigger · EXECUTED & PURGED", "struck": true, "icon": "check" }
+    ],
+    "notice": "Emergency Kill Trigger received at 14:31:02.044 EST. All resting contingent bracket orders purged from OMS.",
+    "footer": ["Contingent Synthetic Router: ", ["DISARMED", "defaultBold"]],
+    "footerAction": "Audit Log"
+  },
+  "ledger": {
+    "title": "Pair Execution Ledger — #AT-051 [UNWOUND & SETTLED]",
+    "badge": ["SETTLED 100%", "up"],
+    "icon": "verified",
+    "items": [
+      { "head": "SELL 55 AAPL", "at": "$228.44", "tag": "LEG 1 UNWIND", "status": "FILLED", "time": "14:31:02.046 EST · Slip: -$0.004 · Atomic Mid-Cross", "id": "ID: #ALP-985401 · 0.7ms" },
+      { "head": "BUY TO COVER 24 QQQ", "at": "$518.23", "tag": "LEG 2 UNWIND", "status": "FILLED", "time": "14:31:02.049 EST · Slip: -$0.008 · Atomic Mid-Cross", "id": "ID: #ALP-985402 · Δ 3.2ms" }
+    ],
+    "summary": [["NET REALIZED SPREAD P&L: +$638.40", "Final Dollar Neutrality: 100.0% Flat"], "Cointegration Delta: +0.02σ · Executed via Atomic Route · Cross-Leg Δ: 3.2ms"],
+    "links": [{ "label": "Download Post-Trade Audit PDF / CSV", "icon": "picture_as_pdf", "do": "export" }, { "label": "Pair Settled (Flat)", "icon": "check_circle", "do": "none", "tone": "up" }]
+  }
+}

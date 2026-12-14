@@ -1,0 +1,52 @@
+{
+  "kpiOverrides": { "realized": { "value": "+$13,118.90", "execs": "150 Execs", "win": "74.7% Win" } },
+  "banner": {
+    "tone": "up",
+    "title": "RULE #AT-052 ARMED & RESTING TRIGGERS INGESTED (AAPL vs QQQ Statistical Arbitrage)",
+    "status": "STATUS: ARMED & STANDBY (AWAITING |Z| ≥ 2.00σ)",
+    "facts": [["Re-Deployed from ", ["#AT-051 Post-Mortem", "primaryMedium"]], ["Ratchet: ", ["+1.80% (Optimized)", "upBold"]], ["Spread Z: ", ["+0.42σ", "primaryBold"]], ["Target Gross: ", ["$25,000 USD", "defaultBold"]], [["DMA Gateway: 1.2ms", "upMedium"]]],
+    "actions": [
+      { "label": "View Rule in /autotrade", "icon": "smart_toy", "do": "rule", "link": true },
+      { "label": "Strategy Lab Audit (/lab)", "icon": "biotech", "do": "postmortem", "link": true },
+      { "label": "Dismiss Banner", "icon": "close", "do": "reset", "link": true }
+    ]
+  },
+  "visibleTickers": ["NVDA", "TSLA", "PLTR", "AMD"],
+  "footnote": "ACTIVE STANDBY: Pair Rule #AT-052 (AAPL / QQQ Spread Arbitrage — Awaiting Z ≥ 2.00σ Entry Trigger)",
+  "pairRows": [
+    {
+      "kind": "group", "armed": true, "title": "PAIR RULE #AT-052: AAPL vs QQQ SPREAD ARBITRAGE", "chip": "ARMED / STANDBY", "chipTone": "up",
+      "cells": [["0 Net", "(Awaiting Entry)", "muted"], ["$12,500 /", "$12,500", "default"], ["+0.42σ", "(Band: ±2.00σ)", "primary"], ["+1.80%", "Ratchet · Cap -$750.00", "up"], ["Rule #AT-052", "", "rule"]],
+      "action": { "label": "Disarm / Edit", "do": "rule" }
+    },
+    {
+      "kind": "archived", "text": "Pair Rule #AT-051 [ARCHIVED / SETTLED: +$638.40 Realized (+2.55%)]", "settled": "Settled 14:31:02 EST",
+      "cells": [["0 Flat"], ["$0.00"], ["+$638.40", "", "up"], ["Re-armed to #AT-052"], ["Post-Mortem Synced"]],
+      "action": { "label": "Audit Log", "do": "postmortem" }
+    }
+  ],
+  "resting": {
+    "title": "Resting Orders & Triggers",
+    "badge": ["3 ARMED (#AT-052)", "up"],
+    "items": [
+      { "ticker": "AAPL/QQQ RATIO LIMIT", "type": "PENDING ENTRY FILL", "typeTone": "primary", "detail": "Z = 0.00σ", "note": "Simulated Spread Reversion @ Z=0.0σ · Target Value: ~$0.00 · Armed & Standing", "accent": "primary" },
+      { "ticker": "AAPL/QQQ CALIBRATED RATCHET", "type": "ACTIVE RATIO SENTRY", "typeTone": "up", "detail": "Floor +1.80%", "note": "Trailing Dynamic Ratchet: Auto lock-in floor at +1.80% spread gain (tightened from +2.00% via #AT-051 post-mortem) · Status: ARMED", "accent": "up" },
+      { "ticker": "PAIR GUARD CIR-BRK", "tickerTone": "tertiary", "type": "CIRCUIT BREAKER ARMED", "typeTone": "tertiary", "detail": "-$750.00 / Z > +3.50σ", "detailTone": "tertiary", "note": "Contingent atomic unwind trigger if net pair loss exceeds -$750.00 or spread diverges > +3.50σ", "accent": "tertiary" }
+    ],
+    "notice": "Contingent Synthetic Router: ARMED & MONITORING (T+0 DMA). Low-latency synthetic bracket registered.",
+    "noticeTone": "up",
+    "footer": ["Contingent Router: ", ["ARMED", "defaultBold"]],
+    "footerAction": "Calibrate in Lab"
+  },
+  "ledger": {
+    "title": "Pair Execution Pipeline — #AT-052",
+    "badge": ["ARMED & STANDBY", "up"],
+    "icon": "account_tree",
+    "items": [
+      { "head": "BUY ~55 shs AAPL", "at": "~$228.14", "tag": "LEG 1 (LONG)", "status": "AWAITING TRIGGER", "statusTone": "outline", "time": "Alloc: $12,500 · Target: Mid-Market Entry", "id": "NASDAQ L2 ITCH Direct DMA" },
+      { "head": "SELL SHORT ~24 shs QQQ", "headTone": "tertiary", "at": "~$518.25", "tag": "LEG 2 (SHORT)", "status": "AWAITING TRIGGER", "statusTone": "outline", "time": "Alloc: $12,500 · Target: Mid-Market Sweep", "id": "ARCA Direct Sweep · Δ < 3.2ms" }
+    ],
+    "summary": [["Hedge Ratio β: 0.8423 ± 0.015 (Johansen 2-State Kalman)", "Target Neutrality: 99.8%"], "Hardware SLA: <3.2ms Round-Trip Guarantee · #AT-051 Settled: +$638.40 (Synced)"],
+    "links": [{ "label": "View in Auto-Trade (/autotrade)", "icon": "smart_toy", "do": "rule" }, { "label": "Download Calibration Spec CSV", "icon": "download", "do": "export", "tone": "muted" }]
+  }
+}
