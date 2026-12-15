@@ -38,6 +38,7 @@ export const api = createApi({
     // Real API only: any stock's NEXT report, however far away (not only the top 2,000)
     searchEarnings: build.query({ query: (q) => `earnings/search?q=${encodeURIComponent(q)}` }),
     getDividends: build.query({ query: (t) => `earnings/dividends?ticker=${encodeURIComponent(t)}` }),
+    getDividendScreen: build.query({ query: () => 'dividends/screen', keepUnusedDataFor: 600 }),
     getQuote: build.query({ query: (t) => `market/quote?ticker=${encodeURIComponent(t)}` }),
     getSignals: build.query({ query: () => 'signals/universe' }),
     getStrategies: build.query({ query: () => 'strategies/library' }),
@@ -107,6 +108,7 @@ export const {
   useGetEarningsUpcomingQuery,
   useSearchEarningsQuery,
   useGetDividendsQuery,
+  useGetDividendScreenQuery,
   useGetQuoteQuery,
   useGetNewsHeadlinesQuery,
   useGetNewsSearchQuery,

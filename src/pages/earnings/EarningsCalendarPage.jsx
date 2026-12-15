@@ -1,28 +1,74 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '../../components/common/Icon';
-import Segmented from '../../components/common/Segmented';
 import TickerLogo from '../../components/common/TickerLogo';
 import { useGetEarningsUpcomingQuery, useSearchEarningsQuery } from '../../services/api';
 import { IS_DEMO } from '../../services/dataMode';
 import { cx } from '../../utils/cx';
 import { DividendsDrawer } from '../home/DividendsBlock';
 import { HourChip, Move, NotCompanies, PriceTag, RatingChip } from '../home/EarningsBits';
-import { Detail, EarningsBoard, FOOTNOTE } from '../home/EarningsExplorer';
+import { EarningsBoard, EarningsDrawer, FOOTNOTE } from '../home/EarningsExplorer';
+import DividendScreen from './DividendScreen';
 import { dayLabel, hourOf, isoDay, moveTone, untilText } from '../home/earningsUtil';
 
 /**
- * Earnings Calendar page (real data only).
+ * Earnings & Dividends page (real data only).
  *   Search  any stock (not only the top 2,000) by ticker or name -> its next report, however far away.
  *   Agenda  pick a week and a day; the day's reports split into "before the open" / "after the close",
  *           biggest companies first, each card with the estimate, usual move, beat record and last week's move.
  *   List    the full filterable table (same as the Earnings Explorer popup).
+ *   Dividends  every stock / ETF still paying: quick screens + filters (yield, rating, sector...), see DividendScreen.
  * Click any company for the full detail (past 12 reports, momentum before them) in a side panel.
  */
 
+// earnings views (blue, one segmented group) + the dividends tab (green, its own pill): two different things
 const TABS = [
-  { value: 'agenda', label: 'Agenda' },
-  { value: 'list', label: 'List' },
+  { value: 'agenda', label: 'Agenda', icon: 'view_agenda' },
+  { value: 'list', label: 'List', icon: 'table_rows' },
+  { value: 'calendar', label: 'Calendar', icon: 'calendar_month' },
 ];
+
+/** Tab strip: "Earnings" views on the left in blue, "Dividends" on its own in green. */
+function Tabs({ tab, onChange }) {
+  const div = tab === 'dividends';
+  return (
+    <div className="flex items-center gap-space-sm">
+      <div className={cx('flex items-center gap-1 p-0.5 pl-2.5 rounded-full border transition-colors', div ? 'border-outline-variant/30' : 'border-primary/40 bg-primary/5')}>
+        <span className={cx('inline-flex items-center gap-1 mr-1 font-label-sm text-[11px] font-bold uppercase tracking-wider', div ? 'text-outline' : 'text-primary')}>
+          <Icon name="event_available" className="text-[15px] leading-none" /> Earnings
+        </span>
+        {TABS.map((t) => (
+          <button
+            key={t.value}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.value}
+            onClick={() => onChange(t.value)}
+            className={cx(
+              'h-8 px-3 rounded-full inline-flex items-center gap-1 font-label-md text-label-md transition-colors',
+              tab === t.value ? 'bg-primary text-on-primary font-semibold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high',
+            )}
+          >
+            <Icon name={t.icon} className="text-[16px] leading-none" />
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={div}
+        onClick={() => onChange('dividends')}
+        className={cx(
+          'h-9 px-4 rounded-full border inline-flex items-center gap-1.5 font-label-md text-label-md transition-colors',
+          div ? 'bg-secondary text-on-secondary border-secondary font-semibold' : 'border-secondary/50 text-secondary hover:bg-secondary/10',
+        )}
+      >
+        <Icon name="payments" className="text-[18px] leading-none" />
+        Dividends
+      </button>
+    </div>
+  );
+}
 const LANES = [
   { key: 'bmo', title: 'Before the open', note: 'news is out before trading starts: the move shows that same day' },
   { key: 'amc', title: 'After the close', note: 'news is out after trading ends: the move shows the next day' },
@@ -358,45 +404,6 @@ function Agenda({ data, onPick }) {
 /* ------------------------------------------------------------------ drawer + page */
 
 /** Side panel with the full detail of one report. */
-function Drawer({ it, onClose }) {
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
-  return (
-    <div className="fixed inset-0 z-40 flex justify-end bg-surface-container-lowest/40" onDoubleClick={(e) => e.target === e.currentTarget && onClose()}>
-      <aside className="h-full w-full max-w-5xl bg-surface-container-low border-l border-outline-variant/50 shadow-md overflow-y-auto" role="dialog" aria-label={`${it.ticker} earnings`}>
-        <div className="sticky top-0 z-10 px-space-md py-space-sm bg-surface-container-lowest border-b border-outline-variant/30 flex items-center gap-space-md">
-          <TickerLogo ticker={it.ticker} size={44} />
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="font-headline-sm text-headline-sm font-bold text-on-surface">{it.ticker}</span>
-              <HourChip hour={it.hour} />
-              <RatingChip rating={it.rating} always />
-              {/* the report day, highlighted: the one date this whole panel is about */}
-              <span title={`Next earnings report: ${it.fiscal}`}
-                className="inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-primary/15 ring-1 ring-primary/60 text-primary font-label-md text-label-md font-semibold whitespace-nowrap">
-                <Icon name="event" className="text-[16px] leading-none" />
-                Earnings day: {dayLabel(it.date, true)}, {isoDay(it.date).getFullYear()}
-                <span className="font-normal text-on-surface-variant">· {untilText(it.date)}</span>
-              </span>
-            </div>
-            <div className="font-label-md text-label-md text-on-surface-variant truncate">
-              {it.name} · {it.fiscal} report
-            </div>
-          </div>
-          <PriceTag ticker={it.ticker} className="ml-auto" />
-          <button type="button" onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-outline hover:text-on-surface" aria-label="Close">
-            <Icon name="close" className="text-[20px] leading-none" />
-          </button>
-        </div>
-        <Detail it={it} />
-      </aside>
-    </div>
-  );
-}
-
 function AgendaTab({ onPick }) {
   const { data, isError } = useGetEarningsUpcomingQuery(30);
   if (isError) return <div className="p-space-md text-error font-body-md">Could not load earnings.</div>;
@@ -421,13 +428,13 @@ export default function EarningsCalendarPage() {
   return (
     <div className="space-y-space-md">
       <div className="flex flex-wrap items-center gap-space-md">
-        <span className="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center">
-          <Icon name="event_available" className="text-[22px] text-primary leading-none" />
+        <span className={cx('w-10 h-10 rounded-full flex items-center justify-center', tab === 'dividends' ? 'bg-secondary/15' : 'bg-primary/15')}>
+          <Icon name={tab === 'dividends' ? 'payments' : 'event_available'} className={cx('text-[22px] leading-none', tab === 'dividends' ? 'text-secondary' : 'text-primary')} />
         </span>
         <div className="mr-auto">
-          <h1 className="font-headline-lg text-headline-lg text-on-surface font-semibold leading-tight">Earnings Calendar</h1>
+          <h1 className="font-headline-lg text-headline-lg text-on-surface font-semibold leading-tight">Earnings &amp; Dividends</h1>
           <p className="font-body-sm text-body-sm text-on-surface-variant">
-            Who reports when, what is expected and how the stock usually moves. Public release dates.
+            Who reports when, what is expected and how the stock usually moves. Who pays dividends, how much and when.
           </p>
         </div>
         {!IS_DEMO && <StockSearch onPick={setPicked} onFund={setFund} />}
@@ -438,27 +445,24 @@ export default function EarningsCalendarPage() {
           The earnings calendar uses real data only. Open it without /demo to see it.
         </div>
       ) : (
-        <div className="bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden">
-          <div className="px-space-md pt-space-sm flex items-center gap-space-sm">
-            <Segmented
-              options={TABS}
-              value={tab}
-              onChange={setTab}
-              className="flex items-center bg-surface-container p-0.5 rounded-full"
-              itemClassName="px-space-md h-8 rounded-full font-label-md text-label-md"
-            />
+        <div className={cx('bg-surface-container-low border border-outline-variant/30 border-t-[3px] rounded-xl overflow-hidden', tab === 'dividends' ? 'border-t-secondary' : 'border-t-primary')}>
+          <div className="px-space-md pt-space-sm flex flex-wrap items-center gap-space-sm">
+            <Tabs tab={tab} onChange={setTab} />
             <span className="font-label-sm text-label-sm text-outline">
-              {tab === 'agenda' ? 'Top 2,000 US-listed stocks (incl. ADRs), next 30 days. Search above for any other stock.' : ''}
+              {tab === 'agenda' ? 'Top 2,000 US-listed stocks (incl. ADRs), next 30 days. Search above for any other stock.'
+                : tab === 'dividends' ? 'US stocks, ADRs and ETFs still paying a regular dividend. Click a row for its full dividend history.' : ''}
             </span>
           </div>
-          {tab === 'agenda' ? <AgendaTab onPick={setPicked} /> : <EarningsBoard initialDays={14} />}
+          {tab === 'agenda' ? <AgendaTab onPick={setPicked} /> : tab === 'dividends' ? <DividendScreen /> : <EarningsBoard initialDays={14} view={tab} onViewChange={setTab} />}
           <div className="px-space-md py-1.5 border-t border-outline-variant/30 font-label-sm text-label-sm text-outline">
-            {FOOTNOTE} Click a company for its past 12 reports and how the stock moved before them.
+            {tab === 'dividends'
+              ? 'Dividends per share as paid (not adjusted for splits). Yield = latest regular payment × payments a year ÷ latest close; special payments are not in the yield. Sectors are approximate (from the SEC industry code). Rating = our own daily signal, stocks only.'
+              : `${FOOTNOTE} Click a company for its past 12 reports and how the stock moved before them.`}
           </div>
         </div>
       )}
 
-      {picked && <Drawer it={picked} onClose={() => setPicked(null)} />}
+      {picked && <EarningsDrawer it={picked} onClose={() => setPicked(null)} />}
       {fund && <DividendsDrawer fund={fund} onClose={() => setFund(null)} />}
     </div>
   );

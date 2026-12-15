@@ -40,7 +40,7 @@ function Tile({ label, value, sub, tone, hint }) {
  * Yield level: colour + a word (never colour alone). Very high yields get a warning tone: they usually mean the
  * price has fallen hard or the payout is at risk of a cut.
  */
-const YIELD_LEVELS = [
+export const YIELD_LEVELS = [
   { min: 10, label: 'Very high · check it is safe', tone: 'text-warn', chip: 'bg-warn/15 ring-warn/40 text-warn', icon: 'warning' },
   { min: 5, label: 'Very good yield', tone: 'text-secondary', chip: 'bg-secondary/20 ring-secondary/50 text-secondary', icon: 'star' },
   { min: 2, label: 'Medium yield', tone: 'text-primary', chip: 'bg-primary/10 ring-primary/30 text-primary', icon: null },

@@ -8,7 +8,7 @@ import { cx } from '../../utils/cx';
 import { AvgMove, HourChip, Move, NotCompanies, PriceTag, RatingChip, SectionTitle } from './EarningsBits';
 import DividendsBlock, { DividendsDrawer } from './DividendsBlock';
 import EarningsWeekGrid from './EarningsWeekGrid';
-import { dayLabel, fullDate, hourOf, isoDay } from './earningsUtil';
+import { dayLabel, fullDate, hourOf, isoDay, untilText } from './earningsUtil';
 
 /**
  * Full-screen Earnings Explorer (real data only): every report of the top 2,000 US stocks over the
@@ -207,16 +207,20 @@ function NoDate({ items }) {
   );
 }
 
-export function EarningsBoard({ scroll = false, initialDays = 7 }) {
+/**
+ *   view / onViewChange   optional: the page's own tabs pick list or calendar (the board then hides its toggle)
+ */
+export function EarningsBoard({ scroll = false, initialDays = 7, view: viewProp, onViewChange }) {
   const [days, setDays] = useState(initialDays);
   const [day, setDay] = useState('all');
   const [times, setTimes] = useState([]);
   const [ratings, setRatings] = useState([]);
   const [q, setQ] = useState('');
   const [sort, setSort] = useState('date');
-  const [open, setOpen] = useState(null);
-  const [view, setView] = useState('list');
-  const [pick, setPick] = useState(null); // calendar: the company shown in the side panel
+  const [viewState, setViewState] = useState('list');
+  const view = viewProp ?? viewState;
+  const setView = (v) => (viewProp ? onViewChange?.(v) : setViewState(v));
+  const [pick, setPick] = useState(null); // the company shown in the side panel (list and calendar)
   const [fund, setFund] = useState(null); // an ETF / fund from the search: dividends only
   const { data, isFetching, isError } = useGetEarningsUpcomingQuery(days);
 
@@ -271,13 +275,15 @@ export function EarningsBoard({ scroll = false, initialDays = 7 }) {
           {data ? `${data.total} reports · ${data.universe}` : 'Loading…'}
           {isFetching && data ? ' · updating…' : ''}
         </div>
-        <Segmented
-          options={VIEWS}
-          value={view}
-          onChange={(v) => { setView(v); setPick(null); }}
-          className="flex items-center bg-surface-container p-0.5 rounded-full"
-          itemClassName="px-space-sm h-7 rounded-full font-label-md text-label-md"
-        />
+        {!viewProp && (
+          <Segmented
+            options={VIEWS}
+            value={view}
+            onChange={(v) => { setView(v); setPick(null); }}
+            className="flex items-center bg-surface-container p-0.5 rounded-full"
+            itemClassName="px-space-sm h-7 rounded-full font-label-md text-label-md"
+          />
+        )}
         <Segmented
           options={RANGES}
           value={days}
@@ -361,44 +367,58 @@ export function EarningsBoard({ scroll = false, initialDays = 7 }) {
         )}
         {view === 'list' && data && !rows.length && !notCo.length && <div className="p-space-lg text-center text-outline font-body-md">{q.trim() ? `No top-2,000 report in this range matches “${q.trim()}”.` : 'No reports match these filters.'}</div>}
         {view === 'list' && rows.length > 0 && (
-          <ListTable rows={rows} sort={sort} activeDay={activeDay} dayCounts={q.trim() ? rowCounts : dayCounts} open={open} setOpen={setOpen} />
+          <ListTable rows={rows} sort={sort} activeDay={activeDay} dayCounts={q.trim() ? rowCounts : dayCounts} picked={pick} onPick={setPick} />
         )}
       </div>
-      {view === 'calendar' && pick && <PickPanel it={pick} onClose={() => setPick(null)} />}
+      {pick && <EarningsDrawer it={pick} onClose={() => setPick(null)} />}
     </div>
   );
 }
 
-/** Calendar view: the clicked company's full detail, sliding in from the right. */
-function PickPanel({ it, onClose }) {
+/**
+ * The one side panel for a company's earnings detail (Agenda, List, Calendar, search, Explorer popup):
+ * header with the report day + current price, then Detail (past reports, dividends).
+ */
+export function EarningsDrawer({ it, onClose }) {
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onClose]);
   return (
-    <div className="fixed inset-y-0 right-0 z-[60] w-full max-w-[860px] bg-surface-container-low border-l border-outline-variant/50 shadow-2xl flex flex-col">
-      <div className="px-space-md py-space-sm bg-surface-container-lowest border-b border-outline-variant/30 flex items-center gap-space-sm">
-        <TickerLogo ticker={it.ticker} size={40} />
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-space-xs">
-            <span className="font-data-mono-md text-data-mono-md font-bold text-on-surface">{it.ticker}</span>
-            <HourChip hour={it.hour} />
-            <span className="font-label-sm text-label-sm text-on-surface-variant">{dayLabel(it.date, true)} · {it.fiscal}</span>
+    <div className="fixed inset-0 z-[60] flex justify-end bg-surface-container-lowest/40" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <aside className="h-full w-full max-w-5xl bg-surface-container-low border-l border-outline-variant/50 shadow-md overflow-y-auto" role="dialog" aria-label={`${it.ticker} earnings`}>
+        <div className="sticky top-0 z-10 px-space-md py-space-sm bg-surface-container-lowest border-b border-outline-variant/30 flex items-center gap-space-md">
+          <TickerLogo ticker={it.ticker} size={44} />
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="font-headline-sm text-headline-sm font-bold text-on-surface">{it.ticker}</span>
+              <HourChip hour={it.hour} />
+              <RatingChip rating={it.rating} always />
+              {/* the report day, highlighted: the one date this whole panel is about */}
+              <span title={`Next earnings report: ${it.fiscal}`}
+                className="inline-flex items-center gap-1 px-2.5 h-7 rounded-full bg-primary/15 ring-1 ring-primary/60 text-primary font-label-md text-label-md font-semibold whitespace-nowrap">
+                <Icon name="event" className="text-[16px] leading-none" />
+                Earnings day: {dayLabel(it.date, true)}, {isoDay(it.date).getFullYear()}
+                <span className="font-normal text-on-surface-variant">· {untilText(it.date)}</span>
+              </span>
+            </div>
+            <div className="font-label-md text-label-md text-on-surface-variant truncate">
+              {it.name} · {it.fiscal} report
+            </div>
           </div>
-          <div className="font-label-sm text-label-sm text-on-surface-variant truncate">{it.name} · {it.marketCapText}</div>
+          <PriceTag ticker={it.ticker} className="ml-auto" />
+          <button type="button" onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-outline hover:text-on-surface" aria-label="Close">
+            <Icon name="close" className="text-[20px] leading-none" />
+          </button>
         </div>
-        <PriceTag ticker={it.ticker} />
-        <button type="button" onClick={onClose} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-outline hover:text-on-surface" aria-label="Close">
-          <Icon name="close" className="text-[20px] leading-none" />
-        </button>
-      </div>
-      <div className="flex-1 min-h-0 overflow-y-auto"><Detail it={it} /></div>
+        <Detail it={it} />
+      </aside>
     </div>
   );
 }
 
-function ListTable({ rows, sort, activeDay, dayCounts, open, setOpen }) {
+function ListTable({ rows, sort, activeDay, dayCounts, picked, onPick }) {
   return (
     <table className="w-full border-separate border-spacing-0">
       <thead className="sticky top-0 z-10 bg-surface-container-low">
@@ -418,7 +438,7 @@ function ListTable({ rows, sort, activeDay, dayCounts, open, setOpen }) {
         {rows.map((it, i) => {
           const showDay = sort === 'date' && activeDay === 'all' && (i === 0 || rows[i - 1].date !== it.date);
           const key = `${it.ticker}-${it.date}`;
-          const isOpen = open === key;
+          const isOpen = !!picked && picked.ticker === it.ticker && picked.date === it.date;
           return (
             <Fragment key={key}>
               {showDay && (
@@ -432,12 +452,12 @@ function ListTable({ rows, sort, activeDay, dayCounts, open, setOpen }) {
                 </tr>
               )}
               <tr
-                onClick={() => setOpen(isOpen ? null : key)}
+                onClick={() => onPick(it)}
                 className={cx('cursor-pointer transition-colors', isOpen ? 'bg-primary/5' : i % 2 ? 'bg-surface-container' : 'bg-surface-container-lowest', 'hover:bg-surface-container-high')}
               >
                 <td className="px-space-md py-2.5 border-b border-outline-variant/15">
                   <div className="flex items-center gap-space-md">
-                    <Icon name={isOpen ? 'expand_less' : 'expand_more'} className="text-[16px] text-outline" />
+                    <Icon name="chevron_right" className={cx('text-[16px]', isOpen ? 'text-primary' : 'text-outline')} />
                     <TickerLogo ticker={it.ticker} size={40} className="mx-1" />
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
@@ -470,11 +490,6 @@ function ListTable({ rows, sort, activeDay, dayCounts, open, setOpen }) {
                 <td className="px-2 py-1.5 border-b border-outline-variant/15"><RatingChip rating={it.rating} always /></td>
                 <td className="px-space-md py-1.5 border-b border-outline-variant/15"><AvgMove item={it} /></td>
               </tr>
-              {isOpen && (
-                <tr>
-                  <td colSpan={9} className="border-b border-outline-variant/30 p-0"><Detail it={it} /></td>
-                </tr>
-              )}
             </Fragment>
           );
         })}
